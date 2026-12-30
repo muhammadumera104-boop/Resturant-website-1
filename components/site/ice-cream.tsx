@@ -18,17 +18,17 @@ export function CupPicture() {
     <svg viewBox="50 285 300 185" aria-hidden="true" className="w-3/5"><CupBack /><CupFront /></svg>
   );
 }
-const CupBack = () => <ellipse cx="200" cy="310" rx="140" ry="20" fill="#0d2a86" />;
+const CupBack = () => <ellipse cx="200" cy="310" rx="140" ry="20" fill="#003B38" />;
 function CupFront() {
   return (
     <>
       <defs>
-        <linearGradient id="cup-side"><stop offset="0" stopColor="#0f35a8" /><stop offset=".22" stopColor="#3f6bf0" /><stop offset=".5" stopColor="#1746d1" /><stop offset="1" stopColor="#0b2577" /></linearGradient>
-        <linearGradient id="cup-band"><stop offset="0" stopColor="#9fc4e6" /><stop offset=".22" stopColor="#fff" /><stop offset=".55" stopColor="#d3e9fb" /><stop offset="1" stopColor="#86a9cf" /></linearGradient>
+        <linearGradient id="cup-side"><stop offset="0" stopColor="#00504B" /><stop offset=".22" stopColor="#2F9C92" /><stop offset=".5" stopColor="#00756D" /><stop offset="1" stopColor="#00332F" /></linearGradient>
+        <linearGradient id="cup-band"><stop offset="0" stopColor="#9AD9C4" /><stop offset=".22" stopColor="#fff" /><stop offset=".55" stopColor="#D6F5EA" /><stop offset="1" stopColor="#7DBBA8" /></linearGradient>
       </defs>
       <path d="M60 310A140 20 0 0 0 340 310L306 446A106 14 0 0 1 94 446Z" fill="url(#cup-side)" />
       <path d="M71 354A129 18 0 0 0 329 354L319 394A119 16 0 0 1 81 394Z" fill="url(#cup-band)" />
-      <path d="M60 310A140 20 0 0 0 340 310" fill="none" stroke="#7fa0ff" strokeWidth="5" strokeLinecap="round" />
+      <path d="M60 310A140 20 0 0 0 340 310" fill="none" stroke="#6FD0BE" strokeWidth="5" strokeLinecap="round" />
     </>
   );
 }

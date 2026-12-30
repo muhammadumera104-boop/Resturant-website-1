@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { counterSeats } from "./booking";
 
 // Shared by the forms and the API. The API is the one that counts.
 const text = (label: string, max: number, min = 1) => z.string({ error: `${label} is needed.` }).trim().min(min, min > 1 ? `${label} needs at least ${min} characters.` : `${label} is needed.`).max(max, `${label} can be up to ${max} characters.`);
@@ -24,6 +25,12 @@ export const verify = z.object({ token: z.string().min(20).max(100) });
 export const profile = z.object({ name: text("Name", 80, 2), phone });
 export const changePassword = z.object({ current: z.string().min(1, "Write your current password.").max(200), password });
 export const contact = z.object({ name: text("Name", 80, 2), email, phone: optional(30), subject: text("Subject", 120, 3), message: text("Message", 2000, 10) });
+export const booking = z.object({
+  date: z.string({ error: "Pick a day." }).regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a day."),
+  minutes: whole("Time", 0, 1439),
+  seats: z.array(whole("Seat", 1, counterSeats)).min(1, "Pick at least one seat.").max(counterSeats).refine((s) => new Set(s).size === s.length, "Pick each seat once."),
+  name: text("Name", 80, 2), phone, note: optional(300),
+});
 export const feedback = z.object({ rating: whole("Rating", 1, 5), comment: text("Comment", 600, 3) });
 
 const selection = z.object({ productId: id, variantId: id.nullish(), optionIds: z.array(id).max(60).default([]), quantity: whole("Quantity", 1, 50), note: z.string().trim().max(200, "Keep the note under 200 characters.").optional() });
@@ -77,7 +84,7 @@ export const expense = z.object({ category: text("Category", 40, 2), description
 export const staff = z.object({ name: text("Name", 80, 2), email, phone, role: z.enum(["OWNER", "MANAGER", "RIDER"]), active: z.boolean(), canManageInventory: z.boolean(), vehicle: optional(60), password: z.union([z.literal("").transform(() => undefined), password]).optional() });
 export const flags = z.object({ available: z.boolean(), active: z.boolean(), featured: z.boolean(), published: z.boolean(), handled: z.boolean() }).partial();
 export const reorder = z.object({ resource: z.enum(["categories", "products", "zones"]), ids: z.array(id).min(1).max(500) });
-const colour = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a colour like #D62B0B.");
+const colour = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a colour like #C4125A.");
 const minutes = z.number().int().min(0).max(2880);
 export const settings = z.object({
   name: text("Name", 60, 2), nameUrdu: z.string().trim().max(60), tagline: text("Tagline", 140, 3), about: text("About", 2000, 10), logoUrl: z.union([z.literal("").transform(() => null), z.null(), image]), faviconUrl: z.union([z.literal("").transform(() => null), z.null(), image]),

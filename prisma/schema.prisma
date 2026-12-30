@@ -627,3 +627,31 @@ model ContactMessage {
 
   @@index([handledAt, createdAt])
 }
+
+model TableBooking {
+  id        String        @id @default(cuid())
+  /// Local day of the restaurant, "2026-12-31".
+  date      String
+  /// Start of the two-hour sitting, minutes after midnight.
+  minutes   Int
+  name      String
+  phone     String
+  note      String?
+  handledAt DateTime?
+  createdAt DateTime      @default(now())
+  seats     BookingSeat[]
+
+  @@index([handledAt, createdAt])
+}
+
+/// The key makes it impossible to book one seat twice for the same sitting.
+model BookingSeat {
+  date      String
+  minutes   Int
+  seat      Int
+  bookingId String
+  booking   TableBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@id([date, minutes, seat])
+  @@index([bookingId])
+}

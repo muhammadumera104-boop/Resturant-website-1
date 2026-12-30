@@ -7,7 +7,7 @@ import { Logo } from "@/components/logo";
 import { useCart } from "./cart";
 import { TempSwitch, type Temp } from "./temp-switch";
 
-const links = [["/menu", "Menu"], ["/offers", "Offers"], ["/about", "About"], ["/locations", "Locations"], ["/contact", "Contact"]] as const;
+const links = [["/menu", "Menu"], ["/dastarkhwan", "Dastarkhwan"], ["/reserve", "Book a table"], ["/offers", "Offers"], ["/about", "About"], ["/locations", "Locations"], ["/contact", "Contact"]] as const;
 
 export function Header({ name, logoUrl, temp, user }: { name: string; logoUrl: string | null; temp: Temp; user: { name: string; home: string } | null }) {
   const path = usePathname();
@@ -21,7 +21,7 @@ export function Header({ name, logoUrl, temp, user }: { name: string; logoUrl: s
       <a href="#main" className="btn absolute left-2 top-2 z-50 -translate-y-24 focus:translate-y-0">Skip to content</a>
       <div className="wrap flex h-16 items-center gap-3 max-[360px]:gap-1">
         <Link href="/" aria-label={`${name}, home`} className="mr-auto"><Logo name={name} logoUrl={logoUrl} /></Link>
-        <nav aria-label="Main" className="hidden gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden gap-1 xl:flex">
           {links.map(([href, text]) => (
             <Link key={href} href={href} aria-current={current(href)}
               className="px-3 py-2 font-semibold decoration-world decoration-4 underline-offset-8 hover:underline aria-[current=page]:underline">{text}</Link>
@@ -34,11 +34,11 @@ export function Header({ name, logoUrl, temp, user }: { name: string; logoUrl: s
         <Link href="/cart" className="btn relative px-3!" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}>
           <ShoppingBag size={20} aria-hidden /><span className="tabular-nums">{count}</span>
         </Link>
-        <button type="button" className="icon-btn lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}
+        <button type="button" className="icon-btn xl:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpenOn(open ? null : path)}>{open ? <X /> : <Menu />}</button>
       </div>
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="wrap grid gap-1 border-t border-line py-4 lg:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="wrap grid gap-1 border-t border-line py-4 xl:hidden">
           {[...links, [account.href, user ? "My account" : "Log in"] as const].map(([href, text]) => (
             <Link key={href} href={href} aria-current={current(href)} onClick={() => setOpenOn(null)} className="display py-3 text-2xl aria-[current=page]:text-world">{text}</Link>
           ))}

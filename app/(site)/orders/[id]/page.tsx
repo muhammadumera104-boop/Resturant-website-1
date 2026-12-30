@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -46,6 +47,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   const live = !cancelled && order.status !== "COMPLETED";
   const path = steps[order.type] as readonly string[];
   const now = path.indexOf(order.status);
+  const packed = now >= path.indexOf("READY");
   const at = (status: string) => order.events.findLast((e) => e.status === status)?.createdAt;
   // Dishes that left the menu are dropped; the cart reports anything else that changed.
   const again = order.items.flatMap((item) => {
@@ -95,6 +97,20 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                   );
                 })}
               </ol>
+            </section>
+          )}
+          {!cancelled && (
+            <section aria-labelledby="packing" className="receipt p-6 pb-9">
+              <h2 id="packing" className="mb-4 text-2xl font-bold">{packed ? "Packed and checked" : "Packing list"}</h2>
+              <ul className="grid gap-3">
+                {order.items.map((i) => (
+                  <li key={i.id} className="flex items-start gap-3">
+                    <span aria-hidden="true" className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded border-2 border-ink ${packed ? "bg-ok text-white" : ""}`}>{packed && <Check size={16} strokeWidth={3} />}</span>
+                    <span><span className="font-semibold">{i.quantity} × {i.productName}</span>{i.modifiers.length > 0 && <span className="block text-sm text-muted">{i.modifiers.map((m) => m.optionName).join(", ")}</span>}</span>
+                  </li>
+                ))}
+              </ul>
+              {packed && <p className="stamp stamp-in mt-5 w-fit">#{order.number}</p>}
             </section>
           )}
           {order.type === "DELIVERY" && live && (

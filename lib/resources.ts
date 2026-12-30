@@ -146,6 +146,11 @@ export const resources: Record<string, Resource> = {
     label: "Message", may: manager,
     toggle: { handled: (tx, id, on) => tx.contactMessage.update({ where: { id }, data: { handledAt: on ? new Date() : null } }) },
   },
+  bookings: {
+    label: "Booking", may: manager,
+    toggle: { handled: (tx, id, on) => tx.tableBooking.update({ where: { id }, data: { handledAt: on ? new Date() : null } }) },
+    remove: (tx, id) => tx.tableBooking.delete({ where: { id } }),
+  },
 };
 
 export function resourceFor(name: string, user: CurrentUser) {

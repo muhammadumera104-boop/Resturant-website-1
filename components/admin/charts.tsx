@@ -3,11 +3,11 @@
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { money } from "@/lib/format";
 
-const RED = "#D62B0B";
-const BLUE = "#0A3FC4";
-const axis = { fontSize: 13, fill: "#5b564e" };
+const RED = "#C4125A";
+const BLUE = "#00A396";
+const axis = { fontSize: 13, fill: "#52605A" };
 const short = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
-const box = { border: "1px solid #d9dcda", borderRadius: 6, fontSize: 14, color: "#16130F" };
+const box = { border: "1px solid #D3DDCF", borderRadius: 6, fontSize: 14, color: "#14211C" };
 
 const dayName = (day: string) =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -19,12 +19,12 @@ export function RevenueChart({ data, currency }: { data: { day: string; orders: 
       <div className="h-64" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }} accessibilityLayer={false}>
-            <CartesianGrid vertical={false} stroke="#e4e7e5" />
+            <CartesianGrid vertical={false} stroke="#E3EADF" />
             <XAxis dataKey="day" tickFormatter={dayName} tick={axis} tickLine={false} axisLine={false} minTickGap={28} />
             <YAxis tickFormatter={(v: number) => short.format(v)} tick={axis} tickLine={false} axisLine={false} width={48} />
             <Tooltip
               contentStyle={box}
-              itemStyle={{ color: "#16130F" }}
+              itemStyle={{ color: "#14211C" }}
               labelFormatter={(day) => dayName(String(day))}
               formatter={(value, _name, item) => [`${money(Number(value), currency)} from ${item.payload.orders} orders`, "Sales"]}
             />
@@ -43,10 +43,10 @@ export function HourChart({ data }: { data: { hour: number; orders: number }[] }
       <div className="h-56" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} barCategoryGap={2} accessibilityLayer={false}>
-            <CartesianGrid vertical={false} stroke="#e4e7e5" />
+            <CartesianGrid vertical={false} stroke="#E3EADF" />
             <XAxis dataKey="hour" tickFormatter={hourName} tick={axis} tickLine={false} axisLine={false} interval={3} />
             <YAxis allowDecimals={false} tick={axis} tickLine={false} axisLine={false} width={36} />
-            <Tooltip contentStyle={box} itemStyle={{ color: "#16130F" }} cursor={{ fill: "#16130F0d" }} labelFormatter={(h) => hourName(Number(h))} formatter={(v) => [String(v), "Orders"]} />
+            <Tooltip contentStyle={box} itemStyle={{ color: "#14211C" }} cursor={{ fill: "#14211C0d" }} labelFormatter={(h) => hourName(Number(h))} formatter={(v) => [String(v), "Orders"]} />
             <Bar dataKey="orders" fill={BLUE} radius={[4, 4, 0, 0]} maxBarSize={24} isAnimationActive={false} />
           </BarChart>
         </ResponsiveContainer>

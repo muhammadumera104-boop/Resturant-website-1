@@ -8,11 +8,15 @@ import { Hours } from "@/components/site/footer";
 import { Hero } from "@/components/site/hero";
 import { OfferCard } from "@/components/site/offer";
 import { ProductTile, tileGrid } from "@/components/site/product-tile";
-import type { ThaliDish } from "@/components/site/thali";
-import { money } from "@/lib/format";
+import { BurgerLayers } from "@/components/site/burger-layers";
+import { Fire } from "@/components/site/fire";
+import { PileUp } from "@/components/site/pile-up";
+import { PizzaTable } from "@/components/site/pizza";
+import { Shakes } from "@/components/site/shakes";
+import { DrinksRow, Marquee, Moods, OneBite } from "@/components/site/strips";
+import { dishPicker } from "@/lib/dishes";
 import { getMenu } from "@/lib/menu";
 import { openText } from "@/lib/open-text";
-import { defaultSelection, priceLine } from "@/lib/pricing";
 import { publicOffers, publishedReviews } from "@/lib/public";
 import { getSettings } from "@/lib/settings";
 import { getTemp } from "@/lib/temp";
@@ -25,18 +29,12 @@ const onThali = {
 export default async function Home() {
   const [s, menu, temp] = await Promise.all([getSettings(), getMenu(), getTemp()]);
   const [offers, reviews] = await Promise.all([publicOffers(s.currency, s.timezone), publishedReviews(3)]);
-  // Only dishes that can go straight into the cart in their default size.
-  const bowls = (slugs: string[]): ThaliDish[] => slugs.flatMap((slug) => {
-    const p = menu.products.find((x) => x.slug === slug && x.available);
-    if (!p?.image) return [];
-    const pick = defaultSelection(p);
-    const line = priceLine(p, pick);
-    if (!line.ok) return [];
-    return [{ ...pick, slug, name: p.name, image: p.image, unitPrice: line.unitPrice, price: money(line.unitPrice, s.currency),
-      details: [...(line.variant ? [line.variant.name] : []), ...line.options.map((o) => o.name)] }];
-  });
+  const bowls = dishPicker(menu.products, s.currency);
   const thali = { hot: bowls(onThali.hot), cold: bowls(onThali.cold) };
   const onSale = (slug: string) => menu.products.find((p) => p.slug === slug && p.available);
+  const all = (slugs: string[]) => slugs.flatMap((slug) => onSale(slug) ?? []);
+  const [burger] = bowls(["smash-burger"]);
+  const [biryani] = bowls(["chicken-biryani"]);
   const scoops = onSale("scoops");
   const best = menu.bestSellerIds.flatMap((id) => menu.products.filter((p) => p.id === id && p.available)).slice(0, 4);
   const featured = [...menu.products].sort((a, b) => Number(b.featured) - Number(a.featured)).filter((p) => p.available);
@@ -47,9 +45,20 @@ export default async function Home() {
 
       <ApniThali initial={temp} dishes={thali} currency={s.currency} />
 
+      {burger && <BurgerLayers burger={burger} />}
+      <PileUp dishes={bowls(["smash-burger", "crispy-chicken-burger", "club-sandwich", "samosa", "chicken-wings", "masala-fries", "gol-gappay", "cola", "mint-margarita"])} currency={s.currency} />
+      <PizzaTable products={all(["tikka-pizza", "margherita"])} currency={s.currency} />
+      <Marquee hot={thali.hot.map((d) => d.name)} cold={thali.cold.map((d) => d.name)} />
+      <Fire products={all(["chicken-karahi", "beef-nihari", "chicken-biryani", "seekh-kebab", "chicken-wings"])} currency={s.currency} />
+      <Shakes products={all(["chocolate-shake", "strawberry-shake", "cookie-shake", "your-shake"])} currency={s.currency} />
+
       {scoops && <ApniIceCream product={scoops} shakeHref={onSale("your-shake") ? "/item/your-shake" : null} currency={s.currency} />}
 
       <CounterPicks products={featured} initial={temp} currency={s.currency} />
+
+      {biryani && <OneBite dish={biryani} />}
+      <DrinksRow dishes={bowls(["mango-lassi", "mint-margarita", "iced-coffee", "watermelon-juice", "fresh-lime", "cola"])} />
+      <Moods />
 
       <section className="bg-ink py-14 text-white" aria-labelledby="sections">
         <h2 id="sections" className="display wrap mb-6 text-3xl sm:text-5xl">Pick a section</h2>
@@ -84,7 +93,7 @@ export default async function Home() {
       <section aria-labelledby="story">
         <div className="grid md:grid-cols-2">
           {([["/food/story-flame.jpg", "Flames under a pan on the hot counter", "bg-hot text-on-hot", "The flame side", "Karahis are cooked one order at a time, in the pan they are served in. Naan goes in the tandoor when your order is called, not before."],
-            ["/food/story-pour.jpg", "A cold drink being poured on the ice counter", "bg-cold text-on-cold", "The ice side", "Lassi is churned to order, fruit is cut the same day, and scoops are built in the order you pick them."]] as const).map(([src, alt, tone, title, text]) => (
+            ["/food/story-pour.jpg", "Chai being poured into clay cups", "bg-cold text-on-cold", "The ice side", "Lassi is churned to order, fruit is cut the same day, and scoops are built in the order you pick them."]] as const).map(([src, alt, tone, title, text]) => (
             <div key={src} className={`flex flex-col ${tone}`}>
               <div className="relative aspect-[4/3]"><Image src={src} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" /></div>
               <div className="p-7 lg:p-12"><h3 className="display text-3xl lg:text-5xl">{title}</h3><p className="mt-3 max-w-md text-lg">{text}</p></div>
@@ -123,6 +132,7 @@ export default async function Home() {
           <div className="max-w-md"><p className="mb-3 font-bold">{openText(s)}</p><Hours hours={s.hours} /></div>
           <div className="flex flex-wrap gap-3">
             <a className="btn" target="_blank" rel="noreferrer" href={s.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}`}>Open the map</a>
+            <Link className="btn" href="/reserve">Book a table</Link>
             <Link className="btn btn-line" href="/contact">Write to us</Link>
           </div>
         </div>

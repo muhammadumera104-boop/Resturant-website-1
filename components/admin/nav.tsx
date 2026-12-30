@@ -1,12 +1,12 @@
 "use client";
-import { BarChart3, Boxes, ClipboardList, History, LayoutDashboard, Menu, MessageSquare, Percent, Receipt, Settings, ShoppingBasket, SlidersHorizontal, Star, Tags, Users, UserCog, UtensilsCrossed, X, type LucideIcon } from "lucide-react";
+import { BarChart3, Boxes, CalendarDays, ClipboardList, History, LayoutDashboard, Menu, MessageSquare, Percent, Receipt, Settings, ShoppingBasket, SlidersHorizontal, Star, Tags, Users, UserCog, UtensilsCrossed, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 type Item = [href: string, label: string, icon: LucideIcon, ownerOnly?: boolean];
 const groups: [string, Item[]][] = [
-  ["Service", [["/admin", "Today", LayoutDashboard], ["/admin/orders", "Orders", ClipboardList], ["/admin/pos", "Counter (POS)", ShoppingBasket]]],
+  ["Service", [["/admin", "Today", LayoutDashboard], ["/admin/orders", "Orders", ClipboardList], ["/admin/pos", "Counter (POS)", ShoppingBasket], ["/admin/bookings", "Bookings", CalendarDays]]],
   ["Menu", [["/admin/products", "Dishes", UtensilsCrossed], ["/admin/categories", "Categories", Tags], ["/admin/modifiers", "Choices & extras", SlidersHorizontal], ["/admin/inventory", "Stock", Boxes]]],
   ["People", [["/admin/customers", "Customers", Users], ["/admin/feedback", "Reviews", Star], ["/admin/messages", "Messages", MessageSquare], ["/admin/staff", "Staff", UserCog, true]]],
   ["Business", [["/admin/reports", "Reports", BarChart3], ["/admin/expenses", "Expenses", Receipt, true], ["/admin/discounts", "Offers & codes", Percent, true], ["/admin/settings", "Settings", Settings, true], ["/admin/audit", "Change history", History, true]]],

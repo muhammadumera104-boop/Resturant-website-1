@@ -53,6 +53,8 @@ export function ApiForm({ url, method = "POST", fields, submit, extra, success, 
     const result = await send<{ home?: string }>(url, body, method);
     if (!result.ok) {
       for (const [name, text] of Object.entries(result.fields ?? {})) if (fields.some((f) => f.name === name)) setError(name, { message: text }, { shouldFocus: true });
+      // Someone else got there first: show what is taken now.
+      if (result.status === 409) router.refresh();
       return setMessage({ ok: false, text: result.error });
     }
     if (goTo) {

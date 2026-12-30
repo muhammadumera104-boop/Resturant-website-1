@@ -20,25 +20,29 @@ No logo, photo, 3D asset, layout or line of copy was taken from any reference.
 - **Observed:** giant word behind a cut-out dish on flat colour; a burger with its weight called out; a combo builder with a running price; pizza variants as thumbnails; delivery/pickup toggle beside a paper receipt; a packing checklist that ends in an order number.
 - **Useful:** type behind real food; the receipt as the running total; delivery/pickup as the first checkout question; a confirmation that shows kitchen progress.
 - **Implemented:** poster hero, receipt-style order summary in cart, checkout, confirmation and print, delivery/pickup switch, live tracking steps.
-- **Excluded:** torn-paper edges, the weighing-scale gimmick, its illustrations.
+- **Also implemented:** a burger shown layer by layer, "Pile it up", a pizza with variant thumbnails, combos with one price, a packing checklist on the order page.
+- **Excluded:** its illustrations and wording.
 
 ### 2. Milkshake brand
 - **Observed:** each flavour owns a saturated colour; options panel beside the product; coloured card grid; dripping section edges.
 - **Useful:** colour as information, not decoration; options beside the product.
 - **Implemented:** the page colour changes by temperature; coloured product tiles.
-- **Excluded:** drips, 3D shakes, seven unrelated palettes (we keep two).
+- **Also implemented:** the shake counter on the home page, with options beside the glass.
+- **Excluded:** 3D shakes and seven unrelated palettes (we keep two).
 
 ### 3. Dim sum and wok
 - **Observed:** round-table hero turning between dishes; set builder with a live total; category thumbnail strip; tilted drink cards.
 - **Useful:** thumbnail category navigation; a total that is always visible.
 - **Implemented:** sticky category strip with photos, sticky cart total on phones; the hero is a steel thali that turns from dish to dish; "Apni thali banao", where a tapped dish flies onto the thali and the total counts up.
-- **Excluded:** its 3D table and food, fire slider, running marquee.
+- **Also implemented:** the "How much fire?" slider and moving strips.
+- **Excluded:** its 3D table and food.
 
 ### 4. Espresso bar
 - **Observed:** slab lettering, one process told in large numbers, colour change per step.
 - **Useful:** true process facts beat adjectives.
 - **Implemented:** prep minutes on every dish; the "two counters" story section.
-- **Excluded:** 3D machine, checkerboard floor.
+- **Also implemented:** `/chai`, five steps with a large word, a colour change per step and a checkerboard floor.
+- **Excluded:** its 3D machine.
 
 ### 5. Ice cream builder
 - **Observed:** one choice per step, price on the button changes with every tap, a clear "full" message at the limit, one-tap removal.
@@ -51,19 +55,21 @@ No logo, photo, 3D asset, layout or line of copy was taken from any reference.
 - **Observed:** dark cinematic photos, tasting menu list, seat picker, evening summary.
 - **Useful:** restraint, large photography, a plain summary before committing.
 - **Implemented:** full review of address, items and total before placing the order.
-- **Excluded:** dark mood and seat booking (reservations are not in the brief).
+- **Also implemented:** `/reserve`, a dark page with a seat picker for the counter; two guests cannot hold the same seat, and staff confirm in `/admin/bookings`.
+- **Excluded:** its photos, menu and wording.
 
 ### 7. Biryani restaurant
 - **Observed:** dishes with steppers and a running total, a sealed receipt stamped "On its way", colour flip between dishes.
 - **Useful:** quantity steppers on the list; status as a stamp; regional food treated as the hero.
 - **Implemented:** steppers in the cart and POS, stamped status on tracking, Pakistani dishes leading the menu.
-- **Excluded:** marble and copper textures, the open-book menu.
+- **Also implemented:** `/dastarkhwan`, where dishes land on a cloth and the total follows, and a menu book with turning pages.
+- **Excluded:** marble and copper textures.
 
 ## How they become one system
 
 The references agree on three things: flat strong colour, very large type with real food in front of it, and a price that reacts at once. They disagree on everything else. Thanda Garam takes those three and binds them with one idea of its own: the question every Pakistani host asks a guest, *"Thanda lenge ya garam?"* ("Something cold or something hot?").
 
-- Two colour worlds only. **Garam** is chilli red and haldi yellow. **Thanda** is cobalt and ice blue.
+- Two colour worlds only. They come from Lahore's painted trucks: **Garam** is rani pink and marigold, **Thanda** is peacock green and mint.
 - The switch is functional: it filters the menu as well as recolouring the page.
 - One poster face for display, one plain grotesk for reading, Nastaliq for the Urdu name.
 - The receipt is the shared object between customer, cashier and rider screens.
