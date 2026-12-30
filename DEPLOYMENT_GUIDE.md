@@ -1,8 +1,8 @@
 # Deployment guide
 
-Target: Vercel for the site, Neon for PostgreSQL. Optional: Cloudinary for photo uploads and any SMTP provider for email. Check each provider's current free limits before relying on them.
+Target: Vercel for the site, Neon for PostgreSQL. Optional: Vercel Blob for photo uploads and any SMTP provider for email. Check each provider's current free limits before relying on them.
 
-**Status:** the Neon database exists and holds the schema, menu and owner account. The site has been live at https://thanda-garam-lahore.vercel.app since 2026-12-30. Public pages, photos, cart prices and the sign-in redirects were checked there. A test customer account, one cash-on-delivery order and its cancellation (payment voided, stock returned) were also checked there. Pickup orders, owner and staff sign-in, email and photo upload have not been tested on the live site.
+**Status:** the Neon database exists and holds the schema, menu and owner account. The site has been live at https://thanda-garam-lahore.vercel.app since 2026-12-30. Public pages, photos, cart prices and the sign-in redirects were checked there. A test customer account, one cash-on-delivery order and its cancellation (payment voided, stock returned) were also checked there. Pickup orders, owner and staff sign-in, email and the photo upload button have not been tested on the live site. The photo store itself was tested directly: it takes a real photo and refuses a wrong type, a wrong path and a file over 8 MB.
 
 ## 1. Database
 
@@ -24,7 +24,7 @@ Never run `npm run db:demo` or `npm test` against this database.
 | `DATABASE_URL` | Yes | Pooled connection string |
 | `DIRECT_URL` | No | Only for migrations from your computer |
 | `APP_URL` | Yes | The final address, `https://…`, no slash at the end |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | For uploads | Cloudinary → Settings → API Keys |
+| `BLOB_READ_WRITE_TOKEN` | For uploads | Added by Vercel when a public Blob store is connected: `vercel blob create-store <name> --access public --region sin1 --environment production --yes` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | For email | From the email provider |
 
 Do not put `OWNER_PASSWORD` on Vercel: only the seed reads it.
@@ -41,7 +41,7 @@ Do not put `OWNER_PASSWORD` on Vercel: only the seed reads it.
 - Register a customer, place one pickup order, see it in `/admin/orders`, then cancel it.
 - A customer who opens `/admin` is turned away.
 - If email is on: the verification email arrives and its link opens the live address.
-- If Cloudinary is on: upload one photo in the menu editor.
+- If photo uploads are on: upload one photo in the menu editor.
 
 ## 5. Before real customers
 

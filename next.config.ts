@@ -13,9 +13,9 @@ const securityHeaders = [
       "default-src 'self'",
       `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://res.cloudinary.com",
+      "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com",
       "font-src 'self'",
-      "connect-src 'self' https://api.cloudinary.com" + (process.env.NODE_ENV === "development" ? " ws:" : ""),
+      "connect-src 'self' https://vercel.com/api/blob/" + (process.env.NODE_ENV === "development" ? " ws:" : ""),
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -26,7 +26,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
     qualities: [75],
   },
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],

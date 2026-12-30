@@ -62,7 +62,7 @@ An item is `{ productId, variantId, optionIds[], quantity (1–50), note? }`. Br
 | `POST /api/admin/:resource`, `PUT`, `PATCH`, `DELETE /api/admin/:resource/:id` | Create, edit, change one switch, remove |
 | `POST /api/admin/reorder` | resource, ids in the new order |
 | `POST /api/admin/movements` | Stock change; needs stock permission |
-| `POST /api/admin/upload` | Signature for a direct Cloudinary upload |
+| `POST /api/admin/upload` | Ten-minute pass for one direct photo upload to Vercel Blob |
 | `GET /api/admin/export?type=` | CSV; managers get orders and items, the owner gets all |
 
 | Resource | Who |

@@ -1,28 +1,24 @@
 "use client";
 import { useState } from "react";
+import { put } from "@vercel/blob/client";
 import { Upload } from "lucide-react";
 import { send } from "@/lib/client";
 
-/** Sends the photo straight from the browser to Cloudinary; our server only signs the request. */
+/** Sends the photo straight from the browser to Vercel Blob; our server only hands out the pass. */
 export function UploadButton({ label, enabled, onDone }: { label: string; enabled: boolean; onDone(photo: { url: string; publicId: string }): void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  if (!enabled) return <p className="hint">Photo upload turns on once the Cloudinary keys are added to the environment settings.</p>;
+  if (!enabled) return <p className="hint">Photo upload turns on once a Vercel Blob store is connected to the project.</p>;
 
   async function upload(file: File) {
     setError("");
     if (file.size > 8_000_000) return setError("That photo is over 8 MB. Choose a smaller one.");
     setBusy(true);
     try {
-      const signed = await send<{ url: string; fields: Record<string, string> }>("/api/admin/upload");
-      if (!signed.ok) return setError(signed.error);
-      const form = new FormData();
-      for (const [name, value] of Object.entries(signed.data.fields)) form.append(name, String(value));
-      form.append("file", file);
-      const answer = await fetch(signed.data.url, { method: "POST", body: form });
-      const photo = await answer.json();
-      if (!answer.ok) return setError(photo?.error?.message ?? "The photo store refused this file.");
-      onDone({ url: photo.secure_url, publicId: photo.public_id });
+      const answer = await send<{ pathname: string; pass: string }>("/api/admin/upload");
+      if (!answer.ok) return setError(answer.error);
+      const photo = await put(answer.data.pathname, file, { access: "public", token: answer.data.pass, contentType: file.type });
+      onDone({ url: photo.url, publicId: photo.pathname });
     } catch {
       setError("The photo did not upload. Check your connection and try again.");
     } finally {

@@ -22,7 +22,7 @@ Severity: **High** blocks real use or risks money or data. **Medium** is noticed
 |---|---|---|---|---|---|
 | 8 | Real contact details | Phone, address and email are placeholders | High | Owner enters them in Back office → Settings | Waiting on the owner |
 | 9 | Email delivery | Verification, reset and order emails are not sent without an SMTP login | High | Add the SMTP values from `.env.example` | Code ready, never tested with a real mailbox |
-| 10 | Photo upload | New dish photos need storage | Medium | Add the Cloudinary keys | Code ready, never tested with a real account |
+| 10 | Photo upload | New dish photos need storage | Medium | Connect a Vercel Blob store | Store connected and tested directly; the upload button is not yet tested on the live site |
 | 11 | Online payment | Some customers do not carry cash | Medium | Needs a merchant account; the site offers cash and pay at counter only, and never pretends a payment succeeded | Deferred |
 | 12 | Allergens per dish | Safety for allergic customers | Medium | Needs facts from the kitchen; the FAQ asks customers to phone | Deferred |
 | 13 | Sample reviews | They are not from real customers | Medium | Labelled as samples; unpublish them before opening | Waiting on the owner |

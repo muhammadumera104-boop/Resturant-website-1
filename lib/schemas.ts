@@ -12,7 +12,7 @@ const amountOrNone = (label: string) => z.union([z.literal("").transform(() => n
 const whole = (label: string, min: number, max: number) => z.coerce.number({ error: `${label} must be a number.` }).int(`${label} must be a whole number.`).min(min, `${label} must be ${min} or more.`).max(max, `${label} must be ${max} or less.`);
 const wholeOrNone = (label: string, min: number, max: number) => z.union([z.literal("").transform(() => null), z.null(), whole(label, min, max)]).optional().transform((v) => v ?? null);
 const link = z.union([z.literal("").transform(() => null), z.null(), z.string().trim().max(500).regex(/^https:\/\//, "The link must start with https://")]).optional().transform((v) => v ?? null);
-const image = z.string().trim().max(500).regex(/^(\/food\/[\w.-]+|https:\/\/res\.cloudinary\.com\/\S+)$/, "Upload the photo here, or use one already on the site.");
+const image = z.string().trim().max(500).regex(/^(\/food\/[\w.-]+|https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\/\S+)$/, "Upload the photo here, or use one already on the site.");
 const dateOrNone = z.union([z.literal("").transform(() => null), z.null(), z.coerce.date()]).optional().transform((v) => v ?? null);
 
 export const address = z.object({ label: text("Name", 40).default("Home"), line1: text("Address", 200, 5), line2: optional(200), zoneId: optional(60), instructions: optional(300), isDefault: z.boolean().default(false) });

@@ -55,7 +55,7 @@ Live screens refresh by polling: orders, tracking and dashboards every 10 to 20 
 | Service | Used for | Without it |
 |---|---|---|
 | PostgreSQL (Neon) | Everything | The site does not run |
-| Cloudinary | New photos uploaded by staff | Upload is off; the bundled photos still show |
+| Vercel Blob | New photos uploaded by staff | Upload is off; the bundled photos still show |
 | SMTP | Verification, reset and order emails | No email is sent; in-app notifications still work |
 
 ## Money and time

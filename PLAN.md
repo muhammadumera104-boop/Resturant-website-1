@@ -21,7 +21,7 @@ Restaurant and café ecosystem: customer site, ordering, owner and manager dashb
 | Cart | Browser storage, always re-priced by the server | Browse without an account |
 | Payment | Cash on delivery, pay at counter, POS cash | No online payment without a real provider |
 | Email | SMTP through nodemailer, off when not configured | Works with any free provider |
-| Photos | Real photos in `public/food`, Cloudinary when keys exist | Site works before keys arrive |
+| Photos | Real photos in `public/food`, Vercel Blob for new ones | Free, same account as the hosting, no extra key |
 
 ## Steps
 
@@ -32,21 +32,21 @@ Restaurant and café ecosystem: customer site, ordering, owner and manager dashb
 5. [x] Login, pricing, orders: `lib/`, `app/api/`
 6. [x] Customer site: `app/(site)/`, `components/site/`
 7. [x] Staff: `app/admin/`, `app/rider/`, `components/admin/`
-8. [ ] Real photos and Cloudinary: `scripts/`, `public/food/`
+8. [ ] Real photos and uploads: `scripts/`, `public/food/`
 9. [x] Tests: `tests/`, then every screen in a browser
 10. [x] Gap analysis, fixes, documents
 11. [x] GitHub, Vercel, live check of the public pages, a new customer account, and one delivery order placed and cancelled (pickup and staff sign-in are still to be tried live)
 
 ## Waiting on the owner
 
-- Cloudinary: sign in and create a new API key.
+- Owner sign-in on the live site, to try one photo upload.
 - SMTP login for real emails.
 - Real owner email, and the restaurant's real phone, address and email.
 
 ## Where it stopped (2026-12-30)
 
 - Database: Neon, free plan, Singapore. Tables and menu are in; no demo orders or demo users. Links are in `.env.neon` (never committed).
-- Step 8: photos are in; live upload is untested until the Cloudinary key arrives.
+- Step 8: photos are in; the Blob store `thanda-garam-photos` (free, Singapore) is connected and tested directly; the upload button still needs one try as the owner.
 - Steps 9 and 10 are done: see `GAP_ANALYSIS.md`.
 - After switching or re-seeding a database, build without the old `.next/cache`: the menu cache is not separated by database.
 - Step 11: live at https://thanda-garam-lahore.vercel.app. A push does not update it: run `vercel deploy --prod`.

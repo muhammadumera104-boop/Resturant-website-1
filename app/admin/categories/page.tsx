@@ -11,7 +11,7 @@ const fields = (c?: Category): Field[] => [
   { name: "name", label: "Name", value: c?.name, required: true, maxLength: 60 },
   { name: "temperature", label: "Counter", type: "select", options: temperatures, value: c?.temperature ?? "HOT" },
   { name: "description", label: "Description", type: "textarea", value: c?.description, wide: true },
-  { name: "imageUrl", label: "Photo address", value: c?.imageUrl, hint: "A /food/ photo or a Cloudinary address. Copy one from a dish.", wide: true },
+  { name: "imageUrl", label: "Photo address", value: c?.imageUrl, hint: "A /food/ photo or an uploaded photo address. Copy one from a dish.", wide: true },
   { name: "active", label: "Show on the menu", type: "checkbox", value: c?.active ?? true },
 ];
 
