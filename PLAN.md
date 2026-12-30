@@ -38,7 +38,7 @@ Restaurant and café ecosystem: customer site, ordering, owner and manager dashb
 11. [x] GitHub, Vercel, live check of the public pages, a new customer account, and one delivery order placed and cancelled (pickup and staff sign-in are still to be tried live)
 
 12. [x] Turning thali in the hero and "Apni thali banao": `components/site/hero.tsx`, `thali.tsx`, `apni-thali.tsx`, `lib/thali.ts`. Pushed and live on 2026-12-30
-13. [x] "Apni ice cream banao" with a curved picker wheel: `components/site/apni-ice-cream.tsx`, `ice-cream.tsx`, `lib/scoops.ts`, `public/ice/`. Checked locally, not pushed or live yet
+13. [x] "Apni ice cream banao" with a curved picker wheel: `components/site/apni-ice-cream.tsx`, `ice-cream.tsx`, `lib/scoops.ts`, `public/ice/`. Live and checked
 
 ## Waiting on the owner
 
