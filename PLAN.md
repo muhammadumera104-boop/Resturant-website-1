@@ -35,7 +35,7 @@ Restaurant and café ecosystem: customer site, ordering, owner and manager dashb
 8. [ ] Real photos and Cloudinary: `scripts/`, `public/food/`
 9. [x] Tests: `tests/`, then every screen in a browser
 10. [x] Gap analysis, fixes, documents
-11. [x] GitHub, Vercel, live check of the public pages (sign-in and an order are still to be tried live)
+11. [x] GitHub, Vercel, live check of the public pages, a new customer account, and one delivery order placed and cancelled (pickup and staff sign-in are still to be tried live)
 
 ## Waiting on the owner
 

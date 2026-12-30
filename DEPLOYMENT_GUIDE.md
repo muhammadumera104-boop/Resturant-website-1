@@ -2,7 +2,7 @@
 
 Target: Vercel for the site, Neon for PostgreSQL. Optional: Cloudinary for photo uploads and any SMTP provider for email. Check each provider's current free limits before relying on them.
 
-**Status:** the Neon database exists and holds the schema, menu and owner account. The site has been live at https://thanda-garam-lahore.vercel.app since 2026-12-30. Public pages, photos, cart prices and the sign-in redirects were checked there. Signing in, placing an order, email and photo upload have not been tested on the live site.
+**Status:** the Neon database exists and holds the schema, menu and owner account. The site has been live at https://thanda-garam-lahore.vercel.app since 2026-12-30. Public pages, photos, cart prices and the sign-in redirects were checked there. A test customer account, one cash-on-delivery order and its cancellation (payment voided, stock returned) were also checked there. Pickup orders, owner and staff sign-in, email and photo upload have not been tested on the live site.
 
 ## 1. Database
 
