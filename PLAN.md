@@ -35,14 +35,13 @@ Restaurant and café ecosystem: customer site, ordering, owner and manager dashb
 8. [ ] Real photos and Cloudinary: `scripts/`, `public/food/`
 9. [x] Tests: `tests/`, then every screen in a browser
 10. [x] Gap analysis, fixes, documents
-11. [ ] GitHub, Vercel, live check
+11. [x] GitHub, Vercel, live check of the public pages (sign-in and an order are still to be tried live)
 
 ## Waiting on the owner
 
 - Cloudinary: sign in and create a new API key.
 - SMTP login for real emails.
 - Real owner email, and the restaurant's real phone, address and email.
-- Go-ahead for the live Vercel deploy.
 
 ## Where it stopped (2026-12-30)
 
@@ -50,4 +49,4 @@ Restaurant and café ecosystem: customer site, ordering, owner and manager dashb
 - Step 8: photos are in; live upload is untested until the Cloudinary key arrives.
 - Steps 9 and 10 are done: see `GAP_ANALYSIS.md`.
 - After switching or re-seeding a database, build without the old `.next/cache`: the menu cache is not separated by database.
-- Step 11: code goes to GitHub first; the live deploy waits for the go-ahead.
+- Step 11: live at https://thanda-garam-lahore.vercel.app. A push does not update it: run `vercel deploy --prod`.

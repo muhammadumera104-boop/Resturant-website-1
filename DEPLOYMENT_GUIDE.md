@@ -2,7 +2,7 @@
 
 Target: Vercel for the site, Neon for PostgreSQL. Optional: Cloudinary for photo uploads and any SMTP provider for email. Check each provider's current free limits before relying on them.
 
-**Status:** the Neon database exists and holds the schema, menu and owner account. The site has not been deployed yet.
+**Status:** the Neon database exists and holds the schema, menu and owner account. The site has been live at https://thanda-garam-lahore.vercel.app since 2026-12-30. Public pages, photos, cart prices and the sign-in redirects were checked there. Signing in, placing an order, email and photo upload have not been tested on the live site.
 
 ## 1. Database
 
@@ -31,8 +31,8 @@ Do not put `OWNER_PASSWORD` on Vercel: only the seed reads it.
 
 ## 3. Deploy
 
-1. Import the GitHub repository in Vercel, or run `vercel` in this folder. The framework is detected and the build command stays `npm run build`.
-2. Set the function region close to the database (Singapore, `sin1`).
+1. Import the GitHub repository in Vercel, or run `vercel` in this folder. `vercel.json` sets the framework and the region (Singapore, next to the database).
+2. GitHub is not connected to the Vercel project, so a push does not update the site. Run `vercel deploy --prod`, or connect the repository in the project's Git settings.
 3. Add the variables, deploy, then set `APP_URL` to the real address and deploy again.
 
 ## 4. Check the live site

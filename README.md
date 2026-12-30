@@ -6,6 +6,8 @@ The brand is fictional. The phone number, email and address are placeholders unt
 
 ## What is in it
 
+Live: https://thanda-garam-lahore.vercel.app
+
 - **Customers:** menu with search and diet filter, dish customisation, cart, promo codes, delivery / pickup / dine-in, live order tracking, receipts, order again, saved addresses, feedback.
 - **Manager:** live orders, POS, menu, sizes and add-ons, riders, customers, feedback, messages, today's report.
 - **Owner:** all of that, plus revenue and profit reports, discounts, zones, locations, expenses, staff, settings and the audit log.
