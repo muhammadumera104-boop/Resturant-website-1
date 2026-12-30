@@ -44,7 +44,8 @@ No logo, photo, 3D asset, layout or line of copy was taken from any reference.
 - **Observed:** one choice per step, price on the button changes with every tap, a clear "full" message at the limit, one-tap removal.
 - **Useful:** the best customisation pattern of the seven.
 - **Implemented:** price on the Add button, "choose up to N" counters, options locked with a reason when a group is full, scoops that decide how many flavours are allowed.
-- **Excluded:** the wheel picker (hard with a keyboard or screen reader) and its phone-only layout.
+- **Also implemented (home page, "Apni ice cream banao"):** the curved picker wheel, scoops dropping into a cup that widens, the round add and remove button, "Surprise me". The wheel also works with arrow keys, and every item has a spoken name.
+- **Excluded:** its brand, pictures and phone-only layout.
 
 ### 6. Omakase counter
 - **Observed:** dark cinematic photos, tasting menu list, seat picker, evening summary.

@@ -1,6 +1,7 @@
 import { Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ApniIceCream } from "@/components/site/apni-ice-cream";
 import { ApniThali } from "@/components/site/apni-thali";
 import { CounterPicks } from "@/components/site/counter";
 import { Hours } from "@/components/site/footer";
@@ -35,6 +36,8 @@ export default async function Home() {
       details: [...(line.variant ? [line.variant.name] : []), ...line.options.map((o) => o.name)] }];
   });
   const thali = { hot: bowls(onThali.hot), cold: bowls(onThali.cold) };
+  const onSale = (slug: string) => menu.products.find((p) => p.slug === slug && p.available);
+  const scoops = onSale("scoops");
   const best = menu.bestSellerIds.flatMap((id) => menu.products.filter((p) => p.id === id && p.available)).slice(0, 4);
   const featured = [...menu.products].sort((a, b) => Number(b.featured) - Number(a.featured)).filter((p) => p.available);
   return (
@@ -43,6 +46,8 @@ export default async function Home() {
         about="One kitchen, two counters. Karahi, tikka and chai on the flame side. Lassi, kulfi and shakes on the ice side." />
 
       <ApniThali initial={temp} dishes={thali} currency={s.currency} />
+
+      {scoops && <ApniIceCream product={scoops} shakeHref={onSale("your-shake") ? "/item/your-shake" : null} currency={s.currency} />}
 
       <CounterPicks products={featured} initial={temp} currency={s.currency} />
 

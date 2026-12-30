@@ -48,6 +48,7 @@
   :focus-visible { outline: 3px solid var(--cold); outline-offset: 2px; }
   .on-colour :focus-visible, [data-temp="cold"] :focus-visible { outline-color: var(--ink); }
   .bg-world :focus-visible, .bg-hot :focus-visible, .bg-cold :focus-visible, .bg-ink :focus-visible { outline-color: #fff; }
+  .ice-panel :focus-visible { outline-color: var(--ink); }
   ::selection { background: var(--glow); color: var(--on-glow); }
 }
 
@@ -138,6 +139,16 @@
 .thali-serve { animation: thali-in .9s cubic-bezier(.2, .8, .2, 1) both; }
 .thali-serve .bowl-dish { animation: land .5s cubic-bezier(.3, .8, .3, 1.15) calc(.35s + var(--i) * .1s) both; }
 .dish-name { animation: dish-name .45s ease-out both; }
+@keyframes scoop-drop { 0% { transform: translateY(-320px); opacity: 0; } 55% { transform: none; opacity: 1; } 70% { transform: scale(1.12, .86); } 85% { transform: scale(.97, 1.04); } }
+@keyframes topping-in { from { transform: translateY(-70px); opacity: 0; } }
+.scoop-spot { transition: transform .4s cubic-bezier(.3, .8, .3, 1.1); }
+.scoop-drop { transform-origin: 0 0; animation: scoop-drop .6s ease-in both; }
+.topping-in { animation: topping-in .4s ease-in both; }
+.scoop-spot { filter: drop-shadow(0 4px 5px rgb(60 30 10 / .28)); }
+.cup-width { transform-origin: 200px 0; transition: transform .4s cubic-bezier(.3, .8, .3, 1.1); }
+.ice-wheel { --item: 5.25rem; --h: 23rem; height: var(--h); position: relative; overflow: hidden auto; scroll-snap-type: y mandatory; scrollbar-width: none; mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); padding-block: calc((var(--h) - var(--item)) / 2); }
+@media (min-width: 40rem) { .ice-wheel { --h: 27rem; } }
+.ice-wheel > button { display: grid; place-items: center start; width: 100%; height: var(--item); padding-left: .35rem; scroll-snap-align: center; }
 @keyframes stamp { from { transform: rotate(-4deg) scale(1.9); opacity: 0; } }
 .stamp-in { animation: stamp .3s ease-in both; }
 
