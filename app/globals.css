@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* The four brand colours come from settings and are written on <html> by app/layout.tsx. */
+:root {
+  --steel: #f3f5f4;
+  --paper: #ffffff;
+  --ink: #16130f;
+  --muted: #5c5a55;
+  --line: #d5dad8;
+  --ok: #17693a;
+  --bad: #b3200a;
+}
+[data-temp="hot"] { --world: var(--hot); --glow: var(--hot-accent); --on-world: var(--on-hot); --on-glow: var(--on-hot-accent); }
+[data-temp="cold"] { --world: var(--cold); --glow: var(--cold-accent); --on-world: var(--on-cold); --on-glow: var(--on-cold-accent); }
+
+@theme inline {
+  --color-steel: var(--steel);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-hot: var(--hot);
+  --color-cold: var(--cold);
+  --color-hot-accent: var(--hot-accent);
+  --color-cold-accent: var(--cold-accent);
+  --color-on-hot: var(--on-hot);
+  --color-on-cold: var(--on-cold);
+  --color-on-hot-accent: var(--on-hot-accent);
+  --color-on-cold-accent: var(--on-cold-accent);
+  --color-world: var(--world);
+  --color-glow: var(--glow);
+  --color-on-world: var(--on-world);
+  --color-on-glow: var(--on-glow);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-poster);
+  --font-urdu: var(--font-nastaliq);
+}
+
+@layer base {
+  html { background: var(--steel); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-padding-top: 9rem; }
+  body { font-family: var(--font-body), system-ui, sans-serif; font-size: 1rem; line-height: 1.55; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, [role="button"], summary, select, label:has(input:not(:disabled)) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--cold); outline-offset: 2px; }
+  .on-colour :focus-visible, [data-temp="cold"] :focus-visible { outline-color: var(--ink); }
+  .bg-world :focus-visible, .bg-hot :focus-visible, .bg-cold :focus-visible, .bg-ink :focus-visible { outline-color: #fff; }
+  ::selection { background: var(--glow); color: var(--on-glow); }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 64rem) { .wrap { padding-inline: 2.5rem; } }
+  .display { font-family: var(--font-poster), Impact, sans-serif; line-height: 1; letter-spacing: -0.01em; font-weight: 400; }
+  .urdu { font-family: var(--font-nastaliq), serif; line-height: 2; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1.15rem; border: 2px solid var(--ink); border-radius: .35rem; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.2; text-align: center; transition: transform .12s, background-color .15s, color .15s; }
+  .btn:hover:not(:disabled) { background: var(--world, var(--hot)); color: var(--on-world, #fff); }
+  .btn:active:not(:disabled) { transform: translateY(2px); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: .5; }
+  .btn-line { background: transparent; color: inherit; border-color: currentColor; }
+  .btn-line:hover:not(:disabled) { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn-glow { background: var(--glow); color: var(--on-glow); border-color: var(--glow); }
+  .btn-glow:hover:not(:disabled) { background: #fff; color: var(--ink); }
+  .btn-bad { background: transparent; color: var(--bad); border-color: var(--bad); }
+  .btn-bad:hover:not(:disabled) { background: var(--bad); color: #fff; }
+  .btn-small { min-height: 2.25rem; padding: .25rem .75rem; font-size: .9rem; }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: .35rem; flex: none; }
+  .icon-btn:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+  .field { display: block; width: 100%; min-height: 2.75rem; padding: .55rem .8rem; border: 1.5px solid #8b8f8c; border-radius: .35rem; background: #fff; color: var(--ink); font-size: 1rem; }
+  .field:focus-visible { outline-offset: 0; }
+  .field[aria-invalid="true"] { border-color: var(--bad); }
+  textarea.field { min-height: 5.5rem; }
+  .label { display: block; margin-bottom: .3rem; font-weight: 600; }
+  .hint { font-size: .9rem; color: var(--muted); }
+  .error { font-size: .95rem; font-weight: 600; color: var(--bad); }
+  .link { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1.5px; font-weight: 600; }
+  .link:hover { text-decoration-thickness: 3px; }
+
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: .5rem; }
+  .tag { display: inline-flex; align-items: center; gap: .3rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .85rem; font-weight: 700; line-height: 1.5; background: #e6eae8; color: var(--ink); white-space: nowrap; }
+
+  /* The till receipt: used for every order summary. The torn edge is a mask, so it works on any colour. */
+  .receipt { background: #fff; color: var(--ink); padding: 1.5rem 1.25rem 2rem; font-variant-numeric: tabular-nums;
+    --tooth: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+    -webkit-mask: var(--tooth); mask: var(--tooth); }
+  .receipt hr { border: 0; border-top: 2px dashed #a9aeab; margin-block: .9rem; }
+
+  .stamp { display: inline-block; padding: .15rem .6rem; border: 3px solid currentColor; border-radius: .3rem; font-family: var(--font-poster); transform: rotate(-4deg); }
+  .table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .table th { text-align: left; font-size: .9rem; font-weight: 600; color: var(--muted); padding: .6rem .75rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .table td { padding: .7rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table tr:last-child td { border-bottom: 0; }
+  .table .num { text-align: right; white-space: nowrap; }
+  .overflow-x-auto .table td:first-child { min-width: 10rem; } /* keeps names readable when the table scrolls on a phone */
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+}
+
+.world { transition: background-color .45s ease, color .3s ease; }
+@keyframes serve { from { transform: translateY(18%) rotate(5deg); opacity: 0; } }
+.serve { animation: serve .55s cubic-bezier(.2, .9, .25, 1.1) both; }
+@keyframes stamp { from { transform: rotate(-4deg) scale(1.9); opacity: 0; } }
+.stamp-in { animation: stamp .3s ease-in both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .no-print { display: none !important; }
+  html { background: #fff; }
+  .receipt { mask: none; -webkit-mask: none; }
+}
