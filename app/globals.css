@@ -102,8 +102,42 @@
 }
 
 .world { transition: background-color .45s ease, color .3s ease; }
-@keyframes serve { from { transform: translateY(18%) rotate(5deg); opacity: 0; } }
-.serve { animation: serve .55s cubic-bezier(.2, .9, .25, 1.1) both; }
+
+/* The steel thali. Bowls sit on a circle; --front is where the turned-to bowl stops (0 = top, -90 = left). */
+.thali {
+  --front: 0deg;
+  position: relative; aspect-ratio: 1; border-radius: 50%; container-type: inline-size; color: var(--ink);
+  background:
+    radial-gradient(closest-side, transparent 88%, rgb(255 255 255 / .9) 89.5%, rgb(0 0 0 / .22) 91%, transparent 93%),
+    radial-gradient(closest-side, rgb(255 255 255 / .55), transparent 80%),
+    conic-gradient(from 25deg, #c6cbcb, #f6f8f8, #b3b9ba, #eceff0, #c0c6c7, #fafbfb, #aeb5b6, #e8ecec, #c6cbcb);
+  box-shadow: 0 24px 48px rgb(0 0 0 / .3), inset 0 0 0 3px rgb(255 255 255 / .7);
+}
+.thali-middle { position: absolute; inset: 28%; display: grid; place-content: center; justify-items: center; text-align: center; }
+.bowl {
+  position: absolute; left: 50%; top: 50%; width: 22cqw; height: 22cqw; margin: -11cqw; border-radius: 50%; cursor: pointer;
+  --a: calc(var(--front) + var(--angle));
+  transform: rotate(var(--a)) translateY(-34cqw) rotate(calc(-1 * var(--a))) scale(var(--size, 1));
+  transition: transform .9s cubic-bezier(.45, .05, .2, 1);
+}
+.bowl-front { --size: 1.5; z-index: 1; }
+.bowl-dish {
+  position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: #d9dddd;
+  border: max(3px, 1cqw) solid #eef1f1; box-shadow: 0 0 0 1px rgb(0 0 0 / .25), 0 1.5cqw 3cqw rgb(0 0 0 / .35); transition: border-color .5s ease;
+}
+.bowl-front .bowl-dish { border-color: var(--glow); }
+.hero-thali { position: relative; order: 1; height: 62vw; margin-top: 7vw; }
+.hero-thali .thali { position: absolute; top: 0; left: 50%; width: 118vw; margin-left: -59vw; }
+@media (min-width: 640px) {
+  .hero-thali { position: absolute; inset: 0; order: 0; height: auto; margin: 0; }
+  .hero-thali .thali { --front: -90deg; left: calc(50% + 7vw); margin: 0; width: min(56vw, 60rem); top: 50%; translate: 0 -50%; }
+}
+@keyframes thali-in { from { transform: translateX(-12%) scale(.72); opacity: 0; } }
+@keyframes land { from { transform: translateY(-60%) scale(1.7); opacity: 0; } }
+@keyframes dish-name { from { transform: translateY(60%); opacity: 0; } }
+.thali-serve { animation: thali-in .9s cubic-bezier(.2, .8, .2, 1) both; }
+.thali-serve .bowl-dish { animation: land .5s cubic-bezier(.3, .8, .3, 1.15) calc(.35s + var(--i) * .1s) both; }
+.dish-name { animation: dish-name .45s ease-out both; }
 @keyframes stamp { from { transform: rotate(-4deg) scale(1.9); opacity: 0; } }
 .stamp-in { animation: stamp .3s ease-in both; }
 

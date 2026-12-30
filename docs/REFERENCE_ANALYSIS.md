@@ -1,6 +1,6 @@
 # Reference analysis
 
-Seven Instagram reels were supplied. All seven were reachable. Each was opened on its own and inspected through sampled still frames (8 per reel; 10 for reel 1) spread across its length. **Audio was not reviewed, and motion between the sampled frames was inferred, not watched.** Some samples of reel 3 repeated because of buffering, so it is the least completely seen.
+Seven Instagram reels were supplied. All seven were reachable. Each was opened on its own and inspected through sampled still frames (8 per reel; 10 for reel 1) spread across its length. **Audio was not reviewed, and motion between the sampled frames was inferred, not watched.** Some samples of reel 3 repeated because of buffering, so it was gone through a second time in smaller steps, to see how its table turns.
 
 No logo, photo, 3D asset, layout or line of copy was taken from any reference.
 
@@ -31,8 +31,8 @@ No logo, photo, 3D asset, layout or line of copy was taken from any reference.
 ### 3. Dim sum and wok
 - **Observed:** round-table hero turning between dishes; set builder with a live total; category thumbnail strip; tilted drink cards.
 - **Useful:** thumbnail category navigation; a total that is always visible.
-- **Implemented:** sticky category strip with photos, sticky cart total on phones.
-- **Excluded:** rotating table, fire slider, running marquee.
+- **Implemented:** sticky category strip with photos, sticky cart total on phones; the hero is a steel thali that turns from dish to dish; "Apni thali banao", where a tapped dish flies onto the thali and the total counts up.
+- **Excluded:** its 3D table and food, fire slider, running marquee.
 
 ### 4. Espresso bar
 - **Observed:** slab lettering, one process told in large numbers, colour change per step.

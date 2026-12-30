@@ -1,32 +1,48 @@
 import { Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ApniThali } from "@/components/site/apni-thali";
 import { CounterPicks } from "@/components/site/counter";
 import { Hours } from "@/components/site/footer";
-import { Hero, type HeroDish } from "@/components/site/hero";
+import { Hero } from "@/components/site/hero";
 import { OfferCard } from "@/components/site/offer";
 import { ProductTile, tileGrid } from "@/components/site/product-tile";
+import type { ThaliDish } from "@/components/site/thali";
 import { money } from "@/lib/format";
 import { getMenu } from "@/lib/menu";
 import { openText } from "@/lib/open-text";
-import { startingPrice } from "@/lib/pricing";
+import { defaultSelection, priceLine } from "@/lib/pricing";
 import { publicOffers, publishedReviews } from "@/lib/public";
 import { getSettings } from "@/lib/settings";
 import { getTemp } from "@/lib/temp";
 
+const onThali = {
+  hot: ["chicken-karahi", "chicken-tikka", "chicken-biryani", "butter-chicken", "halwa-puri", "aloo-paratha", "masala-chai"],
+  cold: ["scoops", "mango-lassi", "pista-kulfi", "falooda", "gol-gappay", "mint-margarita", "strawberry-shake"],
+};
+
 export default async function Home() {
   const [s, menu, temp] = await Promise.all([getSettings(), getMenu(), getTemp()]);
   const [offers, reviews] = await Promise.all([publicOffers(s.currency, s.timezone), publishedReviews(3)]);
-  const dish = (slug: string, width: number, height: number): HeroDish => {
-    const p = menu.products.find((x) => x.slug === slug);
-    return { slug, cut: `/cut/${slug}.webp`, width, height, name: p?.name ?? "Today's dish", price: p ? money(startingPrice(p), s.currency) : "" };
-  };
+  // Only dishes that can go straight into the cart in their default size.
+  const bowls = (slugs: string[]): ThaliDish[] => slugs.flatMap((slug) => {
+    const p = menu.products.find((x) => x.slug === slug && x.available);
+    if (!p?.image) return [];
+    const pick = defaultSelection(p);
+    const line = priceLine(p, pick);
+    if (!line.ok) return [];
+    return [{ ...pick, slug, name: p.name, image: p.image, unitPrice: line.unitPrice, price: money(line.unitPrice, s.currency),
+      details: [...(line.variant ? [line.variant.name] : []), ...line.options.map((o) => o.name)] }];
+  });
+  const thali = { hot: bowls(onThali.hot), cold: bowls(onThali.cold) };
   const best = menu.bestSellerIds.flatMap((id) => menu.products.filter((p) => p.id === id && p.available)).slice(0, 4);
   const featured = [...menu.products].sort((a, b) => Number(b.featured) - Number(a.featured)).filter((p) => p.available);
   return (
     <>
-      <Hero initial={temp} dishes={{ hot: dish("beef-nihari", 861, 708), cold: dish("scoops", 687, 872) }} status={openText(s)}
+      <Hero initial={temp} dishes={thali} status={openText(s)}
         about="One kitchen, two counters. Karahi, tikka and chai on the flame side. Lassi, kulfi and shakes on the ice side." />
+
+      <ApniThali initial={temp} dishes={thali} currency={s.currency} />
 
       <CounterPicks products={featured} initial={temp} currency={s.currency} />
 

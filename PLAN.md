@@ -37,6 +37,8 @@ Restaurant and café ecosystem: customer site, ordering, owner and manager dashb
 10. [x] Gap analysis, fixes, documents
 11. [x] GitHub, Vercel, live check of the public pages, a new customer account, and one delivery order placed and cancelled (pickup and staff sign-in are still to be tried live)
 
+12. [ ] Turning thali in the hero and "Apni thali banao": `components/site/hero.tsx`, `thali.tsx`, `apni-thali.tsx`, `lib/thali.ts`. Built and tested locally; push and live update wait for the owner's yes
+
 ## Waiting on the owner
 
 - Owner sign-in on the live site, to try one photo upload.
