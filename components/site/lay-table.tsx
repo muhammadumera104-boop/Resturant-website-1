@@ -22,7 +22,7 @@ export function LayTable({ dishes, currency }: { dishes: ThaliDish[]; currency: 
         ))}
       </ul>
       <div className="order-1 grid gap-5 lg:sticky lg:top-24 lg:order-2">
-        <div aria-hidden="true" className="truck-border rounded-lg">
+        <div aria-hidden="true" className="wood-frame rounded-lg">
           <div className="flex min-h-[20rem] flex-wrap content-center items-center justify-center gap-[3%] rounded bg-hot p-5 sm:min-h-[26rem]">
             {lines.map((d) => (
               <div key={d.slug} className="dish-drop relative w-[29%] sm:w-[22%]">
@@ -33,9 +33,9 @@ export function LayTable({ dishes, currency }: { dishes: ThaliDish[]; currency: 
             {!lines.length && <p className="display text-2xl text-on-hot">The cloth is empty</p>}
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-hot-accent p-5 text-on-hot-accent">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-current/30 pt-5">
           <p aria-live="polite"><span className="display block text-3xl">{money(total, currency)}</span>{lines.reduce((n, d) => n + d.quantity, 0)} on the table</p>
-          <AddDish lines={lines} name="Your dastarkhwan" label="Add table to cart" className="btn bg-ink text-white" />
+          <AddDish lines={lines} name="Your dastarkhwan" label="Add table to cart" className="btn btn-glow" />
         </div>
       </div>
     </div>

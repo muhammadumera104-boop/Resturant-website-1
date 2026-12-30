@@ -84,7 +84,7 @@ export const expense = z.object({ category: text("Category", 40, 2), description
 export const staff = z.object({ name: text("Name", 80, 2), email, phone, role: z.enum(["OWNER", "MANAGER", "RIDER"]), active: z.boolean(), canManageInventory: z.boolean(), vehicle: optional(60), password: z.union([z.literal("").transform(() => undefined), password]).optional() });
 export const flags = z.object({ available: z.boolean(), active: z.boolean(), featured: z.boolean(), published: z.boolean(), handled: z.boolean() }).partial();
 export const reorder = z.object({ resource: z.enum(["categories", "products", "zones"]), ids: z.array(id).min(1).max(500) });
-const colour = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a colour like #C4125A.");
+const colour = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a colour like #241510.");
 const minutes = z.number().int().min(0).max(2880);
 export const settings = z.object({
   name: text("Name", 60, 2), nameUrdu: z.string().trim().max(60), tagline: text("Tagline", 140, 3), about: text("About", 2000, 10), logoUrl: z.union([z.literal("").transform(() => null), z.null(), image]), faviconUrl: z.union([z.literal("").transform(() => null), z.null(), image]),

@@ -7,7 +7,8 @@ import { money } from "@/lib/format";
 import { defaultSelection, priceLine, startingPrice, type MenuProduct } from "@/lib/pricing";
 import { addLine } from "./cart";
 
-const tone = { HOT: "bg-hot-accent text-on-hot-accent", COLD: "bg-cold-accent text-on-cold-accent", BOTH: "bg-white text-ink" };
+/** Which counter the dish comes from, shown as a thin edge under its photo. */
+const edge = { HOT: "border-hot-accent", COLD: "border-cold-accent", BOTH: "border-line" };
 
 export function Price({ product, currency }: { product: MenuProduct; currency: string }) {
   const many = product.variants.length > 1;
@@ -33,8 +34,8 @@ export function ProductTile({ product, currency, priority = false }: { product: 
     setTimeout(() => setAdded(false), 1500);
   };
   return (
-    <article className={`group relative flex flex-col overflow-hidden rounded-lg ${tone[product.temperature]}`}>
-      <div className="relative aspect-[4/3] overflow-hidden bg-line">
+    <article className="group relative flex flex-col overflow-hidden rounded-md bg-white text-ink">
+      <div className={`relative aspect-[4/3] overflow-hidden border-b-2 bg-line ${edge[product.temperature]}`}>
         {product.image && <Image src={product.image} alt={product.alt} fill priority={priority} sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
           className={`object-cover transition-transform duration-300 group-hover:scale-105 ${product.available ? "" : "grayscale"}`} />}
         {!product.available ? <span className="tag absolute left-2 top-2 bg-ink text-white">Sold out today</span>
@@ -42,14 +43,14 @@ export function ProductTile({ product, currency, priority = false }: { product: 
       </div>
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         <h3 className="text-lg font-bold leading-snug"><Link href={`/item/${product.slug}`} className="after:absolute after:inset-0">{product.name}</Link></h3>
-        <p className="mt-1 hidden text-[.95rem] leading-snug sm:line-clamp-2">{product.description}</p>
+        <p className="mt-1 hidden text-[.95rem] leading-snug text-muted sm:line-clamp-2">{product.description}</p>
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <div className="leading-snug">
             <Price product={product} currency={currency} />
             <span className="mt-0.5 flex items-center gap-1 text-sm"><Clock size={14} aria-hidden />{product.prepMinutes} min</span>
           </div>
           {product.available && (simple ? (
-            <button type="button" onClick={add} aria-label={`Add ${product.name} to cart`} className="icon-btn relative z-10 bg-ink text-white hover:bg-white hover:text-ink">
+            <button type="button" onClick={add} aria-label={`Add ${product.name} to cart`} className="icon-btn relative z-10 bg-ink text-white hover:bg-hot-accent hover:text-on-hot-accent">
               {added ? <Check size={20} /> : <Plus size={20} />}
             </button>
           ) : <span aria-hidden className="icon-btn bg-ink text-white"><Plus size={20} /></span>)}

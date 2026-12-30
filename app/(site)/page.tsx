@@ -83,10 +83,8 @@ export default async function Home() {
 
       {offers.length > 0 && (
         <section className="wrap py-16 lg:py-24" aria-labelledby="offers">
-          <div className="world rounded-xl bg-glow p-5 text-on-glow sm:p-10">
-            <h2 id="offers" className="display mb-6 text-4xl sm:text-5xl">Offers this week</h2>
-            <div className="grid gap-4 text-ink md:grid-cols-3">{offers.slice(0, 3).map((o) => <OfferCard key={o.code} offer={o} />)}</div>
-          </div>
+          <h2 id="offers" className="display mb-6 text-4xl sm:text-5xl">Offers this week</h2>
+          <div className="border-b border-line">{offers.slice(0, 3).map((o) => <OfferCard key={o.code} offer={o} />)}</div>
         </section>
       )}
 
@@ -114,7 +112,7 @@ export default async function Home() {
             <ul className="grid gap-8 md:grid-cols-3">
               {reviews.map((r) => (
                 <li key={r.id}>
-                  <p className="flex gap-0.5 text-world"><span className="sr-only">{r.rating} out of 5</span>{Array.from({ length: r.rating }, (_, i) => <Star key={i} size={20} fill="currentColor" aria-hidden />)}</p>
+                  <p className="flex gap-0.5 text-[#A8711F]"><span className="sr-only">{r.rating} out of 5</span>{Array.from({ length: r.rating }, (_, i) => <Star key={i} size={20} fill="currentColor" aria-hidden />)}</p>
                   <blockquote className="mt-3 text-xl font-medium leading-snug">{r.comment}</blockquote>
                   <p className="mt-3 font-semibold">{r.name}{r.isSample && <span className="tag ml-2">Sample review</span>}</p>
                 </li>

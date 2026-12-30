@@ -34,7 +34,7 @@ export function PileUp({ dishes, currency }: { dishes: ThaliDish[]; currency: st
             {dishes.map((dish) => (
               <li key={dish.slug} className="relative">
                 <button type="button" onClick={() => add(dish.slug)} className="block w-full text-left transition-transform active:scale-95">
-                  <span className="relative block aspect-square overflow-hidden rounded-xl">
+                  <span className="relative block aspect-square overflow-hidden rounded-md">
                     <Image src={dish.image} alt="" fill sizes="(min-width: 1024px) 12vw, 32vw" className="object-cover" />
                     <span className="absolute right-1.5 bottom-1.5 grid size-8 place-items-center rounded-full bg-paper text-ink"><Plus aria-hidden size={18} /></span>
                   </span>
@@ -55,30 +55,38 @@ export function PileUp({ dishes, currency }: { dishes: ThaliDish[]; currency: st
           <div aria-hidden="true" className="mx-auto w-full max-w-80">
             <div className="flex min-h-28 flex-wrap-reverse items-end justify-center gap-y-0 px-6">
               {pile.slice(0, 14).map((slug, i) => (
-                <span key={i} className="pile-in relative -mx-1.5 -mb-3 size-16 overflow-hidden rounded-full border-4 border-steel bg-steel shadow-md">
+                <span key={i} className="pile-in relative -mx-1.5 -mb-3 size-16 overflow-hidden rounded-full border-2 border-[#4a4744] bg-ink shadow-lg">
                   <Image src={dishes.find((d) => d.slug === slug)!.image} alt="" fill sizes="64px" className="object-cover" />
                 </span>
               ))}
             </div>
             <div key={pile.length} className={pile.length ? "scale-dip" : ""}>
-              <div className="relative h-5 rounded-b-[2rem] rounded-t-md bg-linear-to-b from-[#dfe5e3] to-[#9aa5a2]" />
-              <div className="mx-auto h-4 w-16 bg-[#7d8885]" />
+              <div className="scale-pan" />
+              <div className="scale-neck" />
             </div>
-            <div className="rounded-t-[3rem] rounded-b-2xl bg-hot p-5">
+            <div className="scale-body">
               <svg viewBox="0 0 200 200" className="w-full">
-                <circle cx="100" cy="100" r="98" fill="#fff" />
+                <defs>
+                  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f0d79a" /><stop offset=".3" stopColor="#a57a34" /><stop offset=".55" stopColor="#e3c27a" /><stop offset="1" stopColor="#6d4c1b" /></linearGradient>
+                  <radialGradient id="dial"><stop offset=".7" stopColor="#f3f0e6" /><stop offset="1" stopColor="#c9c3b1" /></radialGradient>
+                  <linearGradient id="glass" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".55" /><stop offset=".45" stopColor="#fff" stopOpacity="0" /></linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="99" fill="url(#brass)" />
+                <circle cx="100" cy="100" r="92" fill="#3b2a12" />
+                <circle cx="100" cy="100" r="91" fill="url(#dial)" />
                 {Array.from({ length: 26 }, (_, i) => (
-                  <line key={i} x1="100" y1="8" x2="100" y2={i % 5 ? 15 : 22} stroke="var(--ink)" strokeWidth={i % 5 ? 1.5 : 3} transform={`rotate(${angle(i * 200)} 100 100)`} />
+                  <line key={i} x1="100" y1="14" x2="100" y2={i % 5 ? 20 : 26} stroke="var(--ink)" strokeWidth={i % 5 ? .8 : 1.8} transform={`rotate(${angle(i * 200)} 100 100)`} />
                 ))}
                 {marks.map((m) => {
                   const a = ((angle(m) - 90) * Math.PI) / 180;
-                  return <text key={m} x={(100 + 66 * Math.cos(a)).toFixed(1)} y={(105 + 66 * Math.sin(a)).toFixed(1)} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink)">{m}</text>;
+                  return <text key={m} x={(100 + 62 * Math.cos(a)).toFixed(1)} y={(105 + 62 * Math.sin(a)).toFixed(1)} textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--ink)">{m}</text>;
                 })}
                 <text x="100" y="152" textAnchor="middle" fontSize="12" fill="#5b5650">{currency === "PKR" ? "Rs" : currency}</text>
                 <g className="needle" style={{ transform: `rotate(${angle(total)}deg)` }}>
-                  <path d="M100 26 L105 108 L95 108 Z" fill="var(--hot)" />
+                  <path d="M100 22 L102.4 116 L97.6 116 Z" fill="#8c2a18" />
                 </g>
-                <circle cx="100" cy="100" r="9" fill="var(--ink)" />
+                <circle cx="100" cy="100" r="7" fill="url(#brass)" />
+                <circle cx="100" cy="100" r="91" fill="url(#glass)" />
               </svg>
             </div>
           </div>

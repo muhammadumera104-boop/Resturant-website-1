@@ -7,7 +7,7 @@ import { money } from "@/lib/format";
 import { defaultSelection, priceLine, type MenuProduct } from "@/lib/pricing";
 import { AddDish } from "./add-dish";
 
-const grounds = ["bg-hot text-on-hot", "bg-[#1F5130] text-white"];
+const grounds = ["bg-hot text-on-hot", "bg-ink text-white"];
 const sizes = [0.72, 0.86, 1];
 
 /** One big pizza on the table. Changing it rolls the old one away; the size buttons change the real size on screen. */
@@ -38,7 +38,7 @@ export function PizzaTable({ products, currency }: { products: MenuProduct[]; cu
             <div className="mt-2 flex flex-wrap gap-2">
               {variants.map((v, i) => (
                 <button key={v.id} type="button" aria-pressed={i === at} onClick={() => setSize(i)}
-                  className={`min-h-12 rounded-full border-2 border-current px-5 font-semibold ${i === at ? "bg-white text-ink" : ""}`}>{v.name}</button>
+                  className={`min-h-12 rounded-md border border-current/50 px-5 font-semibold ${i === at ? "bg-white text-ink" : ""}`}>{v.name}</button>
               ))}
             </div>
           </fieldset>
@@ -53,7 +53,7 @@ export function PizzaTable({ products, currency }: { products: MenuProduct[]; cu
           <div className="mt-8 flex gap-3" role="group" aria-label="Choose a pizza">
             {pizzas.map((p, i) => (
               <button key={p.id} type="button" aria-pressed={i === index} onClick={() => setIndex(i)} aria-label={p.name}
-                className={`relative size-20 rounded-full transition-transform ${i === index ? "ring-4 ring-white" : "opacity-80 hover:scale-105"}`}>
+                className={`relative size-20 rounded-full transition-transform ${i === index ? "ring-2 ring-white" : "opacity-80 hover:scale-105"}`}>
                 <Image src={`/cut/${p.slug}.webp`} alt="" fill sizes="80px" className="object-contain" />
               </button>
             ))}

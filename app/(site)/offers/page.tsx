@@ -15,11 +15,11 @@ export default async function OffersPage() {
   const reduced = menu.products.filter((p) => p.discountedPrice !== null && p.available);
   return (
     <>
-      <Band title="Offers" lead="Copy a code, paste it in the cart. One code per order." />
+      <Band photo="chicken-karahi" title="Offers" lead="Copy a code, paste it in the cart. One code per order." />
       <div className="wrap grid gap-14 py-10 lg:py-16">
         <section>
           <h2 className="mb-5 text-2xl font-bold">Codes</h2>
-          {offers.length ? <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{offers.map((o) => <OfferCard key={o.code} offer={o} />)}</div> : <p>No codes are running right now. <Link className="link" href="/menu">The menu</Link> is still open.</p>}
+          {offers.length ? <div className="border-b border-line">{offers.map((o) => <OfferCard key={o.code} offer={o} />)}</div> : <p>No codes are running right now. <Link className="link" href="/menu">The menu</Link> is still open.</p>}
         </section>
         {reduced.length > 0 && <section><h2 className="mb-5 text-2xl font-bold">Lower price today</h2><ul className={tileGrid}>{reduced.map((p) => <li key={p.id} className="contents"><ProductTile product={p} currency={s.currency} /></li>)}</ul></section>}
       </div>

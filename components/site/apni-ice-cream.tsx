@@ -115,11 +115,11 @@ export function ApniIceCream({ product, shakeHref, currency }: { product: MenuPr
           <p className="mt-3 max-w-md text-lg font-medium">Turn the wheel and tap + to drop it in. Up to {room} flavours, then sauce and toppings.</p>
           {shakeHref && <p className="mt-4">Want to drink it instead? <Link href={shakeHref} className="link">Build your own shake</Link></p>}
         </div>
-        <div className="ice-panel w-full rounded-3xl bg-[#fff6e4] p-4 text-ink sm:p-6">
+        <div className="ice-panel w-full rounded-lg bg-steel p-4 text-ink sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <button type="button" className="icon-btn rounded-full! bg-white" aria-label="Start again" onClick={() => change(plain())}><RotateCcw aria-hidden="true" size={20} /></button>
             <div className="text-right">
-              <button type="button" className="btn rounded-full! border-white! bg-white! text-ink! hover:border-ink!" onClick={() => change(surprisePick(groups, room), true)}><Shuffle aria-hidden="true" size={18} />Surprise me</button>
+              <button type="button" className="btn border-white! bg-white! text-ink! hover:border-ink!" onClick={() => change(surprisePick(groups, room), true)}><Shuffle aria-hidden="true" size={18} />Surprise me</button>
               <p className="mt-2 font-bold">{now.group.name} {!now.swap && <span className="ml-1 rounded-full bg-cold px-2 py-0.5 text-sm text-on-cold">{now.count}/{now.limit}</span>}</p>
             </div>
           </div>
@@ -136,7 +136,7 @@ export function ApniIceCream({ product, shakeHref, currency }: { product: MenuPr
                   <button key={option.id} type="button" tabIndex={middle ? 0 : -1} aria-pressed={on} aria-disabled={middle ? locked : undefined}
                     aria-label={`${option.name}${soldOut ? ", sold out" : option.priceDelta > 0 ? `, ${money(option.priceDelta, currency)} extra` : ""}`}
                     onClick={() => { if (!middle) turnTo(i); else if (!locked) toggle(item); }}>
-                    <span className={`relative grid size-20 place-items-center rounded-full border-4 transition-colors ${on && !swap ? "bg-bad text-white" : "bg-white"} ${middle ? "border-cold" : "border-transparent"} ${soldOut ? "opacity-40" : ""}`}>
+                    <span className={`relative grid size-20 place-items-center rounded-full border-2 transition-colors ${on && !swap ? "bg-bad text-white" : "bg-white"} ${middle ? "border-cold" : "border-transparent"} ${soldOut ? "opacity-40" : ""}`}>
                       {on && !swap ? <><Trash2 aria-hidden="true" size={26} /><span aria-hidden="true" className="absolute -top-1 -left-1 rounded-full bg-ink px-1.5 text-xs font-bold">1×</span></>
                         : picture ? <span aria-hidden="true" className="size-14 bg-contain bg-center bg-no-repeat" style={{ backgroundImage: `url(${picture})` }} />
                         : /cup/i.test(option.name) ? <CupPicture /> : <span aria-hidden="true" className="display text-2xl">{option.name[0]}</span>}
@@ -160,7 +160,7 @@ export function ApniIceCream({ product, shakeHref, currency }: { product: MenuPr
           <p role="status" className="mt-2 min-h-7 font-semibold">
             {added ? <>Your ice cream is in the cart. <Link href="/cart" className="link">Open cart</Link></> : hint}
           </p>
-          <button type="button" className="btn mt-2 min-h-14! w-full rounded-full! border-cold! bg-cold! text-lg text-on-cold! enabled:hover:border-ink! enabled:hover:bg-ink! enabled:hover:text-white!" disabled={!line.ok}
+          <button type="button" className="btn mt-2 min-h-14! w-full border-cold! bg-cold! text-lg text-on-cold! enabled:hover:border-ink! enabled:hover:bg-ink! enabled:hover:text-white!" disabled={!line.ok}
             onClick={() => { addLine({ ...selection, slug: product.slug, name: product.name, image: product.image ?? "", details, unitPrice: line.unitPrice }); change(plain()); setAdded(true); }}>
             <ShoppingBag aria-hidden="true" size={20} />
             {scoops.length ? `Add to cart, ${money(line.unitPrice, currency)}` : `Pick a flavour, from ${money(startingPrice(product), currency)}`}

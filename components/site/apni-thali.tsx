@@ -39,7 +39,7 @@ export function ApniThali({ initial, dishes, currency }: { initial: Temp; dishes
   }
 
   return (
-    <section id="apni-thali" aria-labelledby="apni-thali-title" className="world scroll-mt-16 overflow-hidden bg-glow py-14 text-on-glow lg:py-20">
+    <section id="apni-thali" aria-labelledby="apni-thali-title" className="world scroll-mt-16 overflow-hidden bg-world py-14 text-on-world lg:py-20">
       <div className="wrap grid items-center gap-x-14 gap-y-7 lg:grid-cols-2">
         <div className="lg:col-start-2 lg:row-start-1 lg:self-end">
           <h2 id="apni-thali-title" className="display text-4xl sm:text-6xl">Apni thali banao</h2>
@@ -60,7 +60,7 @@ export function ApniThali({ initial, dishes, currency }: { initial: Temp; dishes
                   <button type="button" aria-pressed={on} disabled={full && !on} onClick={(e) => toggle(dish, e)} className="group block w-full text-left disabled:opacity-45">
                     <span className="relative block aspect-square w-full">
                       <Image src={dish.image} alt="" fill sizes="140px" className={`rounded-full object-cover transition-[opacity,scale] ${on ? "scale-90 opacity-40" : "group-hover:scale-105"}`} />
-                      <span className="absolute bottom-0 right-0 grid size-8 place-items-center rounded-full bg-ink text-white">
+                      <span className="absolute bottom-0 right-0 grid size-8 place-items-center rounded-full bg-glow text-on-glow">
                         {on ? <Check aria-hidden="true" size={18} /> : <Plus aria-hidden="true" size={18} />}
                       </span>
                     </span>
@@ -72,7 +72,7 @@ export function ApniThali({ initial, dishes, currency }: { initial: Temp; dishes
             })}
           </ul>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <button type="button" className="btn min-h-13! text-lg" disabled={!picked.length}
+            <button type="button" className="btn btn-glow min-h-13! text-lg" disabled={!picked.length}
               onClick={() => { picked.forEach(({ price: _, ...line }) => addLine(line)); setPicked([]); setAdded(true); }}>
               <ShoppingBag aria-hidden="true" size={20} />
               {picked.length ? `Add thali to cart, ${money(total, currency)}` : "Add thali to cart"}

@@ -7,8 +7,8 @@ Restaurant and café ecosystem: customer site, ordering, owner and manager dashb
 - **Name:** Thanda Garam (ٹھنڈا گرم), from the question every Pakistani host asks: "Thanda lenge ya garam?"
 - **Default avoided:** cream paper, serif, terracotta, centred headline with two buttons.
 - **Signature:** one Thanda/Garam switch. It recolours the site and filters the menu by temperature.
-- **Colours, from Lahori truck art:** **Garam** rani pink `#C4125A`, marigold `#FFB400`. **Thanda** peacock `#00655F`, mint `#B8F2DC`. **Neutral** ground `#F4F7EC`, ink `#14211C`.
-- **Type:** Dela Gothic One (poster), Hanken Grotesk (everything read), Noto Nastaliq Urdu (the name).
+- **Colours, iron, brass and frost:** **Garam** black iron `#241510`, brass `#E8A33D`. **Thanda** slate `#0E2326`, frost `#BFE3DC`. **Neutral** stone `#EDEDEA`, ink `#191817`.
+- **Type:** Marcellus (titles), Hanken Grotesk (everything read), Noto Nastaliq Urdu (the name).
 
 ## Decisions
 
@@ -40,6 +40,7 @@ Restaurant and café ecosystem: customer site, ordering, owner and manager dashb
 12. [x] Turning thali in the hero and "Apni thali banao": `components/site/hero.tsx`, `thali.tsx`, `apni-thali.tsx`, `lib/thali.ts`. Pushed and live on 2026-12-30
 13. [x] "Apni ice cream banao" with a curved picker wheel: `components/site/apni-ice-cream.tsx`, `ice-cream.tsx`, `lib/scoops.ts`, `public/ice/`. Live and checked
 14. [x] New colours, plus the remaining reel ideas: home sections, `/chai`, `/dastarkhwan`, `/reserve`, `/admin/bookings`. Live 2026-12-31. A real booking on the live site has not been tried
+15. [ ] Realistic redesign: dark natural colours, larger real photos, calmer type, steel ice cream cup. Done locally, waiting for the go-ahead to put live (push, Neon migration, deploy).
 
 ## Waiting on the owner
 

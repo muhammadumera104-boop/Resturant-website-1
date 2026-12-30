@@ -17,7 +17,7 @@ const spreads: { name: string; feeds: string; dishes: Record<string, number> }[]
   { name: "Family", feeds: "For four", dishes: { "chicken-karahi": 1, "chicken-biryani": 2, "daal-makhani": 1, "doodh-patti": 4 } },
   { name: "Party", feeds: "For eight", dishes: { "chicken-karahi": 2, "chicken-tikka": 3, "chicken-biryani": 4, "gulab-jamun": 4, "mint-margarita": 8 } },
 ];
-const tones = ["bg-hot-accent text-on-hot-accent", "bg-hot text-on-hot", "bg-cold text-on-cold", "bg-ink text-white"];
+const tones = ["bg-hot text-on-hot", "bg-ink text-white", "bg-cold text-on-cold", "bg-hot text-on-hot"];
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
@@ -80,7 +80,7 @@ export default async function DastarkhwanPage() {
               <p className="mt-5 max-w-md text-lg">Friday lunch has one answer in Lahore. The pot is opened after prayers and it does not stay full.</p>
               <AddDish lines={biryani} name={biryani[0].name} label={`Add biryani, ${biryani[0].price}`} className="btn mt-7 bg-cold-accent text-on-cold-accent" />
             </div>
-            <div className="truck-border mx-auto w-full max-w-md rounded-full"><Image src={biryani[0].image} alt="A plate of chicken biryani" width={700} height={700} sizes="(min-width: 768px) 420px, 90vw" className="aspect-square w-full rounded-full object-cover" /></div>
+            <div className="wood-frame mx-auto w-full max-w-md rounded-full"><Image src={biryani[0].image} alt="A plate of chicken biryani" width={700} height={700} sizes="(min-width: 768px) 420px, 90vw" className="aspect-square w-full rounded-full object-cover" /></div>
           </div>
         </section>
       )}
@@ -88,7 +88,7 @@ export default async function DastarkhwanPage() {
       {offers.length > 0 && (
         <section aria-labelledby="offers" className="wrap py-16 lg:py-24">
           <h2 id="offers" className="display text-4xl sm:text-5xl">Offers running now</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">{offers.map((o) => <OfferCard key={o.code} offer={o} />)}</div>
+          <div className="mt-8 border-b border-line">{offers.map((o) => <OfferCard key={o.code} offer={o} />)}</div>
         </section>
       )}
     </>

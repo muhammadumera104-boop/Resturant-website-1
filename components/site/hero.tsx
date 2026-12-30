@@ -1,5 +1,6 @@
 "use client";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { frontIndex, turnTo } from "@/lib/thali";
@@ -23,13 +24,18 @@ export function Hero({ initial, dishes, about, status }: { initial: Temp; dishes
 
   const word = (value: Temp, text: string) => (
     <button type="button" aria-pressed={temp === value} onClick={() => { setTemp(value); setTurn(0); }}
-      className={`display world block w-fit text-left text-[clamp(3.6rem,15vw,6rem)] sm:text-[clamp(3.6rem,9vw,8.4rem)] uppercase leading-[.92] tracking-[-.03em] transition-[opacity,color] ${temp === value ? "text-glow" : "text-on-world opacity-45 hover:opacity-80"}`}>
+      className={`display world block w-fit text-left text-[clamp(3.6rem,17vw,6rem)] sm:text-[clamp(3.6rem,9vw,8.4rem)] leading-[.95] transition-[opacity,color] ${temp === value ? "text-glow" : "text-on-world opacity-45 hover:opacity-80"}`}>
       {text}
     </button>
   );
-  const control = "grid size-11 place-items-center rounded-full border-2 border-current hover:bg-white/15";
+  const control = "grid size-11 place-items-center rounded-full border border-white/35 hover:border-white hover:bg-white/10";
   return (
     <section className="world relative overflow-hidden bg-world text-on-world">
+      {(["hot", "cold"] as const).map((side) => (
+        <Image key={side} src={side === "hot" ? "/food/story-flame.jpg" : "/food/story-pour.jpg"} alt="" fill sizes="100vw" preload={side === initial}
+          className={`object-cover transition-opacity duration-700 ${temp === side ? "opacity-60" : "opacity-0"}`} />
+      ))}
+      <div className="hero-shade absolute inset-0" aria-hidden="true" />
       <div className="wrap relative grid min-h-[calc(100dvh-4rem)] content-start pt-4 sm:content-center sm:py-8 lg:min-h-[44rem] lg:max-h-[60rem]">
         <div className="hero-thali">
           {bowls.length > 0 && <Thali key={temp} spotlight dishes={bowls} turn={turn} onPick={(i) => setTurn(turnTo(turn, i, bowls.length))} />}
@@ -60,7 +66,7 @@ export function Hero({ initial, dishes, about, status }: { initial: Temp; dishes
             <Link href="/menu" className="btn btn-glow min-h-13! px-7! text-lg">Order now</Link>
             <a href="#apni-thali" className="btn btn-line min-h-13!">Make your own thali</a>
           </div>
-          <p className="font-semibold">{status}</p>
+          <p className="text-sm">{status}</p>
         </div>
       </div>
     </section>

@@ -46,7 +46,7 @@ export function SettingsForm({ settings, uploads }: { settings: Settings; upload
         <Text className="sm:col-span-2" label="Tagline" required maxLength={140} {...field("tagline")} />
         <Text className="sm:col-span-2 lg:col-span-4" label="About" area required maxLength={2000} {...field("about")} />
         {colours.map(([name, label]) => <Text key={name} type="color" label={label} {...field(name)} />)}
-        <Pick label="Heading font" options={[{ value: "dela", label: "Dela Gothic One" }, { value: "hanken", label: "Hanken Grotesk" }]} {...field("displayFont")} />
+        <Pick label="Heading font" options={[{ value: "dela", label: "Marcellus" }, { value: "hanken", label: "Hanken Grotesk" }]} {...field("displayFont")} />
         {pictures.map(([name, label]) => (
           <div key={name} className="grid content-start gap-2 sm:col-span-2">
             <span className="label">{label}</span>

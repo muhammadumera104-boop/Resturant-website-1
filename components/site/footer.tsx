@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { clock } from "@/lib/format";
 import type { Settings } from "@/lib/settings";
-import { Drip } from "./strips";
 
 export const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -34,7 +33,6 @@ export function Footer({ s }: { s: Settings }) {
   ] as const;
   return (
     <footer className="no-print mt-auto bg-ink text-white">
-      <Drip className="text-steel" />
       <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.6fr]">
         <div>
           <Logo name={s.name} logoUrl={s.logoUrl} />
@@ -57,7 +55,6 @@ export function Footer({ s }: { s: Settings }) {
           {social.length > 0 && <p className="mt-5 flex gap-4">{social.map(([text, href]) => <a key={text} href={href} className="link py-1" rel="noreferrer" target="_blank">{text}</a>)}</p>}
         </div>
       </div>
-      <p aria-hidden="true" className="display overflow-hidden text-center text-[12.5vw] leading-none whitespace-nowrap text-glow">{s.name}</p>
       <p className="wrap border-t border-white/20 py-5 text-sm text-white/75">© {new Date().getFullYear()} {s.name}. Prices are in {s.currency}.</p>
     </footer>
   );

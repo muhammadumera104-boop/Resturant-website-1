@@ -6,7 +6,7 @@ import { counterSeats, seatKey, sitting, type BookingDay } from "@/lib/booking";
 import { clock } from "@/lib/format";
 
 const dayName = (date: string, how: Intl.DateTimeFormatOptions) => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { ...how, timeZone: "UTC" });
-const chip = "min-h-11 rounded-md border-2 px-4 py-2 font-semibold transition-colors";
+const chip = "min-h-11 rounded-md border px-4 py-2 font-semibold transition-colors";
 const on = "border-hot-accent bg-hot-accent text-on-hot-accent";
 const off = "border-white/40 hover:border-white";
 

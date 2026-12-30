@@ -12,7 +12,7 @@ export function Head({ title, lead, children }: { title: string; lead?: string; 
 
 const tone: Record<OrderStatus, string> = {
   NEW: "bg-hot text-on-hot", CONFIRMED: "bg-hot-accent text-on-hot-accent", PREPARING: "bg-hot-accent text-on-hot-accent", READY: "bg-ok text-white",
-  OUT_FOR_DELIVERY: "bg-cold text-on-cold", COMPLETED: "bg-steel text-ink", CANCELLED: "bg-steel text-bad",
+  OUT_FOR_DELIVERY: "bg-cold-accent text-on-cold-accent", COMPLETED: "bg-steel text-ink", CANCELLED: "bg-steel text-bad",
 };
 export const StatusTag = ({ status }: { status: OrderStatus }) => <span className={`inline-block whitespace-nowrap rounded px-2 py-0.5 text-sm font-bold ${tone[status]}`}>{statusLabel[status]}</span>;
 export const TypeTag = ({ type }: { type: OrderType }) => <span className="tag">{typeLabel[type]}</span>;

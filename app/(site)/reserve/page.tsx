@@ -24,9 +24,7 @@ export default async function ReservePage() {
       <section className="relative isolate overflow-hidden">
         <Image src="/food/interior.jpg" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-45" />
         <div className="wrap flex min-h-[24rem] flex-col justify-end py-10 sm:min-h-[30rem]">
-          <h1 className="slice display text-[clamp(2.6rem,11vw,8.5rem)] leading-[.95]" aria-label="Book a table">
-            <span aria-hidden="true">Book a table</span><span aria-hidden="true">Book a table</span>
-          </h1>
+          <h1 className="display text-5xl lg:text-8xl">Book a table</h1>
           <p className="mt-6 max-w-xl text-lg">Eight seats face the fire. Pick the ones you want, and we call you to confirm. Each sitting is two hours.</p>
         </div>
       </section>

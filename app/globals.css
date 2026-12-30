@@ -2,11 +2,11 @@
 
 /* The four brand colours come from settings and are written on <html> by app/layout.tsx. */
 :root {
-  --steel: #F4F7EC;
+  --steel: #EDEDEA;
   --paper: #ffffff;
-  --ink: #14211C;
-  --muted: #52605A;
-  --line: #D3DDCF;
+  --ink: #191817;
+  --muted: #5A5854;
+  --line: #D5D4CF;
   --ok: #17693a;
   --bad: #9A3412;
 }
@@ -55,14 +55,14 @@
 @layer components {
   .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
   @media (min-width: 64rem) { .wrap { padding-inline: 2.5rem; } }
-  .display { font-family: var(--font-poster), Impact, sans-serif; line-height: 1; letter-spacing: -0.01em; font-weight: 400; }
+  .display { font-family: var(--font-poster), Optima, serif; line-height: 1.08; letter-spacing: -0.015em; font-weight: 400; }
   .urdu { font-family: var(--font-nastaliq), serif; line-height: 2; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1.15rem; border: 2px solid var(--ink); border-radius: .35rem; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.2; text-align: center; transition: transform .12s, background-color .15s, color .15s; }
-  .btn:hover:not(:disabled) { background: var(--world, var(--hot)); color: var(--on-world, #fff); }
-  .btn:active:not(:disabled) { transform: translateY(2px); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1.35rem; border: 1px solid var(--ink); border-radius: .2rem; background: var(--ink); color: #fff; font-weight: 600; line-height: 1.2; text-align: center; transition: transform .12s, background-color .15s, color .15s; }
+  .btn:hover:not(:disabled) { background: #45403b; }
+  .btn:active:not(:disabled) { transform: scale(.98); }
   .btn:disabled, .btn[aria-disabled="true"] { opacity: .5; }
-  .btn-line { background: transparent; color: inherit; border-color: currentColor; }
+  .btn-line { background: transparent; color: inherit; border-color: color-mix(in srgb, currentColor 55%, transparent); }
   .btn-line:hover:not(:disabled) { background: var(--ink); color: #fff; border-color: var(--ink); }
   .btn-glow { background: var(--glow); color: var(--on-glow); border-color: var(--glow); }
   .btn-glow:hover:not(:disabled) { background: #fff; color: var(--ink); }
@@ -83,7 +83,7 @@
   .link:hover { text-decoration-thickness: 3px; }
 
   .panel { background: #fff; border: 1px solid var(--line); border-radius: .5rem; }
-  .tag { display: inline-flex; align-items: center; gap: .3rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .85rem; font-weight: 700; line-height: 1.5; background: #e6eae8; color: var(--ink); white-space: nowrap; }
+  .tag { display: inline-flex; align-items: center; gap: .3rem; padding: .1rem .5rem; border-radius: .25rem; font-size: .85rem; font-weight: 600; line-height: 1.5; background: #e4e3df; color: var(--ink); white-space: nowrap; }
 
   /* The till receipt: used for every order summary. The torn edge is a mask, so it works on any colour. */
   .receipt { background: #fff; color: var(--ink); padding: 1.5rem 1.25rem 2rem; font-variant-numeric: tabular-nums;
@@ -91,7 +91,7 @@
     -webkit-mask: var(--tooth); mask: var(--tooth); }
   .receipt hr { border: 0; border-top: 2px dashed #a9aeab; margin-block: .9rem; }
 
-  .stamp { display: inline-block; padding: .15rem .6rem; border: 3px solid currentColor; border-radius: .3rem; font-family: var(--font-poster); transform: rotate(-4deg); }
+  .stamp { display: inline-block; padding: .15rem .6rem; border: 2px solid currentColor; border-radius: .2rem; font-family: var(--font-poster); transform: rotate(-4deg); }
   .table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .table th { text-align: left; font-size: .9rem; font-weight: 600; color: var(--muted); padding: .6rem .75rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
   .table td { padding: .7rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -102,18 +102,24 @@
   .no-bar::-webkit-scrollbar { display: none; }
 }
 
+/* Dark grounds: one soft light from above, so they read as iron and slate and not as flat colour. */
+section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { background-image: radial-gradient(90% 38rem at 72% 0, rgb(255 255 255 / .075), transparent); }
+
 .world { transition: background-color .45s ease, color .3s ease; }
 
-/* The steel thali. Bowls sit on a circle; --front is where the turned-to bowl stops (0 = top, -90 = left). */
+/* The thali: beaten brass on the hot side, steel on the cold. Bowls sit on a circle; --front is where the turned-to bowl stops (0 = top, -90 = left). */
 .thali {
-  --front: 0deg;
-  position: relative; aspect-ratio: 1; border-radius: 50%; container-type: inline-size; color: var(--ink);
+  --front: 0deg; --m1: #6f4f22; --m2: #c79a52; --m3: #9a7135; --m4: #ecca8b;
+  position: relative; aspect-ratio: 1; border-radius: 50%; container-type: inline-size; color: #1b1208;
   background:
-    radial-gradient(closest-side, transparent 88%, rgb(255 255 255 / .9) 89.5%, rgb(0 0 0 / .22) 91%, transparent 93%),
-    radial-gradient(closest-side, rgb(255 255 255 / .55), transparent 80%),
-    conic-gradient(from 25deg, #c6cbcb, #f6f8f8, #b3b9ba, #eceff0, #c0c6c7, #fafbfb, #aeb5b6, #e8ecec, #c6cbcb);
-  box-shadow: 0 24px 48px rgb(0 0 0 / .3), inset 0 0 0 3px rgb(255 255 255 / .7);
+    radial-gradient(closest-side, transparent 85.5%, rgb(0 0 0 / .5) 87%, rgb(0 0 0 / .1) 89%, rgb(255 255 255 / .5) 90%, transparent 92%, transparent 97.5%, rgb(0 0 0 / .45) 100%),
+    radial-gradient(70% 55% at 34% 24%, rgb(255 255 255 / .38), transparent 70%),
+    radial-gradient(60% 60% at 72% 82%, rgb(0 0 0 / .34), transparent 75%),
+    repeating-radial-gradient(closest-side, rgb(0 0 0 / .05) 0 .25%, rgb(255 255 255 / .05) .5% .75%),
+    conic-gradient(from 20deg, var(--m3), var(--m2) 8%, var(--m1) 17%, var(--m2) 27%, var(--m4) 35%, var(--m2) 42%, var(--m1) 54%, var(--m3) 63%, var(--m4) 74%, var(--m2) 82%, var(--m1) 91%, var(--m3));
+  box-shadow: 0 2.2cqw 3cqw rgb(0 0 0 / .4), 0 40px 80px rgb(0 0 0 / .55);
 }
+[data-temp="cold"] .thali { --m1: #5b6468; --m2: #aab4b7; --m3: #7f8a8e; --m4: #e3eaec; color: #0d1416; }
 .thali-middle { position: absolute; inset: 28%; display: grid; place-content: center; justify-items: center; text-align: center; }
 .bowl {
   position: absolute; left: 50%; top: 50%; width: 22cqw; height: 22cqw; margin: -11cqw; border-radius: 50%; cursor: pointer;
@@ -123,10 +129,10 @@
 }
 .bowl-front { --size: 1.5; z-index: 1; }
 .bowl-dish {
-  position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: #d9dddd;
-  border: max(3px, 1cqw) solid #eef1f1; box-shadow: 0 0 0 1px rgb(0 0 0 / .25), 0 1.5cqw 3cqw rgb(0 0 0 / .35); transition: border-color .5s ease;
+  position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: #2a211a;
+  border: max(3px, .9cqw) solid #2b2521; box-shadow: 0 0 0 1px rgb(255 255 255 / .28), .6cqw 1.6cqw 2.6cqw rgb(0 0 0 / .6);
 }
-.bowl-front .bowl-dish { border-color: var(--glow); }
+.bowl-dish::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 1cqw 2cqw rgb(0 0 0 / .65), inset 0 -.4cqw .8cqw rgb(255 255 255 / .22); }
 .hero-thali { position: relative; order: 1; height: 62vw; margin-top: 7vw; }
 .hero-thali .thali { position: absolute; top: 0; left: 50%; width: 118vw; margin-left: -59vw; }
 @media (min-width: 640px) {
@@ -169,7 +175,7 @@
 .burger[data-open="true"] .burger-layer { transform: translateY(calc(var(--n) * 9%)); }
 
 /* Running strips */
-.marquee { display: flex; width: 104%; margin-left: -2%; padding-block: .75rem; }
+.marquee { display: flex; padding-block: .3rem; }
 .marquee > p { animation: marquee 40s linear infinite; }
 .marquee[data-back="true"] > p { animation-direction: reverse; }
 .marquee:hover > p { animation-play-state: paused; }
@@ -183,26 +189,19 @@
 @keyframes bite { from { transform: translateY(var(--from)); } }
 
 /* Shakes: the section wears the flavour */
-.shake-bg { background: var(--shake); color: var(--shake-ink); transition: background-color .6s, color .3s; }
-.shake-on { background: var(--shake-ink); color: var(--shake); border-color: var(--shake-ink); }
-.shake-drip { color: var(--shake); transition: color .6s; }
-.shake-word { font-size: clamp(5rem, 21vw, 22rem); animation: shake-word .7s ease-out both; }
+.shake-bg { background: var(--shake); background-image: radial-gradient(60% 60% at 50% 45%, rgb(255 255 255 / .13), transparent); color: #fff; transition: background-color .6s; }
+.shake-on { background: #fff; color: var(--ink); border-color: #fff; }
 .shake-in { animation: shake-in .7s cubic-bezier(.2, 1.2, .4, 1) both; }
-.shake-bit { animation: shake-bit 5s ease-in-out calc(var(--i) * -1.7s) infinite alternate; }
-@keyframes shake-word { from { transform: translateX(14%); opacity: 0; } }
-@keyframes shake-in { from { transform: translateY(-40%) rotate(-8deg); opacity: 0; } }
-@keyframes shake-bit { from { transform: translateY(-10px) rotate(-8deg); } to { transform: translateY(16px) rotate(10deg); } }
+@keyframes shake-in { from { transform: translateY(-12%); opacity: 0; } }
 
-.tilt-card { transform: rotate(var(--tilt)); transition: transform .3s; }
-.tilt-card:hover, .tilt-card:focus-within { transform: rotate(0) translateY(-8px); }
 
 /* Heat slider */
-.heat { appearance: none; height: 44px; background: linear-gradient(90deg, var(--hot-accent), var(--hot)) center / 100% 14px no-repeat; border-radius: 7px; cursor: pointer; }
-.heat::-webkit-slider-thumb { appearance: none; width: 40px; height: 40px; border-radius: 50%; border: 6px solid #fff; background: var(--hot); }
-.heat::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; border: 6px solid #fff; background: var(--hot); }
+.heat { appearance: none; height: 44px; background: linear-gradient(90deg, #d9a55a, #c2410c 60%, #6d1f08) center / 100% 6px no-repeat; border-radius: 7px; cursor: pointer; }
+.heat::-webkit-slider-thumb { appearance: none; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #f3e6d2; background: #c2410c; }
+.heat::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #f3e6d2; background: #c2410c; }
 
-/* Painted border of a Lahori truck */
-.truck-border { padding: 18px; background: radial-gradient(circle, var(--hot-accent) 0 4px, #fff 4.5px 6px, transparent 6.5px) 0 0 / 18px 18px, var(--cold); }
+/* Wooden frame */
+.wood-frame { padding: 14px; background: linear-gradient(150deg, #4a3323, #2b1c12 45%, #3b281a); }
 .dish-drop { animation: dish-drop .55s cubic-bezier(.3, 1.4, .5, 1); }
 @keyframes dish-drop { from { transform: translateY(-140px) rotate(-30deg) scale(1.25); opacity: 0; } }
 
@@ -215,25 +214,20 @@
 @keyframes page-in { from { transform: perspective(900px) rotateY(-35deg); transform-origin: left; opacity: 0; } }
 
 /* Chai steps */
-.floor { position: absolute; inset: 58% -50% -40%; z-index: -2; background: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%) 50% 0 / 120px 120px; opacity: .13; transform: perspective(500px) rotateX(55deg); transform-origin: top; }
-.step-word { position: absolute; top: 6%; left: 50%; z-index: -1; font-size: min(20vw, 48svh); line-height: 1; white-space: nowrap; transform: translateX(-50%); animation: step-word .7s cubic-bezier(.2, .8, .2, 1); }
-@keyframes step-word { from { transform: translateX(-20%); opacity: 0; } }
-.step-photo { position: absolute; top: 14%; left: 50%; width: min(68vw, 46svh); aspect-ratio: 1; overflow: hidden; border: 8px solid #fff; border-radius: 50%; box-shadow: 0 30px 50px #0005; transform: translateX(-50%); animation: step-photo .8s cubic-bezier(.2, 1.2, .4, 1); }
-@keyframes step-photo { from { transform: translate(60vw, 10%) rotate(200deg); } }
-.step-arrow { display: grid; width: 52px; height: 52px; place-items: center; border: 2px solid currentColor; border-radius: 50%; transition: opacity .2s, transform .2s; }
+.step-word { position: absolute; top: 9%; left: max(1.25rem, calc(50vw - 40rem)); font-size: min(17vw, 34svh); line-height: 1; white-space: nowrap; text-shadow: 0 2px 40px #0006; animation: step-word .7s cubic-bezier(.2, .8, .2, 1); }
+@keyframes step-word { from { transform: translateX(-2rem); opacity: 0; } }
+.step-photo { position: absolute; inset: 0 0 34%; z-index: -1; mask-image: linear-gradient(#000 55%, transparent); animation: step-photo .9s cubic-bezier(.2, .8, .2, 1); }
+@media (min-width: 1024px) { .step-photo { inset: 0 0 0 38%; mask-image: linear-gradient(90deg, transparent, #000 45%); } }
+.step-photo::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #000c 75%); content: ""; }
+@keyframes step-photo { from { transform: scale(1.05); opacity: 0; } }
+.step-arrow { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid currentColor; border-radius: 50%; transition: opacity .2s, transform .2s; }
 .step-arrow:hover:not(:disabled) { transform: scale(1.08); }
 .step-arrow:disabled { opacity: .35; }
 
 /* Book a table */
-.slice { display: grid; }
-.slice > span { grid-area: 1 / 1; }
-.slice > span:first-child { clip-path: polygon(0 0, 100% 0, 100% 38%, 0 62%); animation: slice-top .9s .3s cubic-bezier(.3, 1.5, .5, 1) backwards; }
-.slice > span:last-child { clip-path: polygon(0 62%, 100% 38%, 100% 110%, 0 110%); transform: translate(.05em, .03em); color: var(--hot-accent); animation: slice-low .9s .3s cubic-bezier(.3, 1.5, .5, 1) backwards; }
-@keyframes slice-top { from { transform: translateX(-.35em); } }
-@keyframes slice-low { from { transform: translateX(.5em); } }
-.counter { padding: 0 1rem 1.5rem; border: 2px solid #ffffff30; border-radius: 10px; background: #ffffff0d; }
-.counter-top { margin: 0 -1rem 1.5rem; padding: 1.1rem; border-radius: 8px 8px 0 0; background: linear-gradient(90deg, var(--hot), var(--hot-accent), var(--hot)); color: var(--ink); text-align: center; font-size: 1.4rem; }
-.seat { width: 100%; max-width: 72px; aspect-ratio: 1; justify-self: center; border: 3px solid #fff; border-radius: 50%; font-size: 1.3rem; transition: background .2s, transform .2s; }
+.counter { padding: 0 1rem 1.5rem; border: 1px solid #ffffff22; border-radius: 6px; background: #ffffff08; }
+.counter-top { margin: 0 -1rem 1.5rem; padding: 1.1rem; border-radius: 8px 8px 0 0; background: linear-gradient(100deg, #3d2a1c, #6a4a30 30%, #4b3322 55%, #72523a 80%, #3d2a1c); color: #fff; text-align: center; font-size: 1.4rem; }
+.seat { width: 100%; max-width: 72px; aspect-ratio: 1; justify-self: center; border: 1px solid #ffffff80; border-radius: 50%; font-size: 1.2rem; transition: background .2s, transform .2s; }
 .seat:hover:not(:disabled) { background: #ffffff30; }
 .seat[aria-pressed="true"] { border-color: var(--hot-accent); background: var(--hot-accent); color: var(--ink); transform: scale(1.08); }
 .seat:disabled { opacity: .45; background: linear-gradient(45deg, transparent 47%, #fff 47% 53%, transparent 53%); }
@@ -246,3 +240,11 @@
   html { background: #fff; }
   .receipt { mask: none; -webkit-mask: none; }
 }
+
+/* The kitchen photo stays readable behind the words: dark on the text side, open around the thali. */
+.hero-shade { background: linear-gradient(90deg, var(--world) 12%, color-mix(in srgb, var(--world) 72%, transparent) 48%, color-mix(in srgb, var(--world) 25%, transparent)), linear-gradient(0deg, var(--world), transparent 30%); }
+
+/* The shop scale: steel pan, cast-iron body, brass dial (drawn in pile-up.tsx). */
+.scale-pan { height: 1.1rem; border-radius: .2rem .2rem 50% 50% / .2rem .2rem 100% 100%; background: linear-gradient(90deg, #6d7170, #e9ebea 22%, #a4a8a6 45%, #f4f5f4 62%, #7b7f7d); box-shadow: inset 0 2px 1px rgb(255 255 255 / .7), 0 6px 10px -4px rgb(0 0 0 / .45); }
+.scale-neck { width: 2.6rem; height: 1.4rem; margin-inline: auto; background: linear-gradient(90deg, #3c3e3d, #b9bcba 40%, #4a4c4b); }
+.scale-body { padding: 1.4rem 1.6rem 1.8rem; border-radius: 45% 45% .6rem .6rem / 22% 22% .6rem .6rem; background: radial-gradient(90% 60% at 35% 8%, #55514d, transparent 70%), linear-gradient(90deg, #171615, #35322f 30%, #242220 70%, #0f0e0e); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 26px 26px -18px rgb(0 0 0 / .6); }

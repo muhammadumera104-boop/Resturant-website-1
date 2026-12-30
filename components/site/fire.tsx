@@ -35,7 +35,7 @@ export function Fire({ products, currency }: { products: MenuProduct[]; currency
         <div className="mt-6 flex max-w-2xl flex-wrap gap-2" role="group" aria-label="Choose a dish">
           {dishes.map((p, i) => (
             <button key={p.id} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}
-              className={`min-h-11 rounded-full border-2 border-white px-4 font-semibold ${i === index ? "bg-white text-ink" : "bg-black/40"}`}>{p.name}</button>
+              className={`min-h-11 rounded-md border border-white/60 px-4 font-semibold ${i === index ? "bg-white text-ink" : "bg-black/40"}`}>{p.name}</button>
           ))}
         </div>
 

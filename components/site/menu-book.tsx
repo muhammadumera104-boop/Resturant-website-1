@@ -42,15 +42,15 @@ export function MenuBook({ pages, name }: { pages: BookPage[]; name: string }) {
             <div key={i} className="leaf" style={{ zIndex: flipped ? i : leaves - i, transform: `rotateY(${flipped ? -180 : 0}deg)` }}>
               <div className="leaf-face" inert={turned !== i}>
                 {right ? <div className="flex h-full flex-col justify-center p-8 lg:p-12"><Dishes page={right} /></div> : (
-                  <button type="button" onClick={() => turn(1)} className="truck-border block h-full w-full text-left">
-                    <span className="flex h-full flex-col justify-between bg-hot-accent p-8 text-on-hot-accent"><span className="display text-5xl leading-none lg:text-6xl">{name}</span><span className="text-lg font-bold">Open the menu</span></span>
+                  <button type="button" onClick={() => turn(1)} className="wood-frame block h-full w-full text-left">
+                    <span className="flex h-full flex-col justify-between bg-hot p-8 text-on-hot"><span className="display text-5xl leading-none lg:text-6xl">{name}</span><span className="text-lg font-bold">Open the menu</span></span>
                   </button>
                 )}
               </div>
               <div className="leaf-face leaf-back" inert={turned !== i + 1}>
                 {left ? (
                   <div className="flex h-full flex-col"><Photo page={left} className="min-h-0 flex-1" /><div className="p-6 lg:p-8"><h3 className="display text-3xl">{left.name}</h3><p className="mt-2 text-muted">{left.description}</p></div></div>
-                ) : <div className="truck-border h-full"><div className="grid h-full place-items-center bg-hot-accent p-8 text-center text-on-hot-accent"><Link href="/menu" className="btn bg-ink text-white">Order from the full menu</Link></div></div>}
+                ) : <div className="wood-frame h-full"><div className="grid h-full place-items-center bg-hot p-8 text-center text-on-hot"><Link href="/menu" className="btn btn-glow">Order from the full menu</Link></div></div>}
               </div>
             </div>
           );

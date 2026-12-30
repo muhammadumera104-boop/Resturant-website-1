@@ -34,7 +34,7 @@ export function BurgerLayers({ burger }: { burger: ThaliDish }) {
   }, []);
 
   return (
-    <section aria-labelledby="layers" className="overflow-hidden bg-hot-accent text-on-hot-accent">
+    <section aria-labelledby="layers" className="overflow-hidden bg-hot text-on-hot">
       <div className="wrap grid items-center gap-6 py-16 lg:grid-cols-[1fr_1.3fr] lg:py-20">
         <div>
           <h2 id="layers" className="display text-5xl sm:text-7xl">Seven layers</h2>
@@ -44,13 +44,12 @@ export function BurgerLayers({ burger }: { burger: ThaliDish }) {
           </ol>
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
             <span className="display text-4xl">{burger.price}</span>
-            <AddDish lines={[burger]} name={burger.name} label="Add to cart" className="btn" />
+            <AddDish lines={[burger]} name={burger.name} label="Add to cart" className="btn btn-glow" />
             <Link href={`/item/${burger.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4">Change it</Link>
           </div>
         </div>
 
         <div ref={stage} className="relative py-[18%] sm:py-[14%]">
-          <span aria-hidden="true" className="display pointer-events-none absolute inset-0 grid place-items-center text-[42vw] leading-none opacity-15 lg:text-[24vw]">7</span>
           <button type="button" aria-pressed={open} onClick={() => setOpen(!open)} aria-label={open ? "Close the burger" : "Open the burger into layers"}
             className="burger relative mx-auto block aspect-[993/726] w-[72%] max-w-lg" data-open={open}>
             {layers.map((l, i) => (

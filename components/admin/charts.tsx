@@ -3,7 +3,7 @@
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { money } from "@/lib/format";
 
-const RED = "#C4125A";
+const RED = "#B4501E";
 const BLUE = "#00A396";
 const axis = { fontSize: 13, fill: "#52605A" };
 const short = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });

@@ -8,9 +8,9 @@ import { AddDish } from "./add-dish";
 import type { ThaliDish } from "./thali";
 
 const steps = [
-  { word: "Ubaal", title: "Boil the milk", text: "Doodh patti is milk and leaves together, no water. It stays on the flame until it turns the right brown.", image: "/food/doodh-patti.jpg", alt: "A cup of doodh patti", tone: "bg-hot-accent text-on-hot-accent" },
+  { word: "Ubaal", title: "Boil the milk", text: "Doodh patti is milk and leaves together, no water. It stays on the flame until it turns the right brown.", image: "/food/doodh-patti.jpg", alt: "A cup of doodh patti", tone: "bg-hot text-on-hot" },
   { word: "Masala", title: "Crush the spice", text: "Cardamom, cinnamon, clove and fresh ginger go in while the milk is still rising.", image: "/food/masala-chai.jpg", alt: "Masala chai seen from above", tone: "bg-hot text-on-hot" },
-  { word: "Gulabi", title: "Wait for the pink", text: "Kashmiri chai gets its colour from the leaf and from patience. Nobody can rush it.", image: "/food/kashmiri-chai.jpg", alt: "A glass of pink Kashmiri chai", tone: "bg-[#ffc9dc] text-ink" },
+  { word: "Gulabi", title: "Wait for the pink", text: "Kashmiri chai gets its colour from the leaf and from patience. Nobody can rush it.", image: "/food/kashmiri-chai.jpg", alt: "A glass of pink Kashmiri chai", tone: "bg-[#33191f] text-white" },
   { word: "Kulhad", title: "Pour it into clay", text: "The clay cup drinks a little of the chai first. That is the smell of rain you notice before the sip.", image: "/food/story-pour.jpg", alt: "Chai being poured into clay cups", tone: "bg-ink text-white" },
   { word: "Chuski", title: "Take the first sip", text: "Pick your cup. It leaves the kitchen when the milk has risen.", image: "/food/doodh-patti.jpg", alt: "A cup of doodh patti", tone: "bg-cold text-on-cold" },
 ];
@@ -32,10 +32,9 @@ export function ChaiSteps({ cups }: { cups: ThaliDish[] }) {
   return (
     <section aria-label="How we make chai" className={`relative isolate h-[calc(100svh-4rem)] min-h-[40rem] overflow-hidden transition-colors duration-700 ${step.tone}`}>
       <h1 className="sr-only">How we make chai</h1>
-      <div aria-hidden="true" className="floor" />
       <div key={at} aria-hidden="true" className="step-word display">{step.word}</div>
       <div key={`photo-${at}`} className="step-photo">
-        <Image src={step.image} alt={step.alt} fill priority={at === 0} sizes="(min-width: 640px) 460px, 70vw" className="object-cover" />
+        <Image src={step.image} alt={step.alt} fill priority={at === 0} sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
       </div>
       <div className="wrap absolute inset-x-0 bottom-0 flex flex-col gap-5 pb-6 sm:flex-row sm:items-end sm:justify-between sm:pb-10">
         <div className="max-w-md" aria-live="polite">
@@ -53,7 +52,7 @@ export function ChaiSteps({ cups }: { cups: ThaliDish[] }) {
           <div className="flex">
             {steps.map((s, i) => (
               <button key={s.word} type="button" aria-label={`Step ${i + 1}: ${s.title}`} aria-current={i === at ? "step" : undefined} onClick={() => setAt(i)} className="grid h-11 w-8 place-items-center">
-                <span className={`h-3 rounded-full border-2 border-current transition-all ${i === at ? "w-7 bg-current" : "w-3"}`} />
+                <span className={`h-2 rounded-full border border-current transition-all ${i === at ? "w-7 bg-current" : "w-2"}`} />
               </button>
             ))}
           </div>
