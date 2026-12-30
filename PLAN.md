@@ -39,7 +39,7 @@ Restaurant and café ecosystem: customer site, ordering, owner and manager dashb
 
 12. [x] Turning thali in the hero and "Apni thali banao": `components/site/hero.tsx`, `thali.tsx`, `apni-thali.tsx`, `lib/thali.ts`. Pushed and live on 2026-12-30
 13. [x] "Apni ice cream banao" with a curved picker wheel: `components/site/apni-ice-cream.tsx`, `ice-cream.tsx`, `lib/scoops.ts`, `public/ice/`. Live and checked
-14. [ ] New colours, plus the remaining reel ideas: home sections, `/chai`, `/dastarkhwan`, `/reserve`, `/admin/bookings`. Built and checked locally. To go live: `db:migrate` on Neon, the new colours in its settings row, then deploy
+14. [x] New colours, plus the remaining reel ideas: home sections, `/chai`, `/dastarkhwan`, `/reserve`, `/admin/bookings`. Live 2026-12-31. A real booking on the live site has not been tried
 
 ## Waiting on the owner
 
