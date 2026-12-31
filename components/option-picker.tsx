@@ -57,7 +57,7 @@ export function OptionPicker({ product, currency, initial, submitLabel = "Add", 
   const state = (on: boolean, off: boolean) => on ? "border-ink bg-ink text-white" : off ? "cursor-not-allowed border-line bg-steel text-muted" : "border-ink/25 bg-white hover:border-ink";
 
   return (
-    <form className="grid gap-7" onSubmit={(e) => { e.preventDefault(); submit(); }} noValidate>
+    <form className="grid gap-7 bg-inherit" onSubmit={(e) => { e.preventDefault(); submit(); }} noValidate>
       {product.variants.length > 1 && (
         <fieldset>
           <legend className="label mb-2 text-lg">Size</legend>
@@ -113,7 +113,7 @@ export function OptionPicker({ product, currency, initial, submitLabel = "Add", 
 
       <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center gap-3 border-t border-line bg-inherit px-1 py-3">
         <Stepper value={pick.quantity} onChange={(quantity) => change({ quantity })} label={product.name} />
-        <button className="btn flex-1 justify-between" disabled={!!disabled}>
+        <button className="btn flex-1 justify-between whitespace-nowrap px-4" disabled={!!disabled}>
           <span>{disabled ?? submitLabel}</span>
           {!disabled && <span className="tabular-nums">{money(line.lineTotal, currency)}</span>}
         </button>

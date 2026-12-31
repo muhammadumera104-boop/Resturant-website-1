@@ -17,7 +17,7 @@ export function Header({ name, logoUrl, temp, user }: { name: string; logoUrl: s
   const account = user ? { href: user.home, text: user.name.split(" ")[0] } : { href: "/login", text: "Log in" };
   const current = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" as const : undefined);
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-paper" onKeyDown={(e) => e.key === "Escape" && setOpenOn(null)}>
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md" onKeyDown={(e) => e.key === "Escape" && setOpenOn(null)}>
       <a href="#main" className="btn absolute left-2 top-2 z-50 -translate-y-24 focus:translate-y-0">Skip to content</a>
       <div className="wrap flex h-16 items-center gap-3 max-[360px]:gap-1">
         <Link href="/" aria-label={`${name}, home`} className="mr-auto"><Logo name={name} logoUrl={logoUrl} /></Link>

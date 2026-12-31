@@ -1,4 +1,4 @@
-# Dhoop Chaon (دھوپ چھاؤں)
+# Zarf (ظرف)
 
 Ordering website, till, manager and owner dashboards, and rider portal for a restaurant and café in Lahore. The name means sun and shade. The site has two counters, hot and cold, and one kitchen: switching the counter changes the page's colours and the order of the menu.
 

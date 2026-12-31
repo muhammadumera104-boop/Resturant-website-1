@@ -1,10 +1,10 @@
-# Dhoop Chaon: plan
+# Zarf: plan
 
 Restaurant and café ecosystem: customer site, ordering, owner and manager dashboards, POS, rider portal. One database, one order pipeline.
 
 ## Brand and design
 
-- **Name:** Dhoop Chaon (دھوپ چھاؤں, sun and shade): hot counter and cold counter. It was Thanda Garam until 31 December 2026; the repo, database and Vercel project keep the old slug.
+- **Name:** Zarf (ظرف, a vessel, and the brass holder a hot cup sits in). Earlier names, Thanda Garam and Dhoop Chaon, were dropped on 31 December 2026; the repo, database and Vercel project keep the old slug.
 - **Default avoided:** cream paper, serif, terracotta, centred headline with two buttons.
 - **Signature:** one Thanda/Garam switch. It recolours the site and filters the menu by temperature.
 - **Colours, iron, brass and frost:** **Garam** black iron `#241510`, brass `#E8A33D`. **Thanda** slate `#0E2326`, frost `#BFE3DC`. **Neutral** stone `#EDEDEA`, ink `#191817`.

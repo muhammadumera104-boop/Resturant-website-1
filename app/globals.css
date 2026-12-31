@@ -159,7 +159,7 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 .scoop-spot { transition: transform .4s cubic-bezier(.3, .8, .3, 1.1); }
 .scoop-drop { transform-origin: 0 0; animation: scoop-drop .6s ease-in both; }
 .topping-in { animation: topping-in .4s ease-in both; }
-.scoop-spot { filter: drop-shadow(0 6px 6px rgb(20 8 0 / .5)); }
+.scoop-shade { filter: drop-shadow(0 6px 6px rgb(20 8 0 / .5)); }
 .ice-wheel { --item: 5.25rem; --h: 23rem; height: var(--h); position: relative; overflow: hidden auto; scroll-snap-type: y mandatory; scrollbar-width: none; mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); padding-block: calc((var(--h) - var(--item)) / 2); }
 @media (min-width: 40rem) { .ice-wheel { --h: 27rem; } }
 .ice-wheel > button { display: grid; place-items: center start; width: 100%; height: var(--item); padding-left: .35rem; scroll-snap-align: center; }
@@ -231,7 +231,7 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 @keyframes step-word { from { transform: translateX(-2rem); opacity: 0; } }
 .step-photo { position: absolute; inset: 0 0 34%; z-index: -1; mask-image: linear-gradient(#000 55%, transparent); animation: step-photo .9s cubic-bezier(.2, .8, .2, 1); }
 @media (min-width: 1024px) { .step-photo { inset: 0 0 0 38%; mask-image: linear-gradient(90deg, transparent, #000 45%); } }
-.step-photo::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, #000c 75%); content: ""; }
+.step-photo::after { position: absolute; inset: 0; background: linear-gradient(#000a, transparent 42%), linear-gradient(transparent 45%, #000c 86%); content: ""; }
 @keyframes step-photo { from { transform: scale(1.05); opacity: 0; } }
 .step-arrow { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid currentColor; border-radius: 50%; transition: opacity .2s, transform .2s; }
 .step-arrow:hover:not(:disabled) { transform: scale(1.08); }
@@ -274,3 +274,45 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 [data-dish="samosa"] img { transform: scale(1.35); transform-origin: 58% 58%; }
 [data-dish="scoops"] img { transform: scale(1.7); transform-origin: 50% 43%; }
 [data-dish="cola"] img { transform: scale(1.5); transform-origin: 50% 100%; }
+
+/* Home, last part: flame, chai and ice as three tall photos. The one you point at opens up. */
+.sides { display: grid; gap: 2px; }
+.side > a { position: relative; display: block; height: 100%; min-height: 26rem; overflow: hidden; isolation: isolate; }
+.side-photo { object-fit: cover; z-index: -2; transition: scale .9s cubic-bezier(.2, .7, .2, 1); }
+.side[data-side="chai"] .side-photo { object-position: 45% 50%; }
+.side > a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 25%, rgb(10 8 7 / .88) 82%); }
+.side-light { position: absolute; inset: auto -20% -30%; height: 90%; mix-blend-mode: screen; background: radial-gradient(closest-side, rgb(var(--light) / .5), transparent); animation: side-light 6s ease-in-out infinite alternate; }
+.side[data-side="flame"] { --light: 232 110 30; }
+.side[data-side="chai"] { --light: 214 150 84; }
+.side[data-side="ice"] { --light: 110 190 190; }
+.side-text { position: absolute; inset: auto 0 0; padding: 1.75rem; color: #fff; }
+@keyframes side-light { from { opacity: .45; } to { opacity: 1; } }
+@media (min-width: 64rem) {
+  .sides { display: flex; height: min(78svh, 46rem); }
+  .side { flex: 1 1 0; min-width: 0; transition: flex-grow .7s cubic-bezier(.2, .7, .2, 1); }
+  .side-text { padding: 2.5rem; }
+  .side:hover, .side:focus-within { flex-grow: 1.7; }
+}
+@media (hover: hover) { .side:hover .side-photo { scale: 1.05; } }
+
+.visit::before { content: ""; position: absolute; inset: 0; z-index: -5; background: linear-gradient(90deg, rgb(36 21 16 / .95) 20%, rgb(36 21 16 / .72) 65%, rgb(36 21 16 / .5)); }
+
+/* Dish page: the room is lit by the dish. */
+.ambient { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.ambient img { object-fit: cover; filter: blur(70px) saturate(1.7) brightness(.62); scale: 1.35; animation: ambient 18s ease-in-out infinite alternate; }
+.ambient::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(36 21 16 / .62), rgb(36 21 16 / .74) 55%, #241510); }
+.ambient[data-cold]::after { background: linear-gradient(rgb(14 35 38 / .62), rgb(14 35 38 / .74) 55%, #0E2326); }
+@keyframes ambient { from { transform: translate(-4%, -2%); } to { transform: translate(4%, 3%) rotate(3deg); } }
+.dish-photo { box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 40px 80px -30px rgb(0 0 0 / .8); }
+.related { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; grid-auto-rows: 11rem; }
+.related li:first-child { grid-column: span 2; }
+.related-name { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding: 3.5rem 1rem .9rem; color: #fff; background: linear-gradient(transparent, rgb(10 8 7 / .85)); }
+.related[data-count="2"] li, .related[data-count="4"] li:last-child { grid-column: span 2; }
+@media (min-width: 64rem) {
+  .related { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 15rem; gap: 1rem; }
+  .related li:first-child { grid-row: span 2; }
+  .related[data-count="2"] li, .related[data-count="1"] li { grid-row: span 2; }
+  .related[data-count="1"] li { grid-column: 1 / -1; }
+}
+
+.chai-glow { position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 55% at 62% 45%, rgb(232 163 61 / .28), transparent); animation: side-light 5s ease-in-out infinite alternate; }

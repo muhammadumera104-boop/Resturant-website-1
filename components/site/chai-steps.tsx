@@ -8,11 +8,11 @@ import { AddDish } from "./add-dish";
 import type { ThaliDish } from "./thali";
 
 const steps = [
-  { word: "Ubaal", title: "Boil the milk", text: "Doodh patti is milk and leaves together, no water. It stays on the flame until it turns the right brown.", image: "/food/doodh-patti.jpg", alt: "A cup of doodh patti", tone: "bg-hot text-on-hot" },
+  { word: "Ubaal", title: "Boil the milk", text: "Doodh patti is milk and leaves together, no water. It stays on the flame until it turns the right brown.", image: "/food/story-flame.jpg", alt: "A high flame under a pan", tone: "bg-hot text-on-hot" },
   { word: "Masala", title: "Crush the spice", text: "Cardamom, cinnamon, clove and fresh ginger go in while the milk is still rising.", image: "/food/masala-chai.jpg", alt: "Masala chai seen from above", tone: "bg-hot text-on-hot" },
   { word: "Gulabi", title: "Wait for the pink", text: "Kashmiri chai gets its colour from the leaf and from patience. Nobody can rush it.", image: "/food/kashmiri-chai.jpg", alt: "A glass of pink Kashmiri chai", tone: "bg-[#33191f] text-white" },
   { word: "Kulhad", title: "Pour it into clay", text: "The clay cup drinks a little of the chai first. That is the smell of rain you notice before the sip.", image: "/food/story-pour.jpg", alt: "Chai being poured into clay cups", tone: "bg-ink text-white" },
-  { word: "Chuski", title: "Take the first sip", text: "Pick your cup. It leaves the kitchen when the milk has risen.", image: "/food/doodh-patti.jpg", alt: "A cup of doodh patti", tone: "bg-cold text-on-cold" },
+  { word: "Chuski", title: "Take the first sip", text: "Pick your cup. It leaves the kitchen when the milk has risen.", image: "/food/doodh-patti.jpg", alt: "A cup of doodh patti", tone: "bg-hot text-on-hot" },
 ];
 
 export function ChaiSteps({ cups }: { cups: ThaliDish[] }) {
@@ -31,6 +31,7 @@ export function ChaiSteps({ cups }: { cups: ThaliDish[] }) {
 
   return (
     <section aria-label="How we make chai" className={`relative isolate h-[calc(100svh-4rem)] min-h-[40rem] overflow-hidden transition-colors duration-700 ${step.tone}`}>
+      <div className="chai-glow" aria-hidden />
       <h1 className="sr-only">How we make chai</h1>
       <div key={at} aria-hidden="true" className="step-word display">{step.word}</div>
       <div key={`photo-${at}`} className="step-photo">

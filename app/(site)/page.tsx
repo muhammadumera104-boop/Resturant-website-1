@@ -26,6 +26,12 @@ const onThali = {
   cold: ["scoops", "mango-lassi", "pista-kulfi", "falooda", "gol-gappay", "mint-margarita", "strawberry-shake"],
 };
 
+const sides = [
+  { id: "flame", href: "/menu/karahi-handi", src: "/food/story-flame.jpg", alt: "Flames climbing around a pan", title: "The flame side", text: "Karahis are cooked one order at a time, in the pan they are served in.", go: "See karahi and handi" },
+  { id: "chai", href: "/chai", src: "/food/story-pour.jpg", alt: "Chai being poured into clay cups", title: "The chai side", text: "Milk, leaf and patience. Poured into clay, never paper.", go: "See how chai is made" },
+  { id: "ice", href: "/menu/cold-drinks", src: "/food/mango-lassi.jpg", alt: "A tall glass of mango lassi beside cut mango", title: "The ice side", text: "Lassi is churned to order and fruit is cut the same day.", go: "See lassi and cold drinks" },
+];
+
 export default async function Home() {
   const [s, menu, temp] = await Promise.all([getSettings(), getMenu(), getTemp()]);
   const [offers, reviews] = await Promise.all([publicOffers(s.currency, s.timezone), publishedReviews(3)]);
@@ -88,33 +94,38 @@ export default async function Home() {
         </section>
       )}
 
-      <section aria-labelledby="story">
-        <div className="grid md:grid-cols-2">
-          {([["/food/story-flame.jpg", "Flames under a pan on the hot counter", "bg-hot text-on-hot", "The flame side", "Karahis are cooked one order at a time, in the pan they are served in. Naan goes in the tandoor when your order is called, not before."],
-            ["/food/story-pour.jpg", "Chai being poured into clay cups", "bg-cold text-on-cold", "The ice side", "Lassi is churned to order, fruit is cut the same day, and scoops are built in the order you pick them."]] as const).map(([src, alt, tone, title, text]) => (
-            <div key={src} className={`flex flex-col ${tone}`}>
-              <div className="relative aspect-[4/3]"><Image src={src} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" /></div>
-              <div className="p-7 lg:p-12"><h3 className="display text-3xl lg:text-5xl">{title}</h3><p className="mt-3 max-w-md text-lg">{text}</p></div>
-            </div>
+      <section className="bg-ink text-white" aria-labelledby="story">
+        <div className="wrap grid gap-5 pb-10 pt-16 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:pt-24">
+          <h2 id="story" className="display text-4xl sm:text-6xl">One kitchen, flame and ice</h2>
+          <div><p className="max-w-prose text-lg text-white/85">{s.about}</p><Link href="/about" className="link mt-4 inline-block">Read our story</Link></div>
+        </div>
+        <ul className="sides">
+          {sides.map((side) => (
+            <li key={side.href} className="side" data-side={side.id}>
+              <Link href={side.href}>
+                <Image src={side.src} alt={side.alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="side-photo" />
+                <span className="side-light" aria-hidden />
+                <span className="side-text">
+                  <span className="display block text-3xl lg:text-4xl">{side.title}</span>
+                  <span className="mt-2 block max-w-sm text-lg text-white/90">{side.text}</span>
+                  <span className="mt-4 inline-block font-semibold underline underline-offset-4">{side.go}</span>
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
-        <div className="wrap grid gap-5 py-14 lg:grid-cols-[1fr_1.3fr_auto] lg:items-center">
-          <h2 id="story" className="display text-3xl sm:text-4xl">Two counters, one kitchen</h2>
-          <p className="text-lg">{s.about}</p>
-          <Link href="/about" className="btn btn-line justify-self-start">Read our story</Link>
-        </div>
+        </ul>
       </section>
 
       {reviews.length > 0 && (
-        <section className="bg-white py-16" aria-labelledby="reviews">
-          <div className="wrap">
-            <h2 id="reviews" className="display mb-7 text-4xl sm:text-5xl">What guests said</h2>
-            <ul className="grid gap-8 md:grid-cols-3">
+        <section className="bg-ink py-20 text-white" aria-labelledby="reviews">
+          <div className="wrap grid gap-10 lg:grid-cols-[1fr_2fr]">
+            <h2 id="reviews" className="display text-4xl sm:text-5xl">What guests said</h2>
+            <ul className="divide-y divide-white/15">
               {reviews.map((r) => (
-                <li key={r.id}>
-                  <p className="flex gap-0.5 text-[#A8711F]"><span className="sr-only">{r.rating} out of 5</span>{Array.from({ length: r.rating }, (_, i) => <Star key={i} size={20} fill="currentColor" aria-hidden />)}</p>
-                  <blockquote className="mt-3 text-xl font-medium leading-snug">{r.comment}</blockquote>
-                  <p className="mt-3 font-semibold">{r.name}</p>
+                <li key={r.id} className="py-8 first:pt-0 last:pb-0">
+                  <p className="flex gap-0.5 text-hot-accent"><span className="sr-only">{r.rating} out of 5</span>{Array.from({ length: r.rating }, (_, i) => <Star key={i} size={18} fill="currentColor" aria-hidden />)}</p>
+                  <blockquote className="display mt-4 text-2xl leading-snug sm:text-3xl">{r.comment}</blockquote>
+                  <p className="mt-3 text-white/80">{r.name}</p>
                 </li>
               ))}
             </ul>
@@ -122,15 +133,15 @@ export default async function Home() {
         </section>
       )}
 
-      <section className="grid bg-white lg:grid-cols-2" aria-labelledby="visit">
-        <div className="relative min-h-80"><Image src="/food/interior.jpg" alt="Tables inside a restaurant dining room" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /></div>
-        <div className="grid content-center gap-6 p-7 lg:p-14">
-          <h2 id="visit" className="display text-4xl sm:text-5xl">Come and sit down</h2>
+      <section className="visit relative isolate bg-hot text-on-hot" aria-labelledby="visit">
+        <Image src="/food/interior.jpg" alt="Tables inside a restaurant dining room" fill sizes="100vw" className="-z-10 object-cover" />
+        <div className="wrap grid gap-6 py-20 lg:py-32">
+          <h2 id="visit" className="display text-5xl sm:text-6xl">Come and sit down</h2>
           <p className="text-lg">{s.address}<br /><a className="link" href={`tel:${s.phone.replace(/[^+\d]/g, "")}`}>{s.phone}</a></p>
           <div className="max-w-md"><p className="mb-3 font-bold">{openText(s)}</p><Hours hours={s.hours} /></div>
           <div className="flex flex-wrap gap-3">
-            <a className="btn" target="_blank" rel="noreferrer" href={s.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}`}>Open the map</a>
-            <Link className="btn" href="/reserve">Book a table</Link>
+            <a className="btn btn-glow" target="_blank" rel="noreferrer" href={s.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}`}>Open the map</a>
+            <Link className="btn btn-line" href="/reserve">Book a table</Link>
             <Link className="btn btn-line" href="/contact">Write to us</Link>
           </div>
         </div>

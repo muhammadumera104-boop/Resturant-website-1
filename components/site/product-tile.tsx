@@ -34,10 +34,10 @@ export function ProductTile({ product, currency, priority = false }: { product: 
     setTimeout(() => setAdded(false), 1500);
   };
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-md bg-white text-ink">
+    <article className="group relative flex flex-col overflow-hidden rounded-md bg-white text-ink shadow-[0_1px_2px_rgb(25_24_23/.08),0_12px_28px_-18px_rgb(25_24_23/.45)]">
       <div className={`relative aspect-[4/3] overflow-hidden border-b-2 bg-line ${edge[product.temperature]}`}>
         {product.image && <Image src={product.image} alt={product.alt} fill priority={priority} sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
-          className={`object-cover transition-transform duration-300 group-hover:scale-105 ${product.available ? "" : "grayscale"}`} />}
+          className={`object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${product.available ? "" : "grayscale"}`} />}
         {!product.available ? <span className="tag absolute left-2 top-2 bg-ink text-white">Sold out today</span>
           : product.seasonal && <span className="tag absolute left-2 top-2 bg-white">Seasonal</span>}
       </div>
