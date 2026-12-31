@@ -2,7 +2,7 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { frontIndex, turnTo } from "@/lib/thali";
 import { setTemp, useTemp, type Temp } from "./temp-switch";
 import { Thali, type ThaliDish } from "./thali";
@@ -15,12 +15,6 @@ export function Hero({ initial, dishes, about, status }: { initial: Temp; dishes
   const [held, setHeld] = useState(false);
   const bowls = dishes[temp];
   const dish = bowls[frontIndex(turn, bowls.length || 1)];
-
-  useEffect(() => {
-    if (paused || held || bowls.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setTimeout(() => setTurn(turn + 1), 3800);
-    return () => clearTimeout(timer);
-  }, [turn, paused, held, bowls.length]);
 
   const word = (value: Temp, text: string) => (
     <button type="button" aria-pressed={temp === value} onClick={() => { setTemp(value); setTurn(0); }}
@@ -38,7 +32,7 @@ export function Hero({ initial, dishes, about, status }: { initial: Temp; dishes
       <div className="hero-shade absolute inset-0" aria-hidden="true" />
       <div className="wrap relative grid min-h-[calc(100dvh-4rem)] content-start pt-4 sm:content-center sm:py-8 lg:min-h-[44rem] lg:max-h-[60rem]">
         <div className="hero-thali">
-          {bowls.length > 0 && <Thali key={temp} spotlight dishes={bowls} turn={turn} onPick={(i) => setTurn(turnTo(turn, i, bowls.length))} />}
+          {bowls.length > 0 && <Thali key={temp} spotlight dishes={bowls} turn={turn} onFront={setTurn} lap={paused || held ? 0 : bowls.length * 3.2} onPick={(i) => setTurn(turnTo(turn, i, bowls.length))} />}
         </div>
         <h1 className="pointer-events-none relative *:pointer-events-auto">
           {word("cold", "Thanda")}

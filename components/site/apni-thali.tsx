@@ -45,7 +45,7 @@ export function ApniThali({ initial, dishes, currency }: { initial: Temp; dishes
           <h2 id="apni-thali-title" className="display text-4xl sm:text-6xl">Apni thali banao</h2>
           <p className="mt-3 max-w-md text-lg font-medium">Tap a dish to put it on the thali, tap again to take it off. Mix both counters if you like.</p>
         </div>
-        <Thali ref={thali} dishes={picked} turn={picked.length - 1} onPick={(i) => toggle(picked[i])}
+        <Thali ref={thali} dishes={picked} lap={36} onPick={(i) => toggle(picked[i])}
           className="z-10 mx-auto w-full max-w-80 sm:max-w-md lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-xl">
           <span className="display text-2xl sm:text-4xl">{picked.length ? money(total, currency) : "Khaali thali"}</span>
           <span className="text-sm font-semibold sm:text-base">{picked.length ? `${picked.length} of ${ROOM} bowls` : "Pick your first dish"}</span>
@@ -59,7 +59,7 @@ export function ApniThali({ initial, dishes, currency }: { initial: Temp; dishes
                 <li key={dish.slug} className="w-28 shrink-0 lg:w-auto">
                   <button type="button" aria-pressed={on} disabled={full && !on} onClick={(e) => toggle(dish, e)} className="group block w-full text-left disabled:opacity-45">
                     <span className="relative block aspect-square w-full">
-                      <Image src={dish.image} alt="" fill sizes="140px" className={`rounded-full object-cover transition-[opacity,scale] ${on ? "scale-90 opacity-40" : "group-hover:scale-105"}`} />
+                      <span data-dish={dish.slug} className={`absolute inset-0 overflow-hidden rounded-full transition-[opacity,scale] ${on ? "scale-90 opacity-40" : "group-hover:scale-105"}`}><Image src={dish.image} alt="" fill sizes="200px" className="object-cover" /></span>
                       <span className="absolute bottom-0 right-0 grid size-8 place-items-center rounded-full bg-glow text-on-glow">
                         {on ? <Check aria-hidden="true" size={18} /> : <Plus aria-hidden="true" size={18} />}
                       </span>

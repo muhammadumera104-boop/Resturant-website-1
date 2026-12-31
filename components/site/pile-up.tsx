@@ -55,25 +55,19 @@ export function PileUp({ dishes, currency }: { dishes: ThaliDish[]; currency: st
           <div aria-hidden="true" className="mx-auto w-full max-w-80">
             <div className="flex min-h-28 flex-wrap-reverse items-end justify-center gap-y-0 px-6">
               {pile.slice(0, 14).map((slug, i) => (
-                <span key={i} className="pile-in relative -mx-1.5 -mb-3 size-16 overflow-hidden rounded-full border-2 border-[#4a4744] bg-ink shadow-lg">
+                <span key={i} data-dish={slug} className="pile-in relative -mx-1.5 -mb-3 size-16 overflow-hidden rounded-full border-2 border-[#4a4744] bg-ink shadow-lg">
                   <Image src={dishes.find((d) => d.slug === slug)!.image} alt="" fill sizes="64px" className="object-cover" />
                 </span>
               ))}
             </div>
-            <div key={pile.length} className={pile.length ? "scale-dip" : ""}>
-              <div className="scale-pan" />
-              <div className="scale-neck" />
-            </div>
-            <div className="scale-body">
-              <svg viewBox="0 0 200 200" className="w-full">
+            <div className="relative -mt-1 aspect-[732/936] drop-shadow-2xl">
+              <Image src="/cut/scale-body.webp" alt="" fill sizes="320px" />
+              <div key={pile.length} className={`absolute inset-0 ${pile.length ? "scale-dip" : ""}`}><Image src="/cut/scale-pan.webp" alt="" fill sizes="320px" /></div>
+              <svg viewBox="0 0 200 200" className="absolute left-[51.2%] top-[49.2%] w-[86%] -translate-x-1/2 -translate-y-1/2">
                 <defs>
                   <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f0d79a" /><stop offset=".3" stopColor="#a57a34" /><stop offset=".55" stopColor="#e3c27a" /><stop offset="1" stopColor="#6d4c1b" /></linearGradient>
-                  <radialGradient id="dial"><stop offset=".7" stopColor="#f3f0e6" /><stop offset="1" stopColor="#c9c3b1" /></radialGradient>
-                  <linearGradient id="glass" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".55" /><stop offset=".45" stopColor="#fff" stopOpacity="0" /></linearGradient>
+                  <linearGradient id="glass" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".4" /><stop offset=".45" stopColor="#fff" stopOpacity="0" /></linearGradient>
                 </defs>
-                <circle cx="100" cy="100" r="99" fill="url(#brass)" />
-                <circle cx="100" cy="100" r="92" fill="#3b2a12" />
-                <circle cx="100" cy="100" r="91" fill="url(#dial)" />
                 {Array.from({ length: 26 }, (_, i) => (
                   <line key={i} x1="100" y1="14" x2="100" y2={i % 5 ? 20 : 26} stroke="var(--ink)" strokeWidth={i % 5 ? .8 : 1.8} transform={`rotate(${angle(i * 200)} 100 100)`} />
                 ))}
@@ -86,7 +80,7 @@ export function PileUp({ dishes, currency }: { dishes: ThaliDish[]; currency: st
                   <path d="M100 22 L102.4 116 L97.6 116 Z" fill="#8c2a18" />
                 </g>
                 <circle cx="100" cy="100" r="7" fill="url(#brass)" />
-                <circle cx="100" cy="100" r="91" fill="url(#glass)" />
+                <circle cx="100" cy="100" r="96" fill="url(#glass)" />
               </svg>
             </div>
           </div>

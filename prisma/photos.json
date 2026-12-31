@@ -95,13 +95,13 @@
   "license": "Unsplash License"
  },
  "tikka-pizza": {
-  "by": "Chad Montano",
-  "url": "https://unsplash.com/photos/pizza-on-chopping-board-MqT0asuoIcU",
+  "by": "Snappr",
+  "url": "https://unsplash.com/photos/a-pizza-sitting-on-top-of-a-wooden-table-YfzgPNK1gi4",
   "license": "Unsplash License"
  },
  "margherita": {
-  "by": "Aurélien Lemasson-Théobald",
-  "url": "https://unsplash.com/photos/round-cooked-pizza-x00CzBt4Dfk",
+  "by": "Blake Wisz",
+  "url": "https://unsplash.com/photos/a-pizza-with-basil-on-top-PemzfitK1Zg",
   "license": "Unsplash License"
  },
  "alfredo-pasta": {
@@ -252,6 +252,31 @@
  "interior": {
   "by": "Vitor Paladini",
   "url": "https://unsplash.com/photos/brown-wooden-table-with-chairs-V2nhzJm-2FM",
+  "license": "Unsplash License"
+ },
+ "burger-layers": {
+  "by": "Andy Chilton",
+  "url": "https://unsplash.com/photos/a-hamburger-flying-through-the-air-with-a-lot-of-toppings-on-it-oljL3vFlV2g",
+  "license": "Unsplash License"
+ },
+ "ice-cream-scoops": {
+  "by": "Sebastian Coman Photography",
+  "url": "https://unsplash.com/photos/ice-cream-with-chocolate-and-chocolate-ice-cream-on-clear-glass-g65SMAYRZJQ",
+  "license": "Unsplash License"
+ },
+ "ice-cream-glass": {
+  "by": "Salt & True",
+  "url": "https://unsplash.com/photos/a-glass-bowl-sitting-on-top-of-a-table-iCjYG1JGFfU",
+  "license": "Unsplash License"
+ },
+ "kitchen-scale": {
+  "by": "Asha Taylor",
+  "url": "https://unsplash.com/photos/an-old-time-clock-sitting-on-a-table-FTadGxdBra0",
+  "license": "Unsplash License"
+ },
+ "pizza-board": {
+  "by": "Sergey Kotenev",
+  "url": "https://unsplash.com/photos/a-wooden-cutting-board-surrounded-by-various-ingredients-AqEtPR8ahdQ",
   "license": "Unsplash License"
  }
 }

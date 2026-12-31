@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { bowlAngle, frontIndex, turnTo } from "@/lib/thali";
+import { frontIndex, turnTo } from "@/lib/thali";
 
 test("the thali turns the short way and ends with the chosen bowl in front", () => {
   expect(turnTo(0, 1, 7)).toBe(1);
@@ -10,6 +10,5 @@ test("the thali turns the short way and ends with the chosen bowl in front", () 
       const next = turnTo(turn, index, 7);
       expect(frontIndex(next, 7)).toBe(index);
       expect(Math.abs(next - turn)).toBeLessThanOrEqual(3);
-      expect(bowlAngle(index, next, 7) % 360).toBeCloseTo(0);
     }
 });

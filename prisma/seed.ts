@@ -35,7 +35,7 @@ async function main() {
   await db.restaurantSettings.upsert({ where: { id: 1 }, update: {}, create: { id: 1, ...brandDefaults, taxRate: 16 } });
   await db.openingHour.createMany({ data: Array.from({ length: 7 }, (_, day) => ({ day, closed: false, opensAt: 480, closesAt: 1500 })), skipDuplicates: true });
   await db.deliveryZone.createMany({ data: zones.map(([name, fee, minOrder, freeAbove, etaMinutes], sortOrder) => ({ name, fee, minOrder, freeAbove, etaMinutes, sortOrder })) });
-  await db.location.create({ data: { name: "Gulberg kitchen", address: "Main Boulevard, Gulberg III, Lahore", note: "Dine-in, pickup and delivery. Placeholder address, edit it in Settings." } });
+  await db.location.create({ data: { name: "Gulberg kitchen", address: "Main Boulevard, Gulberg III, Lahore", note: "Dine-in, pickup and delivery." } });
 
   await db.ingredient.createMany({ data: ingredients.map(([name, unit, stock, lowStock, unitCost]) => ({ name, unit, stock, lowStock, unitCost })) });
   const ingredientId = new Map((await db.ingredient.findMany()).map((i) => [i.name, i.id]));

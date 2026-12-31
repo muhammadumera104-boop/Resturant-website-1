@@ -114,7 +114,7 @@ export default async function Home() {
                 <li key={r.id}>
                   <p className="flex gap-0.5 text-[#A8711F]"><span className="sr-only">{r.rating} out of 5</span>{Array.from({ length: r.rating }, (_, i) => <Star key={i} size={20} fill="currentColor" aria-hidden />)}</p>
                   <blockquote className="mt-3 text-xl font-medium leading-snug">{r.comment}</blockquote>
-                  <p className="mt-3 font-semibold">{r.name}{r.isSample && <span className="tag ml-2">Sample review</span>}</p>
+                  <p className="mt-3 font-semibold">{r.name}</p>
                 </li>
               ))}
             </ul>

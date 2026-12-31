@@ -53,7 +53,7 @@ export function DrinksRow({ dishes }: { dishes: ThaliDish[] }) {
     <section aria-labelledby="drinks" className="overflow-hidden bg-cold text-on-cold">
       <div className="wrap py-16 lg:py-24">
         <h2 id="drinks" className="display text-4xl sm:text-6xl">Ice in every glass</h2>
-        <ul className="no-bar relative -mx-5 mt-8 flex snap-x gap-5 overflow-x-auto px-5 lg:mx-0 lg:px-0">
+        <ul className="no-bar relative -mx-5 mt-8 flex snap-x scroll-px-5 gap-5 overflow-x-auto px-5 lg:mx-0 lg:scroll-px-0 lg:px-0">
           {dishes.map((d) => (
             <li key={d.slug} className="w-64 shrink-0 snap-start sm:w-72">
               <div className="relative aspect-[4/5] overflow-hidden rounded-md">

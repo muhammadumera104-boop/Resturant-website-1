@@ -33,7 +33,7 @@ No logo, photo, 3D asset, layout or line of copy was taken from any reference.
 ### 3. Dim sum and wok
 - **Observed:** round-table hero turning between dishes; set builder with a live total; category thumbnail strip; tilted drink cards.
 - **Useful:** thumbnail category navigation; a total that is always visible.
-- **Implemented:** sticky category strip with photos, sticky cart total on phones; the hero is a steel thali that turns from dish to dish; "Apni thali banao", where a tapped dish flies onto the thali and the total counts up.
+- **Implemented:** sticky category strip with photos, sticky cart total on phones; the hero is a hammered brass (hot) or steel (cold) thali that keeps turning, with pause, next and back; "Apni thali banao", where a tapped dish flies onto the thali and the total counts up.
 - **Also implemented:** the "How much fire?" slider and moving strips.
 - **Excluded:** its 3D table and food.
 
@@ -67,7 +67,7 @@ No logo, photo, 3D asset, layout or line of copy was taken from any reference.
 
 ## How they become one system
 
-The references agree on three things: flat strong colour, very large type with real food in front of it, and a price that reacts at once. They disagree on everything else. Thanda Garam takes those three and binds them with one idea of its own: the question every Pakistani host asks a guest, *"Thanda lenge ya garam?"* ("Something cold or something hot?").
+The references agree on three things: flat strong colour, very large type with real food in front of it, and a price that reacts at once. They disagree on everything else. Dhoop Chaon takes those three and binds them with one idea of its own: the question every Pakistani host asks a guest, *"Thanda lenge ya garam?"* ("Something cold or something hot?").
 
 - Two colour worlds only. They come from Lahore's painted trucks: **Garam** is rani pink and marigold, **Thanda** is peacock green and mint.
 - The switch is functional: it filters the menu as well as recolouring the page.

@@ -48,7 +48,7 @@
   :focus-visible { outline: 3px solid var(--cold); outline-offset: 2px; }
   .on-colour :focus-visible, [data-temp="cold"] :focus-visible { outline-color: var(--ink); }
   .bg-world :focus-visible, .bg-hot :focus-visible, .bg-cold :focus-visible, .bg-ink :focus-visible { outline-color: #fff; }
-  .ice-panel :focus-visible { outline-color: var(--ink); }
+  .ice-panel :focus-visible { outline-color: #fff; }
   ::selection { background: var(--glow); color: var(--on-glow); }
 }
 
@@ -97,6 +97,13 @@
   .table td { padding: .7rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
   .table tr:last-child td { border-bottom: 0; }
   .table .num { text-align: right; white-space: nowrap; }
+  @media (max-width: 639px) {
+    .table-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .table-stack tr { display: block; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+    .table-stack td { display: flex; justify-content: space-between; padding: .2rem 0; border: 0; }
+    .table-stack td:first-child { display: block; min-width: 0; font-weight: 600; }
+    .table-stack td[data-label]::before { content: attr(data-label); color: var(--muted); }
+  }
   .overflow-x-auto .table td:first-child { min-width: 10rem; } /* keeps names readable when the table scrolls on a phone */
   .no-bar { scrollbar-width: none; }
   .no-bar::-webkit-scrollbar { display: none; }
@@ -107,27 +114,29 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 
 .world { transition: background-color .45s ease, color .3s ease; }
 
-/* The thali: beaten brass on the hot side, steel on the cold. Bowls sit on a circle; --front is where the turned-to bowl stops (0 = top, -90 = left). */
+/* The thali: an engraved tray that keeps turning, brass on the hot side and steel on the cold. thali.tsx sets --spin; --front is where a dish is served (0 = top, -90 = left). */
+@property --angle { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 .thali {
-  --front: 0deg; --m1: #6f4f22; --m2: #c79a52; --m3: #9a7135; --m4: #ecca8b;
-  position: relative; aspect-ratio: 1; border-radius: 50%; container-type: inline-size; color: #1b1208;
-  background:
-    radial-gradient(closest-side, transparent 85.5%, rgb(0 0 0 / .5) 87%, rgb(0 0 0 / .1) 89%, rgb(255 255 255 / .5) 90%, transparent 92%, transparent 97.5%, rgb(0 0 0 / .45) 100%),
-    radial-gradient(70% 55% at 34% 24%, rgb(255 255 255 / .38), transparent 70%),
-    radial-gradient(60% 60% at 72% 82%, rgb(0 0 0 / .34), transparent 75%),
-    repeating-radial-gradient(closest-side, rgb(0 0 0 / .05) 0 .25%, rgb(255 255 255 / .05) .5% .75%),
-    conic-gradient(from 20deg, var(--m3), var(--m2) 8%, var(--m1) 17%, var(--m2) 27%, var(--m4) 35%, var(--m2) 42%, var(--m1) 54%, var(--m3) 63%, var(--m4) 74%, var(--m2) 82%, var(--m1) 91%, var(--m3));
+  --front: 0deg; --spin: 0deg; --grow: 0; position: relative; isolation: isolate; aspect-ratio: 1; border-radius: 50%; container-type: inline-size; color: #1b1208;
   box-shadow: 0 2.2cqw 3cqw rgb(0 0 0 / .4), 0 40px 80px rgb(0 0 0 / .55);
 }
-[data-temp="cold"] .thali { --m1: #5b6468; --m2: #aab4b7; --m3: #7f8a8e; --m4: #e3eaec; color: #0d1416; }
-.thali-middle { position: absolute; inset: 28%; display: grid; place-content: center; justify-items: center; text-align: center; }
+.thali::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(/cut/tray-brass.webp) center / 100%; transform: rotate(calc(-1 * var(--spin))); will-change: transform; }
+[data-temp="cold"] .thali::before { background-image: url(/cut/tray-steel.webp); }
+/* the light stays put while the tray turns under it */
+.thali::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%;
+  background: radial-gradient(60% 48% at 32% 22%, rgb(255 255 255 / .34), transparent 72%), radial-gradient(64% 64% at 74% 84%, rgb(0 0 0 / .45), transparent 76%);
+}
+[data-temp="cold"] .thali { color: #0d1416; }
+.thali-middle { position: absolute; inset: 28%; display: grid; place-content: center; justify-items: center; text-align: center; border-radius: 50%; }
+.thali-middle:not(:empty) { color: #fff; background: #1c110a; border: 2px solid #b98a3e; box-shadow: 0 2px 10px #0008, inset 0 2px 12px #000a; }
+[data-temp="cold"] .thali-middle:not(:empty) { background: #0b1b1e; border-color: #a9b8b8; }
 .bowl {
   position: absolute; left: 50%; top: 50%; width: 22cqw; height: 22cqw; margin: -11cqw; border-radius: 50%; cursor: pointer;
-  --a: calc(var(--front) + var(--angle));
-  transform: rotate(var(--a)) translateY(-34cqw) rotate(calc(-1 * var(--a))) scale(var(--size, 1));
-  transition: transform .9s cubic-bezier(.45, .05, .2, 1);
+  --a: calc(var(--front) + var(--angle) - var(--spin)); --near: max(0, cos(calc(var(--angle) - var(--spin))));
+  z-index: calc(var(--near) * 10); will-change: transform; transition: --angle .9s cubic-bezier(.45, .05, .2, 1);
+  transform: rotate(var(--a)) translateY(-34cqw) rotate(calc(-1 * var(--a))) scale(calc(1 + var(--grow) * pow(var(--near), 6)));
 }
-.bowl-front { --size: 1.5; z-index: 1; }
 .bowl-dish {
   position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; background: #2a211a;
   border: max(3px, .9cqw) solid #2b2521; box-shadow: 0 0 0 1px rgb(255 255 255 / .28), .6cqw 1.6cqw 2.6cqw rgb(0 0 0 / .6);
@@ -142,7 +151,7 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 @keyframes thali-in { from { transform: translateX(-12%) scale(.72); opacity: 0; } }
 @keyframes land { from { transform: translateY(-60%) scale(1.7); opacity: 0; } }
 @keyframes dish-name { from { transform: translateY(60%); opacity: 0; } }
-.thali-serve { animation: thali-in .9s cubic-bezier(.2, .8, .2, 1) both; }
+.thali-serve { --grow: .5; animation: thali-in .9s cubic-bezier(.2, .8, .2, 1) both; }
 .thali-serve .bowl-dish { animation: land .5s cubic-bezier(.3, .8, .3, 1.15) calc(.35s + var(--i) * .1s) both; }
 .dish-name { animation: dish-name .45s ease-out both; }
 @keyframes scoop-drop { 0% { transform: translateY(-320px); opacity: 0; } 55% { transform: none; opacity: 1; } 70% { transform: scale(1.12, .86); } 85% { transform: scale(.97, 1.04); } }
@@ -150,8 +159,7 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 .scoop-spot { transition: transform .4s cubic-bezier(.3, .8, .3, 1.1); }
 .scoop-drop { transform-origin: 0 0; animation: scoop-drop .6s ease-in both; }
 .topping-in { animation: topping-in .4s ease-in both; }
-.scoop-spot { filter: drop-shadow(0 4px 5px rgb(60 30 10 / .28)); }
-.cup-width { transform-origin: 200px 0; transition: transform .4s cubic-bezier(.3, .8, .3, 1.1); }
+.scoop-spot { filter: drop-shadow(0 6px 6px rgb(20 8 0 / .5)); }
 .ice-wheel { --item: 5.25rem; --h: 23rem; height: var(--h); position: relative; overflow: hidden auto; scroll-snap-type: y mandatory; scrollbar-width: none; mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); padding-block: calc((var(--h) - var(--item)) / 2); }
 @media (min-width: 40rem) { .ice-wheel { --h: 27rem; } }
 .ice-wheel > button { display: grid; place-items: center start; width: 100%; height: var(--item); padding-left: .35rem; scroll-snap-align: center; }
@@ -166,13 +174,18 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 
 /* Pizza table */
 .pizza-roll { animation: pizza-roll .8s cubic-bezier(.2, .8, .3, 1) both; }
-.pizza-spin { animation: pizza-spin 60s linear infinite; }
+.pizza-spin { animation: pizza-spin 28s linear infinite; }
 @keyframes pizza-roll { from { transform: translateX(75%) rotate(200deg); opacity: 0; } }
 @keyframes pizza-spin { to { transform: rotate(1turn); } }
 
 /* Burger that opens into layers */
-.burger-layer { transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); }
-.burger[data-open="true"] .burger-layer { transform: translateY(calc(var(--n) * 9%)); }
+.burger { container-type: inline-size; }
+.burger-layer { position: absolute; left: 0; top: 0; transition: transform .8s cubic-bezier(.3, 1.25, .5, 1) calc(var(--i) * 30ms), opacity .25s; }
+/* Closed, the loose layers give way to a photo of the finished burger. */
+.burger[data-open="false"] .burger-layer { opacity: 0; transition-delay: calc(var(--i) * 30ms), .55s; }
+.burger-whole { position: absolute; left: 0; top: 30%; width: 100%; opacity: 0; transition: opacity .2s; }
+.burger[data-open="false"] .burger-whole { opacity: 1; transition: opacity .3s .5s; }
+.burger-whole::before { content: ""; position: absolute; z-index: -1; left: 10%; right: 10%; bottom: -3%; height: 14%; border-radius: 50%; background: #000c; filter: blur(14px); }
 
 /* Running strips */
 .marquee { display: flex; padding-block: .3rem; }
@@ -244,7 +257,20 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 /* The kitchen photo stays readable behind the words: dark on the text side, open around the thali. */
 .hero-shade { background: linear-gradient(90deg, var(--world) 12%, color-mix(in srgb, var(--world) 72%, transparent) 48%, color-mix(in srgb, var(--world) 25%, transparent)), linear-gradient(0deg, var(--world), transparent 30%); }
 
-/* The shop scale: steel pan, cast-iron body, brass dial (drawn in pile-up.tsx). */
-.scale-pan { height: 1.1rem; border-radius: .2rem .2rem 50% 50% / .2rem .2rem 100% 100%; background: linear-gradient(90deg, #6d7170, #e9ebea 22%, #a4a8a6 45%, #f4f5f4 62%, #7b7f7d); box-shadow: inset 0 2px 1px rgb(255 255 255 / .7), 0 6px 10px -4px rgb(0 0 0 / .45); }
-.scale-neck { width: 2.6rem; height: 1.4rem; margin-inline: auto; background: linear-gradient(90deg, #3c3e3d, #b9bcba 40%, #4a4c4b); }
-.scale-body { padding: 1.4rem 1.6rem 1.8rem; border-radius: 45% 45% .6rem .6rem / 22% 22% .6rem .6rem; background: radial-gradient(90% 60% at 35% 8%, #55514d, transparent 70%), linear-gradient(90deg, #171615, #35322f 30%, #242220 70%, #0f0e0e); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 26px 26px -18px rgb(0 0 0 / .6); }
+
+/* Close-ups, so a round bowl shows the food and not the table around it. */
+[data-dish="chicken-karahi"] img { transform: scale(2); transform-origin: 24% 38%; }
+[data-dish="daal-makhani"] img { transform: scale(1.2); transform-origin: 50% 80%; }
+[data-dish="beef-nihari"] img { transform: scale(1.9); transform-origin: 50% 39%; }
+[data-dish="chicken-biryani"] img { transform: scale(1.5); transform-origin: 56% 98%; }
+[data-dish="halwa-puri"] img { transform: scale(1.7); transform-origin: 96% 74%; }
+[data-dish="gulab-jamun"] img { transform: scale(1.8); transform-origin: 54% 54%; }
+[data-dish="gajar-halwa"] img { transform: scale(1.7); transform-origin: 52% 100%; }
+[data-dish="falooda"] img { transform: scale(2.4); transform-origin: 9% 86%; }
+[data-dish="mango-lassi"] img { transform: scale(2.2); transform-origin: 50% 68%; }
+[data-dish="pista-kulfi"] img { transform: scale(1.6); transform-origin: 0% 69%; }
+[data-dish="chicken-tikka"] img { transform: scale(1.25); transform-origin: 50% 75%; }
+[data-dish="malai-boti"] img { transform: scale(2); transform-origin: 60% 64%; }
+[data-dish="samosa"] img { transform: scale(1.35); transform-origin: 58% 58%; }
+[data-dish="scoops"] img { transform: scale(1.7); transform-origin: 50% 43%; }
+[data-dish="cola"] img { transform: scale(1.5); transform-origin: 50% 100%; }

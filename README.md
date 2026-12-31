@@ -1,6 +1,6 @@
-# Thanda Garam (ٹھنڈا گرم)
+# Dhoop Chaon (دھوپ چھاؤں)
 
-Ordering website, till, manager and owner dashboards, and rider portal for a restaurant and café in Lahore. The name comes from the question every Pakistani host asks: *"Thanda lenge ya garam?"* The site has two counters, hot and cold, and one kitchen: switching the counter changes the page's colours and the order of the menu.
+Ordering website, till, manager and owner dashboards, and rider portal for a restaurant and café in Lahore. The name means sun and shade. The site has two counters, hot and cold, and one kitchen: switching the counter changes the page's colours and the order of the menu.
 
 The brand is fictional. The phone number, email and address are placeholders until the owner changes them in Settings.
 

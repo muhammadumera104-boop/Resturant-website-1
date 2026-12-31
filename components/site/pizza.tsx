@@ -61,7 +61,8 @@ export function PizzaTable({ products, currency }: { products: MenuProduct[]; cu
         </div>
 
         <div className="relative mx-auto aspect-square w-full max-w-xl lg:-mr-10 lg:w-[112%] lg:max-w-none">
-          <div className="size-full transition-transform duration-500" style={{ transform: `scale(${sizes[at] ?? 1})` }}>
+          <Image src="/cut/board.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 92vw" className="object-contain drop-shadow-2xl" />
+          <div className="size-full transition-transform duration-500" style={{ transform: `scale(${0.86 * (sizes[at] ?? 1)})` }}>
             <div key={pizza.id} className="pizza-roll relative size-full">
               <div className="pizza-spin relative size-full">
                 <Image src={`/cut/${pizza.slug}.webp`} alt={pizza.alt || pizza.name} fill sizes="(min-width: 1024px) 50vw, 92vw" className="object-contain drop-shadow-2xl" />

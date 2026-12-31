@@ -8,6 +8,3 @@ export function turnTo(turn: number, index: number, count: number) {
   const ahead = mod(index - turn, count);
   return turn + (ahead > count / 2 ? ahead - count : ahead);
 }
-
-/** Degrees from the front spot, clockwise. */
-export const bowlAngle = (index: number, turn: number, count: number) => ((index - turn) * 360) / count;

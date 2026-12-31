@@ -7,11 +7,11 @@ import { money } from "@/lib/format";
 import { defaultSelection, priceLine, type MenuProduct } from "@/lib/pricing";
 import { AddDish } from "./add-dish";
 
-const looks: Record<string, { word: string; bg: string; cut?: boolean }> = {
-  "chocolate-shake": { word: "Chocolate", bg: "#2A1710", cut: true },
-  "strawberry-shake": { word: "Strawberry", bg: "#3A1420", cut: true },
-  "cookie-shake": { word: "Cookie", bg: "#3B2A18" },
-  "your-shake": { word: "Yours", bg: "#1E2A22" },
+const looks: Record<string, { word: string; bg: string; dot: string }> = {
+  "chocolate-shake": { word: "Chocolate", bg: "#2A1710", dot: "#7B4A2B" },
+  "strawberry-shake": { word: "Strawberry", bg: "#3A1420", dot: "#E88A9A" },
+  "cookie-shake": { word: "Cookie", bg: "#3B2A18", dot: "#E3CFA6" },
+  "your-shake": { word: "Yours", bg: "#1E2A22", dot: "#E6BBD0" },
 };
 
 /** The whole section takes the colour of the shake you point at. */
@@ -44,9 +44,7 @@ export function Shakes({ products, currency }: { products: MenuProduct[]; curren
 
           <div className="relative mx-auto h-105 w-full max-w-md sm:h-130 lg:h-150">
             <div key={shake.slug} className="shake-in absolute inset-0">
-              {look.cut
-                ? <Image src={`/cut/${shake.slug}.webp`} alt={shake.alt || shake.name} fill sizes="(min-width: 1024px) 420px, 80vw" className="object-contain drop-shadow-2xl" />
-                : <div className="relative mx-auto h-full w-[62%] overflow-hidden rounded-md"><Image src={shake.image!} alt={shake.alt || shake.name} fill sizes="320px" className="object-cover" /></div>}
+              <Image src={`/cut/${shake.slug}.webp`} alt={shake.alt || shake.name} fill sizes="(min-width: 1024px) 420px, 80vw" className="object-contain drop-shadow-2xl" />
             </div>
           </div>
 
@@ -80,7 +78,7 @@ export function Shakes({ products, currency }: { products: MenuProduct[]; curren
             {shakes.map((p, i) => (
               <button key={p.id} type="button" aria-pressed={i === index} aria-label={p.name} onClick={() => setIndex(i)}
                 className="grid size-14 place-items-center rounded-full border border-white/50">
-                <span className="block rounded-full border border-white/70 transition-all" style={{ background: looks[p.slug].bg, width: i === index ? 46 : 30, height: i === index ? 46 : 30 }} />
+                <span className="block rounded-full border border-white/70 transition-all" style={{ background: looks[p.slug].dot, width: i === index ? 46 : 30, height: i === index ? 46 : 30 }} />
               </button>
             ))}
           </div>

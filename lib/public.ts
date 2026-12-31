@@ -21,4 +21,4 @@ export async function publicOffers(currency: string, timezone: string) {
 }
 
 export const publishedReviews = (take: number) =>
-  db.feedback.findMany({ where: { published: true }, orderBy: { createdAt: "desc" }, take, select: { id: true, name: true, rating: true, comment: true, isSample: true } });
+  db.feedback.findMany({ where: { published: true, isSample: false }, orderBy: { createdAt: "desc" }, take, select: { id: true, name: true, rating: true, comment: true } });

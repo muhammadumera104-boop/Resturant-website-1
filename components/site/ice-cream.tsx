@@ -10,49 +10,33 @@ export const pictureOf = (name: string) => {
 export const plainScoop = "/ice/scoop-malai.webp";
 
 // Bottom centre of each scoop, first picked first.
-const inCup = [[[200, 335]], [[137, 335], [263, 335]], [[137, 335], [263, 335], [200, 248]]];
-const onCone = [[200, 292], [200, 200], [200, 108]];
+const inCup = [[[200, 262]], [[150, 250], [250, 250]], [[150, 250], [250, 250], [200, 180]]];
+const onCone = [[200, 290], [200, 200], [200, 110]];
 
-export function CupPicture() {
-  return (
-    <svg viewBox="50 285 300 185" aria-hidden="true" className="w-3/5"><CupBack /><CupFront /></svg>
-  );
-}
-const CupBack = () => <ellipse cx="200" cy="310" rx="140" ry="20" fill="#4B4E4D" />;
-function CupFront() {
-  return (
-    <>
-      <defs>
-        <linearGradient id="cup-side"><stop offset="0" stopColor="#6E7271" /><stop offset=".12" stopColor="#C9CCCA" /><stop offset=".24" stopColor="#FDFDFC" /><stop offset=".38" stopColor="#A5A9A7" /><stop offset=".62" stopColor="#7C807E" /><stop offset=".8" stopColor="#D9DBD9" /><stop offset="1" stopColor="#565A59" /></linearGradient>
-      </defs>
-      <path d="M60 310A140 20 0 0 0 340 310L306 446A106 14 0 0 1 94 446Z" fill="url(#cup-side)" />
-      <path d="M69 346A131 18 0 0 0 331 346M72 358A128 18 0 0 0 328 358" fill="none" stroke="#3F4241" strokeOpacity=".45" strokeWidth="1.5" />
-      <path d="M60 310A140 20 0 0 0 340 310" fill="none" stroke="#F4F5F3" strokeWidth="5" strokeLinecap="round" />
-    </>
-  );
-}
+const Glass = (props: { clipPath?: string }) => <image href="/ice/glass.webp" x="50" y="128" width="300" height="350" {...props} />;
+export const CupPicture = () => <span aria-hidden="true" className="size-14 bg-contain bg-center bg-no-repeat" style={{ backgroundImage: "url(/ice/glass.webp)" }} />;
 
 export function IceCream({ scoops, toppings, cone, label, stagger }: { scoops: { id: string; name: string }[]; toppings: string[]; cone: boolean; label: string; stagger: boolean }) {
   const spots = cone ? onCone : (inCup[scoops.length - 1] ?? []);
-  const width = { transform: `scaleX(${scoops.length > 1 ? 1 : 0.76})` };
   const over = toppings.flatMap((name) => pictureOf(name) ?? []).filter((src) => !src.includes("fruit"));
   const fruit = toppings.some((name) => /fruit/i.test(name));
   const top = scoops.length ? spots[scoops.length - 1] : null;
   return (
     <svg viewBox="30 -40 340 520" role="img" aria-label={label} className="h-full w-full">
-      <ellipse cx="200" cy="462" rx={cone ? 40 : 125} ry="10" fill="#000" opacity=".16" />
-      {cone ? <image href="/ice/cone.webp" x="125" y="235" width="150" height="233" /> : <g className="cup-width" style={width}><CupBack /></g>}
+      <ellipse cx="200" cy="462" rx={cone ? 40 : 100} ry="10" fill="#000" opacity=".35" />
+      {cone ? <image href="/ice/cone.webp" x="125" y="235" width="150" height="233" /> : <Glass />}
       {scoops.map((s, i) => (
         <g key={s.id} className="scoop-spot" style={{ transform: `translate(${spots[i][0]}px, ${spots[i][1]}px)` }}>
           <g className="scoop-drop" style={{ animationDelay: stagger ? `${i * 0.22}s` : "0s" }}>
             <g transform={i % 2 ? "scale(-1 1)" : undefined}>
-              <image href={pictureOf(s.name) ?? plainScoop} x="-97" y="-125" width="194" height="125" />
-              {over.map((src) => <image key={src} className="topping-in" href={src} x="-97" y="-125" width="194" height="125" />)}
+              <image href={pictureOf(s.name) ?? plainScoop} x="-79" y="-124" width="158" height="124" />
+              {over.map((src) => <image key={src} className="topping-in" href={src} x="-79" y="-124" width="158" height="124" />)}
             </g>
           </g>
         </g>
       ))}
-      {!cone && <g className="cup-width" style={width}><CupFront /></g>}
+      {/* the near side of the glass, from its rim down, goes in front of the scoops */}
+      {!cone && <><clipPath id="near-glass"><path d="M50 163A150 20 0 0 0 350 163V480H50Z" /></clipPath><Glass clipPath="url(#near-glass)" /></>}
       {fruit && top && (
         <g className="scoop-spot" style={{ transform: `translate(${scoops.length === 2 && !cone ? 200 : top[0]}px, ${top[1] - 105}px)` }}>
           <image className="topping-in" href="/ice/fruit.webp" x="-52" y="-52" width="104" height="74" />

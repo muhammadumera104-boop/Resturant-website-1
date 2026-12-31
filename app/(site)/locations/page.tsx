@@ -33,9 +33,9 @@ export default async function LocationsPage() {
         <section className="min-w-0">
           <h2 className="mb-4 text-2xl font-bold">Where we deliver</h2>
           <div className="overflow-x-auto" role="region" aria-label="Delivery areas" tabIndex={0}>
-            <table className="table">
+            <table className="table table-stack">
               <thead><tr><th>Area</th><th className="num">Fee</th><th className="num">Minimum</th><th className="num">Usual time</th></tr></thead>
-              <tbody>{zones.map((z) => <tr key={z.id}><td>{z.name}{z.freeAbove !== null && <span className="hint block">Free above {money(z.freeAbove, s.currency)}</span>}</td><td className="num">{money(z.fee, s.currency)}</td><td className="num">{money(z.minOrder, s.currency)}</td><td className="num">{z.etaMinutes} min</td></tr>)}</tbody>
+              <tbody>{zones.map((z) => <tr key={z.id}><td>{z.name}{z.freeAbove !== null && <span className="hint block">Free above {money(z.freeAbove, s.currency)}</span>}</td><td className="num" data-label="Fee">{money(z.fee, s.currency)}</td><td className="num" data-label="Minimum">{money(z.minOrder, s.currency)}</td><td className="num" data-label="Usual time">{z.etaMinutes} min</td></tr>)}</tbody>
             </table>
           </div>
         </section>
