@@ -59,7 +59,7 @@ export function BurgerLayers({ burger }: { burger: ThaliDish }) {
                 <Image src={`/burger/${l.file}.webp`} alt="" width={l.w} height={l.h} className="h-auto w-full" />
               </span>
             ))}
-            <span className="burger-whole"><Image src="/cut/smash-burger.webp" alt="" width={993} height={726} className="h-auto w-full" /></span>
+            <span className="burger-whole"><Image src="/burger/whole.webp" alt="" width={709} height={686} className="h-auto w-full" /></span>
           </button>
           <p aria-hidden="true" className="mt-6 text-center font-semibold">{open ? "Tap to close it" : "Tap to open it"}</p>
         </div>

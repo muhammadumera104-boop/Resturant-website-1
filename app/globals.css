@@ -181,9 +181,9 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 /* Burger that opens into layers */
 .burger { container-type: inline-size; }
 .burger-layer { position: absolute; left: 0; top: 0; transition: transform .8s cubic-bezier(.3, 1.25, .5, 1) calc(var(--i) * 30ms), opacity .25s; }
-/* Closed, the loose layers give way to a photo of the finished burger. */
+/* Closed, the loose layers give way to one image of them stacked. */
 .burger[data-open="false"] .burger-layer { opacity: 0; transition-delay: calc(var(--i) * 30ms), .55s; }
-.burger-whole { position: absolute; left: 0; top: 30%; width: 100%; opacity: 0; transition: opacity .2s; }
+.burger-whole { position: absolute; left: 0; top: 25%; width: 100%; opacity: 0; transition: opacity .2s; }
 .burger[data-open="false"] .burger-whole { opacity: 1; transition: opacity .3s .5s; }
 .burger-whole::before { content: ""; position: absolute; z-index: -1; left: 10%; right: 10%; bottom: -3%; height: 14%; border-radius: 50%; background: #000c; filter: blur(14px); }
 
