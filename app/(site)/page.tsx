@@ -103,7 +103,7 @@ export default async function Home() {
           {sides.map((side) => (
             <li key={side.href} className="side" data-side={side.id}>
               <Link href={side.href}>
-                <Image src={side.src} alt={side.alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="side-photo" />
+                <Image src={side.src} alt={side.alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="side-photo push" />
                 <span className="side-light" aria-hidden />
                 <span className="side-text">
                   <span className="display block text-3xl lg:text-4xl">{side.title}</span>
@@ -133,8 +133,9 @@ export default async function Home() {
         </section>
       )}
 
-      <section className="visit relative isolate bg-hot text-on-hot" aria-labelledby="visit">
-        <Image src="/food/interior.jpg" alt="Tables inside a restaurant dining room" fill sizes="100vw" className="-z-10 object-cover" />
+      <section className="visit relative isolate overflow-clip bg-hot text-on-hot" aria-labelledby="visit">
+        <Image src="/food/interior.jpg" alt="Tables inside a restaurant dining room" fill sizes="100vw" className="push -z-10 object-cover" />
+        <span className="near near-anise near-br" aria-hidden />
         <div className="wrap grid gap-6 py-20 lg:py-32">
           <h2 id="visit" className="display text-5xl sm:text-6xl">Come and sit down</h2>
           <p className="text-lg">{s.address}<br /><a className="link" href={`tel:${s.phone.replace(/[^+\d]/g, "")}`}>{s.phone}</a></p>

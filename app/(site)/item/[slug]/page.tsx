@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,10 +40,16 @@ export default async function ItemPage({ params }: Props) {
       <div className={`relative isolate ${cold ? "bg-cold text-on-cold" : "bg-hot text-on-hot"}`}>
         {/* the light in the room comes from the dish: its own photo, blurred */}
         <div className="ambient" data-cold={cold || undefined} aria-hidden>{product.image && <Image src={product.image} alt="" fill sizes="64px" />}</div>
+        <div className="dish-scene" style={{ "--room": `var(--${cold ? "cold" : "hot"})`, "--long": Math.max(...product.name.split(" ").map((w) => w.length)) } as CSSProperties}>
+          {product.image && <Image src={product.image} alt={product.alt} fill priority sizes="100vw" className="scene-photo push-hero" />}
+            <nav aria-label="Breadcrumb" className="wrap w-full self-start pt-4"><Link className="underline underline-offset-4" href="/menu">Menu</Link> <span aria-hidden>/</span> <Link className="underline underline-offset-4" href={`/menu/${product.categorySlug}`}>{product.categoryName}</Link></nav>
+          <h1 className="display dish-name-big px-4 pt-14 lg:pt-12">{product.name}</h1>
+          <span className={`near ${cold ? "near-lime" : "near-anise"} near-bl`} aria-hidden />
+          <span className="near near-mint near-tr" aria-hidden />
+        </div>
         <div className="wrap grid gap-8 py-6 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-12">
           <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
-            <nav aria-label="Breadcrumb" className="mb-4"><Link className="underline underline-offset-4" href="/menu">Menu</Link> <span aria-hidden>/</span> <Link className="underline underline-offset-4" href={`/menu/${product.categorySlug}`}>{product.categoryName}</Link></nav>
-            <div className="dish-photo relative aspect-square overflow-hidden rounded-lg sm:aspect-[4/3] lg:aspect-[1/.92]">{product.image && <Image src={product.image} alt={product.alt} fill priority sizes="(min-width: 1024px) 680px, 100vw" className="object-cover" />}</div>
+            <p className="max-w-prose text-lg">{product.description}</p>
             <p className="mt-5 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
               <span className="flex items-center gap-2"><Clock size={18} aria-hidden /> Ready in about {product.prepMinutes} minutes</span>
               {product.temperature !== "COLD" && <span className="flex items-center gap-2"><Flame size={18} aria-hidden /> Served hot</span>}
@@ -53,9 +60,7 @@ export default async function ItemPage({ params }: Props) {
             )}
           </div>
           <div className="min-w-0">
-            <h1 className="display text-5xl lg:text-6xl">{product.name}</h1>
             <p className="mt-4 text-2xl"><Price product={product} currency={s.currency} /></p>
-            <p className="mt-4 max-w-prose text-lg">{product.description}</p>
             {product.dietary.length > 0 && <p className="mt-4 flex gap-2">{product.dietary.map((d) => <span key={d} className="tag border border-current">{d}</span>)}</p>}
             <div className="mt-8 rounded-lg bg-steel p-4 text-ink sm:p-6"><Suspense><ItemOrder product={product} currency={s.currency} /></Suspense></div>
           </div>

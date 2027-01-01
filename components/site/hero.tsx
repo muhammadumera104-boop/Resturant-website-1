@@ -18,7 +18,7 @@ export function Hero({ initial, dishes, about, status }: { initial: Temp; dishes
 
   const word = (value: Temp, text: string) => (
     <button type="button" aria-pressed={temp === value} onClick={() => { setTemp(value); setTurn(0); }}
-      className={`display world block w-fit text-left text-[clamp(3.6rem,17vw,6rem)] sm:text-[clamp(3.6rem,9vw,8.4rem)] leading-[.95] transition-[opacity,color] ${temp === value ? "text-glow" : "text-on-world opacity-45 hover:opacity-80"}`}>
+      className={`display world block w-fit text-left text-[clamp(4rem,23vw,8rem)] sm:text-[clamp(4rem,14vw,15rem)] leading-[.86] transition-[opacity,color] ${temp === value ? "text-glow" : "text-on-world opacity-45 hover:opacity-80"}`}>
       {text}
     </button>
   );
@@ -30,16 +30,18 @@ export function Hero({ initial, dishes, about, status }: { initial: Temp; dishes
           className={`object-cover transition-opacity duration-700 ${temp === side ? "opacity-60" : "opacity-0"}`} />
       ))}
       <div className="hero-shade absolute inset-0" aria-hidden="true" />
+      <span className={`near ${temp === "hot" ? "near-anise" : "near-lime"} near-br`} aria-hidden="true" />
+      <span className="near near-mint near-tr" aria-hidden="true" />
       <div className="wrap relative grid min-h-[calc(100dvh-4rem)] content-start pt-4 sm:content-center sm:py-8 lg:min-h-[44rem] lg:max-h-[60rem]">
         <div className="hero-thali">
           {bowls.length > 0 && <Thali key={temp} spotlight dishes={bowls} turn={turn} onFront={setTurn} lap={paused || held ? 0 : bowls.length * 3.2} onPick={(i) => setTurn(turnTo(turn, i, bowls.length))} />}
         </div>
-        <h1 className="pointer-events-none relative *:pointer-events-auto">
+        <h1 className="hero-words pointer-events-none relative *:pointer-events-auto">
           {word("cold", "Thanda")}
           <span className="display my-1 block w-fit text-[clamp(1.4rem,4vw,3.2rem)]">lenge ya</span>
           {word("hot", "Garam?")}
         </h1>
-        <div className="relative mt-3 grid justify-items-start gap-3 sm:mt-5 sm:gap-4 sm:max-w-[46%]">
+        <div className="relative z-[2] order-2 mt-3 grid justify-items-start gap-3 sm:mt-5 sm:gap-4 sm:order-none sm:max-w-[42%]">
           <p className="hidden max-w-md font-medium sm:block sm:text-lg">{about}</p>
           {dish && (
             <div className="flex w-full items-center gap-2"

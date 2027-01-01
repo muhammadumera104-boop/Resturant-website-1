@@ -277,7 +277,7 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 
 /* Home, last part: flame, chai and ice as three tall photos. The one you point at opens up. */
 .sides { display: grid; gap: 2px; }
-.side > a { position: relative; display: block; height: 100%; min-height: 26rem; overflow: hidden; isolation: isolate; }
+.side > a { position: relative; display: block; height: 100%; min-height: 26rem; overflow: clip; isolation: isolate; }
 .side-photo { object-fit: cover; z-index: -2; transition: scale .9s cubic-bezier(.2, .7, .2, 1); }
 .side[data-side="chai"] .side-photo { object-position: 45% 50%; }
 .side > a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 25%, rgb(10 8 7 / .88) 82%); }
@@ -303,7 +303,6 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 .ambient::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(36 21 16 / .62), rgb(36 21 16 / .74) 55%, #241510); }
 .ambient[data-cold]::after { background: linear-gradient(rgb(14 35 38 / .62), rgb(14 35 38 / .74) 55%, #0E2326); }
 @keyframes ambient { from { transform: translate(-4%, -2%); } to { transform: translate(4%, 3%) rotate(3deg); } }
-.dish-photo { box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 40px 80px -30px rgb(0 0 0 / .8); }
 .related { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; grid-auto-rows: 11rem; }
 .related li:first-child { grid-column: span 2; }
 .related-name { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding: 3.5rem 1rem .9rem; color: #fff; background: linear-gradient(transparent, rgb(10 8 7 / .85)); }
@@ -316,3 +315,108 @@ section.bg-world, section.bg-hot, section.bg-cold, section.bg-ink, footer { back
 }
 
 .chai-glow { position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 55% at 62% 45%, rgb(232 163 61 / .28), transparent); animation: side-light 5s ease-in-out infinite alternate; }
+
+/* ---- the camera: near things out of focus, low light, and a push-in on scroll ---- */
+.near {
+  position: absolute; z-index: 3; pointer-events: none;
+  width: clamp(9rem, 24vw, 24rem); aspect-ratio: 1;
+  background: center / contain no-repeat var(--near-img);
+}
+.near-anise { --near-img: url(/cut/anise.webp); }
+.near-mint { --near-img: url(/cut/mint.webp); }
+.near-lime { --near-img: url(/cut/lime.webp); }
+.near-br { right: -5vw; bottom: -5vw; }
+.near-bl { left: -6vw; bottom: -6vw; rotate: 40deg; }
+.near-tr { right: -7vw; top: -4vw; scale: -1 1; }
+.near-tl { left: -6vw; top: -4vw; }
+
+.hero-thali { z-index: 1; pointer-events: none; }
+.hero-thali .thali { pointer-events: auto; }
+@media (max-width: 639.98px) {
+  .hero-thali { height: 92vw; margin-top: -7vw; }
+  .hero-thali .thali { width: 96vw; margin-left: -48vw; }
+}
+@media (min-width: 640px) { .hero-thali .thali { left: calc(50% + 3vw); } }
+
+.scene-photo { object-fit: cover; filter: brightness(.66) contrast(1.08) saturate(1.1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes camera-in { to { scale: 1.45; } }
+    @keyframes words-away { to { opacity: 0; translate: 0 -6vh; scale: .94; } }
+    @keyframes push-in { from { scale: 1; } to { scale: 1.18; } }
+    @keyframes near-past { to { translate: 0 -40vh; } }
+    .hero-thali { transform-origin: 62% 50%; animation: camera-in linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    .hero-words { transform-origin: 0 50%; animation: words-away linear both; animation-timeline: scroll(root); animation-range: 8vh 70vh; }
+    .world > .near { animation: near-past linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    .push { animation: push-in linear both; animation-timeline: view(); }
+    .push-hero { animation: push-in linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+    .dish-name-big { animation: words-away linear both; animation-timeline: scroll(root); animation-range: 4vh 55vh; }
+  }
+}
+
+/* ---- burger scene: name behind, camera in, then the layers with their labels ---- */
+.scene { --p: 0; height: 260svh; }
+.scene-stage { position: sticky; top: 4rem; height: calc(100svh - 4rem); min-height: 32rem; overflow: clip; isolation: isolate; }
+.scene-back { object-fit: cover; z-index: -2; scale: 1.3; filter: blur(28px) brightness(.34) saturate(1.2); }
+.scene-stage::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(42rem 26rem at 50% 46%, rgb(232 163 61 / .3), transparent 70%),
+    linear-gradient(0deg, #120907, transparent 42%),
+    linear-gradient(90deg, rgb(18 9 7 / .75), transparent 30%, transparent 70%, rgb(18 9 7 / .75));
+}
+.scene-name {
+  position: absolute; left: 0; right: 0; top: 5%; text-align: center; text-wrap: balance;
+  width: min-content; margin-inline: auto;
+  font-size: clamp(4.5rem, 24vw, 19rem); line-height: .82; color: #f6ead6;
+  opacity: calc(1 - var(--p) * 3.4); translate: 0 calc(var(--p) * -14svh); scale: calc(1 - var(--p) * .25);
+}
+.burger-place {
+  --zoom: 1.62; --drop: 5svh; --bw: min(52vw, 35svh);
+  position: absolute; left: 50%; top: 52%; width: var(--bw); aspect-ratio: 700 / 1420;
+  container-type: inline-size; z-index: 1;
+  translate: -50% calc(-50% + max(0, 1 - var(--p) * 2.4) * var(--drop)); scale: calc(var(--zoom) + var(--p) * 1.7);
+  transition: scale .7s cubic-bezier(.2, .8, .3, 1), translate .7s cubic-bezier(.2, .8, .3, 1);
+}
+.scene[data-open="true"] .burger-place { scale: 1; translate: calc(-50vw + 3vw) -50%; }
+.burger-labels { position: absolute; inset: 0; pointer-events: none; }
+.burger-labels li {
+  position: absolute; display: flex; align-items: center; gap: .5rem; width: calc(var(--line) + 34vw); translate: 0 -50%;
+  font-weight: 600; font-size: 1rem; line-height: 1.1; opacity: 0; transition: opacity .2s;
+}
+.burger-labels li::before { content: ""; flex: none; width: var(--line); height: 1px; background: currentColor; opacity: .6; }
+.scene[data-open="true"] .burger-labels li { opacity: 1; transition: opacity .4s calc(.45s + var(--i) * 60ms); }
+.scene-note { opacity: 0; transition: opacity .3s; }
+.scene[data-open="true"] .scene-note { opacity: 1; transition: opacity .5s .3s; }
+.scene[data-open="true"] .scene-name { opacity: 0; }
+.scene .near { transform: translateY(calc(var(--p) * -22svh)); }
+@media (min-width: 640px) {
+  .scene-name { width: 96vw; font-size: clamp(6rem, 13.5vw, 16rem); top: 4%; }
+  .burger-place { --zoom: 1.35; --drop: 11svh; --bw: min(38vw, 39svh); top: 50%; }
+  .scene[data-open="true"] .burger-place { translate: -50% -50%; }
+  .burger-labels li { width: calc(var(--line) + min(16rem, 23vw)); font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene { height: auto; }
+  .scene-stage { position: relative; top: 0; }
+}
+
+/* ---- dish page: the photo is the room, the name stands behind the food ---- */
+.dish-scene { position: relative; display: grid; height: clamp(26rem, 66svh, 46rem); overflow: clip; isolation: isolate; }
+.dish-scene > * { grid-area: 1 / 1; }
+.dish-scene .scene-photo { z-index: -2; }
+.dish-scene .near-tr { top: auto; bottom: -4vw; }
+.dish-scene::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(0deg, var(--room), transparent 38%),
+    linear-gradient(180deg, color-mix(in srgb, var(--room) 92%, transparent), transparent 52%),
+    radial-gradient(70% 80% at 50% 62%, transparent 40%, color-mix(in srgb, var(--room) 80%, transparent));
+}
+.dish-name-big {
+  text-align: center; text-wrap: balance; color: #f6ead6; line-height: .84;
+  font-size: clamp(3.4rem, min(17vw, 62vw / var(--long) * 2.1), 10rem);
+  text-shadow: 0 .04em .3em rgb(0 0 0 / .35);
+}
+@media (min-width: 1024px) { .dish-scene { height: clamp(32rem, 78svh, 54rem); } }

@@ -22,38 +22,40 @@ const at = ([x, y]: number[]) => `translate(${x / 7}cqw, ${y / 7}cqw)`;
 /** The smash burger opens into its seven layers when it comes into view, and shuts again on a tap. */
 export function BurgerLayers({ burger }: { burger: ThaliDish }) {
   const [open, setOpen] = useState(false);
-  const stage = useRef<HTMLDivElement>(null);
+  const scene = useRef<HTMLElement>(null);
 
+  // Scroll is the camera: the burger comes closer, then opens into its layers.
   useEffect(() => {
-    if (!stage.current) return;
-    const seen = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      setOpen(true);
-      seen.disconnect();
-    }, { threshold: 0.35 });
-    seen.observe(stage.current);
-    return () => seen.disconnect();
+    const el = scene.current;
+    if (!el) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let past = false;
+    const read = () => {
+      frame = 0;
+      const now = still.matches;
+      const box = el.getBoundingClientRect();
+      const run = box.height - innerHeight;
+      const p = now || run <= 0 ? 0 : Math.min(1, Math.max(0, -box.top / run));
+      el.style.setProperty("--p", p.toFixed(3));
+      const next = now || p > 0.42;
+      if (next !== past) setOpen((past = next));
+    };
+    const ask = () => { frame ||= requestAnimationFrame(read); };
+    ask();
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", ask);
+    return () => { cancelAnimationFrame(frame); removeEventListener("scroll", ask); removeEventListener("resize", ask); };
   }, []);
 
   return (
-    <section aria-labelledby="layers" className="overflow-hidden bg-hot text-on-hot">
-      <div className="wrap grid items-center gap-6 py-16 lg:grid-cols-[1fr_1.3fr] lg:py-20">
-        <div>
-          <h2 id="layers" className="display text-5xl sm:text-7xl">Seven layers</h2>
-          <p className="mt-4 max-w-md text-lg">Two beef patties, melted cheese, tomato and red onion, stacked to order between a toasted bun.</p>
-          <ol className="mt-5 grid grid-cols-2 gap-x-6 gap-y-1 font-semibold sm:max-w-md">
-            {layers.map((l, i) => <li key={l.name} className="flex"><span className="w-6 shrink-0 opacity-70">{i + 1}</span>{l.name}</li>)}
-          </ol>
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <span className="display text-4xl">{burger.price}</span>
-            <AddDish lines={[burger]} name={burger.name} label="Add to cart" className="btn btn-glow" />
-            <Link href={`/item/${burger.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4">Change it</Link>
-          </div>
-        </div>
+    <section ref={scene} aria-labelledby="layers" className="scene bg-hot text-on-hot" data-open={open}>
+      <div className="scene-stage">
+        <Image src="/food/smash-burger.jpg" alt="" fill sizes="128px" className="scene-back" />
+        <h2 id="layers" className="display scene-name">{burger.name}</h2>
 
-        <div ref={stage}>
-          <button type="button" aria-pressed={open} onClick={() => setOpen(!open)} aria-label={open ? "Close the burger" : "Open the burger into layers"}
-            className="burger relative mx-auto block aspect-[700/1420] w-[74%] max-w-[23rem]" data-open={open}>
+        <div className="burger-place">
+          <button type="button" aria-pressed={open} onClick={() => setOpen(!open)} aria-label={open ? "Close the burger" : "Open the burger into layers"} className="burger relative block size-full" data-open={open}>
             {layers.map((l, i) => (
               <span key={l.name} className="burger-layer" style={{ "--i": i, width: `${l.w / 7}%`, zIndex: layers.length - i, transform: at(open ? l.open : l.shut) } as CSSProperties}>
                 <Image src={`/burger/${l.file}.webp`} alt="" width={l.w} height={l.h} className="h-auto w-full" />
@@ -61,7 +63,27 @@ export function BurgerLayers({ burger }: { burger: ThaliDish }) {
             ))}
             <span className="burger-whole"><Image src="/burger/whole.webp" alt="" width={709} height={686} className="h-auto w-full" /></span>
           </button>
-          <p aria-hidden="true" className="mt-6 text-center font-semibold">{open ? "Tap to close it" : "Tap to open it"}</p>
+          <ol className="burger-labels">
+            {layers.map((l, i) => {
+              const from = (l.open[0] + l.w * 0.94) / 7;
+              return <li key={l.name} style={{ "--i": i, top: `${(l.open[1] + l.h / 2) / 14.2}%`, left: `${from}%`, "--line": `${112 - from}cqw` } as CSSProperties}>{l.name}</li>;
+            })}
+          </ol>
+        </div>
+
+        <span className="near near-anise near-bl" aria-hidden="true" />
+        <span className="near near-mint near-tr" aria-hidden="true" />
+
+        <div className="wrap pointer-events-none absolute inset-0 z-[4] flex flex-col justify-between py-5 sm:py-8">
+          <div className="scene-note max-w-[22rem]">
+            <p className="display text-4xl sm:text-6xl">Seven layers</p>
+            <p className="mt-2 hidden sm:block">Two beef patties, melted cheese, tomato and red onion, stacked to order between a toasted bun.</p>
+          </div>
+          <div className="pointer-events-auto flex w-fit flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="display text-4xl">{burger.price}</span>
+            <AddDish lines={[burger]} name={burger.name} label="Add to cart" className="btn btn-glow" />
+            <Link href={`/item/${burger.slug}`} className="inline-flex min-h-11 items-center underline underline-offset-4">Change it</Link>
+          </div>
         </div>
       </div>
     </section>

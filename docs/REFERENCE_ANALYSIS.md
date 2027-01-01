@@ -65,6 +65,12 @@ No logo, photo, 3D asset, layout or line of copy was taken from any reference.
 - **Also implemented:** `/dastarkhwan`, where dishes land on a cloth and the total follows, and a menu book with turning pages.
 - **Excluded:** marble and copper textures.
 
+## Reel Dhk-TPMqFI_ (a sample biryani site)
+
+- **Observed:** full-bleed dark food scene, giant name behind the dish, blurred spices near the lens, a camera that moves in on scroll, then ingredients pulled apart with thin lines to their names.
+- **Implemented:** the same ideas with our own photos: `burger-layers.tsx` (scroll scene), the dish page hero, and `.near` / `.push` in `globals.css` for the rest.
+- **Excluded:** its photos, wording, logo and layout.
+
 ## How they become one system
 
 The references agree on three things: flat strong colour, very large type with real food in front of it, and a price that reacts at once. They disagree on everything else. Zarf takes those three and binds them with one idea of its own: the question every Pakistani host asks a guest, *"Thanda lenge ya garam?"* ("Something cold or something hot?").

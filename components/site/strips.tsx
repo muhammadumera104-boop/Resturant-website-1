@@ -26,14 +26,15 @@ export function Marquee({ hot, cold }: { hot: string[]; cold: string[] }) {
 /** The biryani photo in four strips that slide into one plate as you scroll. */
 export function OneBite({ dish }: { dish: ThaliDish }) {
   return (
-    <section aria-labelledby="bite" className="relative overflow-hidden bg-ink text-white">
+    <section aria-labelledby="bite" className="relative overflow-clip bg-ink text-white">
       <div className="bite relative h-[78svh] min-h-120">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="bite-strip absolute inset-0" style={{ "--from": i % 2 ? "-60%" : "60%", clipPath: `inset(0 ${75 - i * 25}% 0 ${i * 25}%)` } as CSSProperties}>
-            <Image src={dish.image} alt={i ? "" : dish.name} fill sizes="100vw" className="object-cover" />
+            <Image src={dish.image} alt={i ? "" : dish.name} fill sizes="100vw" className="push object-cover" />
           </div>
         ))}
         <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
+        <span className="near near-mint near-tr" aria-hidden />
         <div className="wrap absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-5 pb-10">
           <div>
             <h2 id="bite" className="display text-5xl sm:text-7xl">One bite of this</h2>
