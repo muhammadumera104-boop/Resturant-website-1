@@ -8,7 +8,7 @@ export type Picked = Selection & { details: string[]; unitPrice: number };
 
 export function Stepper({ value, onChange, min = 1, label }: { value: number; onChange: (n: number) => void; min?: number; label: string }) {
   return (
-    <div className="inline-flex items-center rounded-md border border-ink/30 bg-white text-ink" role="group" aria-label={`Quantity of ${label}`}>
+    <div className="inline-flex items-center rounded-md border border-ink/30 bg-paper text-ink" role="group" aria-label={`Quantity of ${label}`}>
       <button type="button" className="icon-btn" disabled={value <= min} onClick={() => onChange(value - 1)} aria-label={`One less ${label}`}><Minus size={18} /></button>
       <span className="w-7 text-center font-bold tabular-nums" aria-live="polite">{value}</span>
       <button type="button" className="icon-btn" disabled={value >= 50} onClick={() => onChange(value + 1)} aria-label={`One more ${label}`}><Plus size={18} /></button>
@@ -54,7 +54,7 @@ export function OptionPicker({ product, currency, initial, submitLabel = "Add", 
   };
 
   const row = "flex min-h-12 cursor-pointer items-center gap-3 rounded-md border px-3 py-2 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2";
-  const state = (on: boolean, off: boolean) => on ? "border-ink bg-ink text-white" : off ? "cursor-not-allowed border-line bg-steel text-muted" : "border-ink/25 bg-white hover:border-ink";
+  const state = (on: boolean, off: boolean) => on ? "border-ink bg-ink text-paper" : off ? "cursor-not-allowed border-line bg-steel text-muted" : "border-ink/25 bg-paper hover:border-ink";
 
   return (
     <form className="grid gap-7 bg-inherit" onSubmit={(e) => { e.preventDefault(); submit(); }} noValidate>

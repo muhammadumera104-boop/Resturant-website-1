@@ -8,5 +8,5 @@ export const metadata: Metadata = { title: "Menu", description: "Karahi, tikka, 
 
 export default async function MenuPage() {
   const [s, menu, temp] = await Promise.all([getSettings(), getMenu(), getTemp()]);
-  return <><h1 className="sr-only">Menu</h1><MenuBrowser menu={menu} initial={temp} currency={s.currency} /></>;
+  return <MenuBrowser menu={menu} initial={temp} currency={s.currency} />;
 }

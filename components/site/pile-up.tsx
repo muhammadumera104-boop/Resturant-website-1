@@ -2,7 +2,7 @@
 
 import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { money } from "@/lib/format";
 import { AddDish } from "./add-dish";
 import type { ThaliDish } from "./thali";
@@ -24,7 +24,7 @@ export function PileUp({ dishes, currency }: { dishes: ThaliDish[]; currency: st
   const drop = (slug: string) => setPile(pile.toSpliced(pile.lastIndexOf(slug), 1));
 
   return (
-    <section aria-labelledby="pile" className="bg-paper">
+    <section aria-labelledby="pile" className="pile-set bg-steel">
       <div className="wrap py-16 lg:py-24">
         <h2 id="pile" className="display text-4xl sm:text-5xl">Pile it up</h2>
         <p className="mt-3 max-w-xl text-muted">Put what you want on the scale. The needle shows the bill, so you can stop where your pocket does.</p>
@@ -34,9 +34,9 @@ export function PileUp({ dishes, currency }: { dishes: ThaliDish[]; currency: st
             {dishes.map((dish) => (
               <li key={dish.slug} className="relative">
                 <button type="button" onClick={() => add(dish.slug)} className="block w-full text-left transition-transform active:scale-95">
-                  <span className="relative block aspect-square overflow-hidden rounded-md">
-                    <Image src={dish.image} alt="" fill sizes="(min-width: 1024px) 12vw, 32vw" className="object-cover" />
-                    <span className="absolute right-1.5 bottom-1.5 grid size-8 place-items-center rounded-full bg-paper text-ink"><Plus aria-hidden size={18} /></span>
+                  <span className="pile-pick relative block aspect-square rounded-md">
+                    <Image src={`/cut/${dish.slug}.webp`} alt="" fill sizes="(min-width: 1024px) 12vw, 32vw" className="object-contain p-[9%]" />
+                    <span className="absolute right-1.5 bottom-1.5 grid size-8 place-items-center rounded-full bg-glow text-on-glow"><Plus aria-hidden size={18} /></span>
                   </span>
                   <span className="sr-only">Add </span>
                   <span className="mt-1.5 block text-sm leading-tight font-semibold sm:text-base">{dish.name}</span>
@@ -44,7 +44,7 @@ export function PileUp({ dishes, currency }: { dishes: ThaliDish[]; currency: st
                 </button>
                 {count(dish.slug) > 0 && (
                   <button type="button" onClick={() => drop(dish.slug)} aria-label={`Take one ${dish.name} off, ${count(dish.slug)} on the scale`}
-                    className="absolute top-1.5 left-1.5 flex h-9 items-center gap-1 rounded-full bg-ink px-3 font-semibold text-white">
+                    className="absolute top-1.5 left-1.5 flex h-9 items-center gap-1 rounded-full bg-coal px-3 font-semibold text-white">
                     <Minus aria-hidden size={14} />{count(dish.slug)}
                   </button>
                 )}
@@ -55,8 +55,8 @@ export function PileUp({ dishes, currency }: { dishes: ThaliDish[]; currency: st
           <div aria-hidden="true" className="mx-auto w-full max-w-80">
             <div className="flex min-h-28 flex-wrap-reverse items-end justify-center gap-y-0 px-6">
               {pile.slice(0, 14).map((slug, i) => (
-                <span key={i} data-dish={slug} className="pile-in relative -mx-1.5 -mb-3 size-16 overflow-hidden rounded-full border-2 border-[#4a4744] bg-ink shadow-lg">
-                  <Image src={dishes.find((d) => d.slug === slug)!.image} alt="" fill sizes="64px" className="object-cover" />
+                <span key={i} data-dish={slug} className="pile-in relative -mx-2 -mb-5 size-20" style={{ "--tilt": `${((i * 37) % 21) - 10}deg` } as CSSProperties}>
+                  <Image src={`/cut/${slug}.webp`} alt="" fill sizes="80px" className="object-contain object-bottom" />
                 </span>
               ))}
             </div>
@@ -69,11 +69,11 @@ export function PileUp({ dishes, currency }: { dishes: ThaliDish[]; currency: st
                   <linearGradient id="glass" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".4" /><stop offset=".45" stopColor="#fff" stopOpacity="0" /></linearGradient>
                 </defs>
                 {Array.from({ length: 26 }, (_, i) => (
-                  <line key={i} x1="100" y1="14" x2="100" y2={i % 5 ? 20 : 26} stroke="var(--ink)" strokeWidth={i % 5 ? .8 : 1.8} transform={`rotate(${angle(i * 200)} 100 100)`} />
+                  <line key={i} x1="100" y1="14" x2="100" y2={i % 5 ? 20 : 26} stroke="#191817" strokeWidth={i % 5 ? .8 : 1.8} transform={`rotate(${angle(i * 200)} 100 100)`} />
                 ))}
                 {marks.map((m) => {
                   const a = ((angle(m) - 90) * Math.PI) / 180;
-                  return <text key={m} x={(100 + 62 * Math.cos(a)).toFixed(1)} y={(105 + 62 * Math.sin(a)).toFixed(1)} textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--ink)">{m}</text>;
+                  return <text key={m} x={(100 + 62 * Math.cos(a)).toFixed(1)} y={(105 + 62 * Math.sin(a)).toFixed(1)} textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#191817">{m}</text>;
                 })}
                 <text x="100" y="152" textAnchor="middle" fontSize="12" fill="#5b5650">{currency === "PKR" ? "Rs" : currency}</text>
                 <g className="needle" style={{ transform: `rotate(${angle(total)}deg)` }}>

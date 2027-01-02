@@ -30,7 +30,7 @@ export function FeedbackForm({ orderId }: { orderId: string }) {
           {[1, 2, 3, 4, 5].map((n) => (
             <label key={n} className="grid size-11 cursor-pointer place-items-center rounded has-focus-visible:outline-2">
               <input type="radio" name="rating" className="sr-only" checked={rating === n} onChange={() => { setRating(n); setError(""); }} aria-label={`${n} stars, ${words[n]}`} />
-              <Star aria-hidden className={`size-7 ${n <= rating ? "fill-glow text-ink" : "text-muted"}`} />
+              <Star aria-hidden className={`size-7 ${n <= rating ? "fill-glow text-glow" : "text-muted"}`} />
             </label>
           ))}
           <span className="ml-2 font-semibold">{words[rating]}</span>

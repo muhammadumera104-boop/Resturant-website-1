@@ -2,6 +2,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { send } from "@/lib/client";
 import type { OrderType, Selection } from "@/lib/pricing";
+import { flyToCart } from "@/components/site/fly";
 
 export type CartLine = Selection & { key: string; slug: string; name: string; image: string; details: string[]; unitPrice: number };
 export type Cart = { lines: CartLine[]; type: OrderType; zoneId: string | null; code: string };
@@ -43,6 +44,7 @@ const same = (a: Selection, b: Selection) => a.productId === b.productId && a.va
   && (a.note ?? "") === (b.note ?? "") && [...a.optionIds].sort().join() === [...b.optionIds].sort().join();
 
 export function addLine(line: Omit<CartLine, "key">, replaceKey?: string) {
+  if (!replaceKey) flyToCart(line.image);
   updateCart(({ lines }) => {
     const rest = lines.filter((l) => l.key !== replaceKey);
     const twin = rest.find((l) => same(l, line));

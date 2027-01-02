@@ -17,14 +17,14 @@ export function Header({ name, logoUrl, temp, user }: { name: string; logoUrl: s
   const account = user ? { href: user.home, text: user.name.split(" ")[0] } : { href: "/login", text: "Log in" };
   const current = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" as const : undefined);
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md" onKeyDown={(e) => e.key === "Escape" && setOpenOn(null)}>
+    <header style={{ viewTransitionName: "site-header" }} className="no-print site-header sticky top-0 z-40" data-open={open || undefined} onKeyDown={(e) => e.key === "Escape" && setOpenOn(null)}>
       <a href="#main" className="btn absolute left-2 top-2 z-50 -translate-y-24 focus:translate-y-0">Skip to content</a>
       <div className="wrap flex h-16 items-center gap-3 max-[360px]:gap-1">
         <Link href="/" aria-label={`${name}, home`} className="mr-auto"><Logo name={name} logoUrl={logoUrl} /></Link>
         <nav aria-label="Main" className="hidden gap-1 xl:flex">
           {links.map(([href, text]) => (
             <Link key={href} href={href} aria-current={current(href)}
-              className="px-3 py-2 font-semibold decoration-world decoration-4 underline-offset-8 hover:underline aria-[current=page]:underline">{text}</Link>
+              className="px-3 py-2 font-semibold decoration-glow decoration-4 underline-offset-8 hover:underline aria-[current=page]:underline">{text}</Link>
           ))}
         </nav>
         <TempSwitch initial={temp} className="hidden md:inline-flex" />
@@ -40,7 +40,7 @@ export function Header({ name, logoUrl, temp, user }: { name: string; logoUrl: s
       {open && (
         <nav id="mobile-menu" aria-label="Main" className="wrap grid gap-1 border-t border-line py-4 xl:hidden">
           {[...links, [account.href, user ? "My account" : "Log in"] as const].map(([href, text]) => (
-            <Link key={href} href={href} aria-current={current(href)} onClick={() => setOpenOn(null)} className="display py-3 text-2xl aria-[current=page]:text-world">{text}</Link>
+            <Link key={href} href={href} aria-current={current(href)} onClick={() => setOpenOn(null)} className="display py-3 text-2xl aria-[current=page]:text-glow">{text}</Link>
           ))}
           <TempSwitch initial={temp} className="mt-3 inline-flex justify-self-start md:hidden" />
         </nav>

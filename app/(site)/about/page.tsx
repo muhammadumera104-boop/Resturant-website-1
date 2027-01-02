@@ -19,7 +19,7 @@ export default async function AboutPage() {
   const s = await getSettings();
   return (
     <>
-      <Band photo="interior" title={s.tagline} lead={s.about} />
+      <Band photo="seekh-kebab" title={s.tagline} lead={s.about} />
       <div className="wrap grid gap-14 py-12 lg:gap-20 lg:py-20">
         {parts.map((p, i) => (
           <section key={p.title} className="grid items-center gap-6 lg:grid-cols-2 lg:gap-14">

@@ -18,7 +18,7 @@ export function TypeSwitch({ types, type }: { types: OrderType[]; type: OrderTyp
       <legend className="label text-lg">How do you want it?</legend>
       <div className="flex flex-wrap gap-2">
         {types.map((t) => (
-          <label key={t} className={`btn btn-line has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 ${type === t ? "!bg-ink !text-white" : ""}`}>
+          <label key={t} className={`btn btn-line has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 ${type === t ? "!bg-coal !text-white" : ""}`}>
             <input type="radio" name="type" className="sr-only" checked={type === t} onChange={() => updateCart(() => ({ type: t }))} />{words[t]}
           </label>
         ))}

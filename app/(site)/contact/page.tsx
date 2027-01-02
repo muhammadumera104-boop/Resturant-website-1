@@ -15,7 +15,7 @@ export default async function ContactPage() {
   const digits = (v: string) => v.replace(/[^\d+]/g, "");
   return (
     <>
-      <Band title="Contact" lead="For an order that is already cooking, please call. It is quicker than a message." />
+      <Band photo="doodh-patti" title="Contact" lead="For an order that is already cooking, please call. It is quicker than a message." />
       <div className="wrap grid items-start gap-10 py-10 lg:grid-cols-[1fr_22rem] lg:py-16">
         <section className="panel p-5 lg:p-8">
           <h2 className="mb-5 text-2xl font-bold">Write to us</h2>

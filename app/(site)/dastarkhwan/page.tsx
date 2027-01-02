@@ -17,7 +17,7 @@ const spreads: { name: string; feeds: string; dishes: Record<string, number> }[]
   { name: "Family", feeds: "For four", dishes: { "chicken-karahi": 1, "chicken-biryani": 2, "daal-makhani": 1, "doodh-patti": 4 } },
   { name: "Party", feeds: "For eight", dishes: { "chicken-karahi": 2, "chicken-tikka": 3, "chicken-biryani": 4, "gulab-jamun": 4, "mint-margarita": 8 } },
 ];
-const tones = ["bg-hot text-on-hot", "bg-ink text-white", "bg-cold text-on-cold", "bg-hot text-on-hot"];
+const tones = ["bg-hot text-on-hot", "bg-paper text-ink", "bg-cold text-on-cold", "bg-hot text-on-hot"];
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
@@ -36,7 +36,7 @@ export default async function DastarkhwanPage() {
 
   return (
     <>
-      <section aria-labelledby="lay" className="bg-paper">
+      <section aria-labelledby="lay" className="bg-steel">
         <div className="wrap py-12 lg:py-20">
           <h1 id="lay" className="display text-4xl sm:text-6xl">Lay your own dastarkhwan</h1>
           <p className="mt-4 max-w-xl text-lg text-muted">Add a dish and it lands on the cloth. The total keeps count while you argue about who wants what.</p>
@@ -65,7 +65,7 @@ export default async function DastarkhwanPage() {
                 <div className="my-5 flex -space-x-4">{set.lines.map((d) => <Image key={d.slug} src={d.image} alt="" width={56} height={56} className="size-14 rounded-full border-2 border-white object-cover" />)}</div>
                 <ul className="mb-6 grid gap-1">{set.lines.map((d) => <li key={d.slug}>{d.quantity} × {d.name}</li>)}</ul>
                 <p className="display mt-auto text-2xl">{money(set.lines.reduce((sum, d) => sum + d.unitPrice * d.quantity, 0), s.currency)}</p>
-                <AddDish lines={set.lines} name={`${set.name} spread`} label="Add all to cart" className="btn mt-4 w-full bg-white text-ink" />
+                <AddDish lines={set.lines} name={`${set.name} spread`} label="Add all to cart" className="btn mt-4 w-full" />
               </li>
             ))}
           </ul>
@@ -88,7 +88,7 @@ export default async function DastarkhwanPage() {
       {offers.length > 0 && (
         <section aria-labelledby="offers" className="wrap py-16 lg:py-24">
           <h2 id="offers" className="display text-4xl sm:text-5xl">Offers running now</h2>
-          <div className="mt-8 border-b border-line">{offers.map((o) => <OfferCard key={o.code} offer={o} />)}</div>
+          <div className="tickets mt-8">{offers.map((o) => <OfferCard key={o.code} offer={o} />)}</div>
         </section>
       )}
     </>

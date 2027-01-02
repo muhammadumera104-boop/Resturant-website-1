@@ -23,10 +23,10 @@ export function LayTable({ dishes, currency }: { dishes: ThaliDish[]; currency: 
       </ul>
       <div className="order-1 grid gap-5 lg:sticky lg:top-24 lg:order-2">
         <div aria-hidden="true" className="wood-frame rounded-lg">
-          <div className="flex min-h-[20rem] flex-wrap content-center items-center justify-center gap-[3%] rounded bg-hot p-5 sm:min-h-[26rem]">
+          <div className="flex min-h-[20rem] flex-wrap content-center items-center justify-center gap-[3%] rounded cloth p-9 sm:min-h-[26rem]">
             {lines.map((d) => (
-              <div key={d.slug} className="dish-drop relative w-[29%] sm:w-[22%]">
-                <Image src={d.image} alt="" width={260} height={260} className="aspect-square w-full rounded-full border-4 border-white object-cover shadow-xl" />
+              <div key={d.slug} className={`dish-drop relative ${lines.length < 3 ? "w-[42%]" : lines.length < 5 ? "w-[34%]" : "w-[29%] sm:w-[22%]"}`}>
+                <Image src={d.image} alt="" width={360} height={360} loading="eager" className="aspect-square w-full rounded-full border-4 border-white object-cover shadow-xl" />
                 <span key={d.quantity} className="stamp-in absolute -right-1 -top-1 grid size-9 place-items-center rounded-full bg-hot-accent font-bold text-on-hot-accent">{d.quantity}</span>
               </div>
             ))}

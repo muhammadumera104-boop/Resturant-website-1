@@ -16,7 +16,7 @@ export const useTemp = (initial: Temp) =>
 export function TempSwitch({ initial, className = "inline-flex" }: { initial: Temp; className?: string }) {
   const temp = useTemp(initial);
   return (
-    <div role="group" aria-label="Thanda or garam" className={`rounded-md bg-ink p-1 ${className}`}>
+    <div role="group" aria-label="Thanda or garam" className={`rounded-md bg-coal p-1 ${className}`}>
       {([["cold", "Thanda", "bg-cold-accent text-on-cold-accent"], ["hot", "Garam", "bg-hot-accent text-on-hot-accent"]] as const).map(([value, text, on]) => (
         <button key={value} type="button" aria-pressed={temp === value} onClick={() => setTemp(value)}
           className={`min-h-9 rounded px-3 text-sm font-bold transition-colors ${temp === value ? on : "text-white hover:bg-white/15"}`}>

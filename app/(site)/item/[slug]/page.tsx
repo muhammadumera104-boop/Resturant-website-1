@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { type CSSProperties, ViewTransition } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Clock, Flame, Snowflake } from "lucide-react";
 import { ItemOrder } from "@/components/site/item-order";
-import { Price, ProductTile, tileGrid } from "@/components/site/product-tile";
+import { Price, MenuGrid } from "@/components/site/product-tile";
 import { startingPrice } from "@/lib/pricing";
 import { getMenu } from "@/lib/menu";
 import { getSettings } from "@/lib/settings";
@@ -36,19 +36,19 @@ export default async function ItemPage({ params }: Props) {
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <div className={`relative isolate ${cold ? "bg-cold text-on-cold" : "bg-hot text-on-hot"}`}>
+      <div className={`dish-room under-header relative isolate ${cold ? "bg-cold text-on-cold" : "bg-hot text-on-hot"}`}>
         {/* the light in the room comes from the dish: its own photo, blurred */}
         <div className="ambient" data-cold={cold || undefined} aria-hidden>{product.image && <Image src={product.image} alt="" fill sizes="64px" />}</div>
+        <div className="dish-split">
         <div className="dish-scene" style={{ "--room": `var(--${cold ? "cold" : "hot"})`, "--long": Math.max(...product.name.split(" ").map((w) => w.length)) } as CSSProperties}>
-          {product.image && <Image src={product.image} alt={product.alt} fill priority sizes="100vw" className="scene-photo push-hero" />}
-            <nav aria-label="Breadcrumb" className="wrap w-full self-start pt-4"><Link className="underline underline-offset-4" href="/menu">Menu</Link> <span aria-hidden>/</span> <Link className="underline underline-offset-4" href={`/menu/${product.categorySlug}`}>{product.categoryName}</Link></nav>
-          <h1 className="display dish-name-big px-4 pt-14 lg:pt-12">{product.name}</h1>
+          {product.image && <ViewTransition name={`photo-${product.id}`} share="morph" default="none"><Image src={product.image} alt={product.alt} fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="scene-photo push-hero" /></ViewTransition>}
+            <nav aria-label="Breadcrumb" style={{ viewTransitionName: "dish-crumb" }} className="wrap w-full self-start pt-4"><Link className="underline underline-offset-4" href="/menu">Menu</Link> <span aria-hidden>/</span> <Link className="underline underline-offset-4" href={`/menu/${product.categorySlug}`}>{product.categoryName}</Link></nav>
+          <h1 style={{ viewTransitionName: "dish-name" }} className="display dish-name-big px-4 pt-32">{product.name}</h1>
           <span className={`near ${cold ? "near-lime" : "near-anise"} near-bl`} aria-hidden />
           <span className="near near-mint near-tr" aria-hidden />
         </div>
-        <div className="wrap grid gap-8 py-6 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-12">
-          <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+        <div className="wrap dish-details grid content-start gap-8 py-6">
+          <div className="min-w-0">
             <p className="max-w-prose text-lg">{product.description}</p>
             <p className="mt-5 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
               <span className="flex items-center gap-2"><Clock size={18} aria-hidden /> Ready in about {product.prepMinutes} minutes</span>
@@ -62,8 +62,9 @@ export default async function ItemPage({ params }: Props) {
           <div className="min-w-0">
             <p className="mt-4 text-2xl"><Price product={product} currency={s.currency} /></p>
             {product.dietary.length > 0 && <p className="mt-4 flex gap-2">{product.dietary.map((d) => <span key={d} className="tag border border-current">{d}</span>)}</p>}
-            <div className="mt-8 rounded-lg bg-steel p-4 text-ink sm:p-6"><Suspense><ItemOrder product={product} currency={s.currency} /></Suspense></div>
+            <div className="mt-8 rounded-lg bg-paper p-4 text-ink shadow-[0_24px_60px_-30px_#000] sm:p-6"><Suspense><ItemOrder product={product} currency={s.currency} /></Suspense></div>
           </div>
+        </div>
         </div>
 
         {near.length > 0 && (
@@ -86,9 +87,10 @@ export default async function ItemPage({ params }: Props) {
       {pairs.length > 0 && (
         <section className="wrap py-16" aria-labelledby="pairs">
           <h2 id="pairs" className="display mb-6 text-3xl lg:text-4xl">{cold ? "Something hot beside it" : "Something cold beside it"}</h2>
-          <ul className={tileGrid}>{pairs.map((p) => <li key={p.id} className="contents"><ProductTile product={p} currency={s.currency} /></li>)}</ul>
+          <MenuGrid products={pairs} currency={s.currency} />
         </section>
       )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );
 }

@@ -69,7 +69,7 @@ export function CheckoutForm({ types, zones, currency, user, saved }: {
             <h2 id="where" className="text-xl font-bold">Where to?</h2>
             {saved.length > 0 && (
               <div className="flex flex-wrap gap-2">
-                {saved.map((a) => <button key={a.id} type="button" className={`btn btn-line btn-small min-h-11 ${form.addressLine === a.line ? "!bg-ink !text-white" : ""}`} aria-pressed={form.addressLine === a.line}
+                {saved.map((a) => <button key={a.id} type="button" className={`btn btn-line btn-small min-h-11 ${form.addressLine === a.line ? "!bg-coal !text-white" : ""}`} aria-pressed={form.addressLine === a.line}
                   onClick={() => { setForm({ ...form, addressLine: a.line, instructions: a.instructions }); updateCart(() => ({ zoneId: a.zoneId })); }}>{a.label}</button>)}
               </div>
             )}

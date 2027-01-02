@@ -43,6 +43,7 @@ Restaurant and café ecosystem: customer site, ordering, owner and manager dashb
 15. [x] Realistic redesign: dark natural colours, larger real photos, calmer type, steel ice cream cup. Live 2026-12-31.
 16. [x] New name and logo, real photo cut-outs for burger, ice cream, thali, pizza board and scale, thali that keeps turning.
 17. [x] Camera scenes from the newest reel: burger scroll scene, full-bleed dish pages, blurred spices near the lens, slow push-in on photos. Live and checked 2027-01-01.
+18. [x] Theme aur animations upgrade: dark theme, naya menu aur dish page, page transitions, cart animation, offer tickets, dastarkhwan
 
 ## Waiting on the owner
 

@@ -26,7 +26,7 @@ export function Marquee({ hot, cold }: { hot: string[]; cold: string[] }) {
 /** The biryani photo in four strips that slide into one plate as you scroll. */
 export function OneBite({ dish }: { dish: ThaliDish }) {
   return (
-    <section aria-labelledby="bite" className="relative overflow-clip bg-ink text-white">
+    <section aria-labelledby="bite" className="relative overflow-clip bg-steel text-ink">
       <div className="bite relative h-[78svh] min-h-120">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="bite-strip absolute inset-0" style={{ "--from": i % 2 ? "-60%" : "60%", clipPath: `inset(0 ${75 - i * 25}% 0 ${i * 25}%)` } as CSSProperties}>
@@ -69,32 +69,6 @@ export function DrinksRow({ dishes }: { dishes: ThaliDish[] }) {
           ))}
         </ul>
       </div>
-    </section>
-  );
-}
-
-const moods = [
-  { when: "Subah", what: "Halwa puri and doodh patti", href: "/menu/nashta", image: "/food/halwa-puri.jpg" },
-  { when: "Dopahar", what: "Karahi straight off the flame", href: "/menu/karahi-handi", image: "/food/chicken-karahi.jpg" },
-  { when: "Shaam", what: "Chai, samosay, no hurry", href: "/chai", image: "/food/masala-chai.jpg" },
-  { when: "Raat", what: "Something cold before home", href: "/menu/ice-cream", image: "/food/scoops.jpg" },
-];
-
-export function Moods() {
-  return (
-    <section aria-labelledby="moods" className="wrap py-16 lg:py-24">
-      <h2 id="moods" className="display text-4xl sm:text-5xl">Every hour has a mood</h2>
-      <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {moods.map((m) => (
-          <li key={m.when}>
-            <Link href={m.href} className="mood group relative block aspect-[3/4] overflow-hidden rounded-md text-white">
-              <Image src={m.image} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-              <span className="absolute inset-0 bg-linear-to-t from-black/85 to-transparent to-65%" />
-              <span className="absolute inset-x-0 bottom-0 p-4"><span className="display block text-2xl sm:text-4xl">{m.when}</span><span className="text-sm sm:text-base">{m.what}</span></span>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

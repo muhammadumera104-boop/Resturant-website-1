@@ -32,12 +32,12 @@ export function Footer({ s }: { s: Settings }) {
     ["Restaurant", [["/reserve", "Book a table"], ["/about", "About"], ["/locations", "Locations"], ["/contact", "Contact"], ["/faq", "Questions"], ["/privacy", "Privacy"], ["/credits", "Photo credits"]]],
   ] as const;
   return (
-    <footer className="no-print mt-auto bg-ink text-white">
-      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.6fr]">
-        <div>
+    <footer style={{ viewTransitionName: "site-footer" }} className="no-print mt-auto border-t border-line bg-steel text-ink">
+      <div className="wrap grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-[1.6fr_1fr_1fr_1.6fr]">
+        <div className="col-span-2 lg:col-span-1">
           <Logo name={s.name} logoUrl={s.logoUrl} />
           <p lang="ur" dir="rtl" className="urdu mt-3 w-fit text-2xl">{s.nameUrdu}</p>
-          <address className="mt-6 grid gap-1 not-italic">
+          <address className="mt-4 grid gap-1 not-italic">
             <span>{s.address}</span>
             <a className="link w-fit py-1" href={`tel:${s.phone.replace(/[^+\d]/g, "")}`}>{s.phone}</a>
             <a className="link w-fit py-1" href={`mailto:${s.email}`}>{s.email}</a>
@@ -46,16 +46,16 @@ export function Footer({ s }: { s: Settings }) {
         {columns.map(([title, list]) => (
           <nav key={title} aria-label={title}>
             <h2 className="font-bold">{title}</h2>
-            <ul className="mt-2">{list.map(([href, text]) => <li key={href}><Link href={href} className="inline-block py-1.5 text-white/80 hover:text-white hover:underline">{text}</Link></li>)}</ul>
+            <ul className="mt-2">{list.map(([href, text]) => <li key={href}><Link href={href} className="inline-block py-1.5 text-muted hover:text-ink hover:underline">{text}</Link></li>)}</ul>
           </nav>
         ))}
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h2 className="mb-2 font-bold">Opening hours</h2>
           <Hours hours={s.hours} />
           {social.length > 0 && <p className="mt-5 flex gap-4">{social.map(([text, href]) => <a key={text} href={href} className="link py-1" rel="noreferrer" target="_blank">{text}</a>)}</p>}
         </div>
       </div>
-      <p className="wrap border-t border-white/20 py-5 text-sm text-white/75">© {new Date().getFullYear()} {s.name}. Prices are in {s.currency}.</p>
+      <p className="wrap border-t border-line py-4 text-sm text-muted">© {new Date().getFullYear()} {s.name}. Prices are in {s.currency}.</p>
     </footer>
   );
 }

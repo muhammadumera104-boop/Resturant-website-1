@@ -24,12 +24,13 @@ export function Hero({ initial, dishes, about, status }: { initial: Temp; dishes
   );
   const control = "grid size-11 place-items-center rounded-full border border-white/35 hover:border-white hover:bg-white/10";
   return (
-    <section className="world relative overflow-hidden bg-world text-on-world">
+    <section className="under-header world relative overflow-hidden bg-world text-on-world">
       {(["hot", "cold"] as const).map((side) => (
         <Image key={side} src={side === "hot" ? "/food/story-flame.jpg" : "/food/story-pour.jpg"} alt="" fill sizes="100vw" preload={side === initial}
-          className={`object-cover transition-opacity duration-700 ${temp === side ? "opacity-60" : "opacity-0"}`} />
+          className={`hero-drift object-cover transition-opacity duration-700 ${temp === side ? "opacity-90" : "opacity-0"}`} />
       ))}
       <div className="hero-shade absolute inset-0" aria-hidden="true" />
+      <div className="hero-glow absolute inset-0" aria-hidden="true" />
       <span className={`near ${temp === "hot" ? "near-anise" : "near-lime"} near-br`} aria-hidden="true" />
       <span className="near near-mint near-tr" aria-hidden="true" />
       <div className="wrap relative grid min-h-[calc(100dvh-4rem)] content-start pt-4 sm:content-center sm:py-8 lg:min-h-[44rem] lg:max-h-[60rem]">

@@ -86,8 +86,8 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                   return (
                     <li key={step} aria-current={i === now ? "step" : undefined} className="grid grid-cols-[2rem_1fr_auto] items-start gap-3">
                       <span aria-hidden className="grid h-full justify-items-center">
-                        <span className={`mt-1 size-5 rounded-full border-2 ${i <= now ? "border-world bg-world" : "border-line bg-paper"}`} />
-                        {i < path.length - 1 && <span className={`min-h-8 w-0.5 grow ${i < now ? "bg-world" : "bg-line"}`} />}
+                        <span className={`mt-1 size-5 rounded-full border-2 ${i <= now ? "border-glow bg-glow" : "border-line bg-paper"}`} />
+                        {i < path.length - 1 && <span className={`min-h-8 w-0.5 grow ${i < now ? "bg-glow" : "bg-line"}`} />}
                       </span>
                       <span className={`pb-5 text-lg ${i === now ? "font-bold" : i > now ? "text-muted" : ""}`}>
                         {order.type !== "DELIVERY" && step === "READY" ? (order.type === "PICKUP" ? "Ready to collect" : "Ready to serve") : statusLabel[step as keyof typeof statusLabel]}

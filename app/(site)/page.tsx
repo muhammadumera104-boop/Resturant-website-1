@@ -7,13 +7,13 @@ import { CounterPicks } from "@/components/site/counter";
 import { Hours } from "@/components/site/footer";
 import { Hero } from "@/components/site/hero";
 import { OfferCard } from "@/components/site/offer";
-import { ProductTile, tileGrid } from "@/components/site/product-tile";
+import { MenuGrid } from "@/components/site/product-tile";
 import { BurgerLayers } from "@/components/site/burger-layers";
 import { Fire } from "@/components/site/fire";
 import { PileUp } from "@/components/site/pile-up";
 import { PizzaTable } from "@/components/site/pizza";
 import { Shakes } from "@/components/site/shakes";
-import { DrinksRow, Marquee, Moods, OneBite } from "@/components/site/strips";
+import { DrinksRow, Marquee, OneBite } from "@/components/site/strips";
 import { dishPicker } from "@/lib/dishes";
 import { getMenu } from "@/lib/menu";
 import { openText } from "@/lib/open-text";
@@ -52,7 +52,7 @@ export default async function Home() {
       <ApniThali initial={temp} dishes={thali} currency={s.currency} />
 
       {burger && <BurgerLayers burger={burger} />}
-      <PileUp dishes={bowls(["smash-burger", "crispy-chicken-burger", "club-sandwich", "samosa", "chicken-wings", "masala-fries", "gol-gappay", "cola", "mint-margarita"])} currency={s.currency} />
+      <PileUp dishes={bowls(["smash-burger", "samosa", "tikka-pizza", "margherita", "beef-nihari", "cappuccino", "mint-margarita", "strawberry-shake", "chocolate-shake"])} currency={s.currency} />
       <PizzaTable products={all(["tikka-pizza", "margherita"])} currency={s.currency} />
       <Marquee hot={thali.hot.map((d) => d.name)} cold={thali.cold.map((d) => d.name)} />
       <Fire products={all(["chicken-karahi", "beef-nihari", "chicken-biryani", "seekh-kebab", "chicken-wings"])} currency={s.currency} />
@@ -64,37 +64,23 @@ export default async function Home() {
 
       {biryani && <OneBite dish={biryani} />}
       <DrinksRow dishes={bowls(["mango-lassi", "mint-margarita", "iced-coffee", "watermelon-juice", "fresh-lime", "cola"])} />
-      <Moods />
 
-      <section className="bg-ink py-14 text-white" aria-labelledby="sections">
-        <h2 id="sections" className="display wrap mb-6 text-3xl sm:text-5xl">Pick a section</h2>
-        <ul className="no-bar wrap flex snap-x scroll-px-5 gap-3 overflow-x-auto pb-2 lg:grid lg:grid-cols-6">
-          {menu.categories.map((c) => (
-            <li key={c.id} className="w-40 shrink-0 snap-start lg:w-auto">
-              <Link href={`/menu/${c.slug}`} className="group block">
-                <span className="relative block aspect-square overflow-hidden rounded-lg">{c.imageUrl && <Image src={c.imageUrl} alt="" fill sizes="200px" className="object-cover transition-transform duration-300 group-hover:scale-105" />}</span>
-                <span className="mt-2 block text-lg font-bold group-hover:underline">{c.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       {best.length > 0 && (
         <section className="wrap pt-16 lg:pt-24" aria-labelledby="best">
           <h2 id="best" className="display text-4xl sm:text-5xl">Ordered the most</h2><p className="mb-7 mt-2 text-lg">Counted from real orders over the last weeks.</p>
-          <div className={tileGrid}>{best.map((p) => <ProductTile key={p.id} product={p} currency={s.currency} />)}</div>
+          <MenuGrid products={best} currency={s.currency} morph={false} />
         </section>
       )}
 
       {offers.length > 0 && (
         <section className="wrap py-16 lg:py-24" aria-labelledby="offers">
           <h2 id="offers" className="display mb-6 text-4xl sm:text-5xl">Offers this week</h2>
-          <div className="border-b border-line">{offers.slice(0, 3).map((o) => <OfferCard key={o.code} offer={o} />)}</div>
+          <div className="tickets">{offers.slice(0, 3).map((o) => <OfferCard key={o.code} offer={o} />)}</div>
         </section>
       )}
 
-      <section className="bg-ink text-white" aria-labelledby="story">
+      <section className="bg-steel text-ink" aria-labelledby="story">
         <div className="wrap grid gap-5 pb-10 pt-16 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:pt-24">
           <h2 id="story" className="display text-4xl sm:text-6xl">One kitchen, flame and ice</h2>
           <div><p className="max-w-prose text-lg text-white/85">{s.about}</p><Link href="/about" className="link mt-4 inline-block">Read our story</Link></div>
@@ -117,7 +103,7 @@ export default async function Home() {
       </section>
 
       {reviews.length > 0 && (
-        <section className="bg-ink py-20 text-white" aria-labelledby="reviews">
+        <section className="bg-steel py-20 text-ink" aria-labelledby="reviews">
           <div className="wrap grid gap-10 lg:grid-cols-[1fr_2fr]">
             <h2 id="reviews" className="display text-4xl sm:text-5xl">What guests said</h2>
             <ul className="divide-y divide-white/15">

@@ -43,7 +43,7 @@ export function MenuBook({ pages, name }: { pages: BookPage[]; name: string }) {
               <div className="leaf-face" inert={turned !== i}>
                 {right ? <div className="flex h-full flex-col justify-center p-8 lg:p-12"><Dishes page={right} /></div> : (
                   <button type="button" onClick={() => turn(1)} className="wood-frame block h-full w-full text-left">
-                    <span className="flex h-full flex-col justify-between bg-hot p-8 text-on-hot"><span className="display text-5xl leading-none lg:text-6xl">{name}</span><span className="text-lg font-bold">Open the menu</span></span>
+                    <span className="book-cover flex h-full flex-col items-center justify-between p-10 text-center text-on-hot"><span className="display book-name text-5xl leading-none lg:text-6xl">{name}</span><span className="khatam" aria-hidden="true" /><span className="text-lg font-bold">Open the menu</span></span>
                   </button>
                 )}
               </div>

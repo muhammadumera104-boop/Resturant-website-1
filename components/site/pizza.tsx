@@ -7,7 +7,7 @@ import { money } from "@/lib/format";
 import { defaultSelection, priceLine, type MenuProduct } from "@/lib/pricing";
 import { AddDish } from "./add-dish";
 
-const grounds = ["bg-hot text-on-hot", "bg-ink text-white"];
+const grounds = ["bg-hot text-on-hot", "bg-steel text-ink"];
 const sizes = [0.72, 0.86, 1];
 
 /** One big pizza on the table. Changing it rolls the old one away; the size buttons change the real size on screen. */
@@ -38,7 +38,7 @@ export function PizzaTable({ products, currency }: { products: MenuProduct[]; cu
             <div className="mt-2 flex flex-wrap gap-2">
               {variants.map((v, i) => (
                 <button key={v.id} type="button" aria-pressed={i === at} onClick={() => setSize(i)}
-                  className={`min-h-12 rounded-md border border-current/50 px-5 font-semibold ${i === at ? "bg-white text-ink" : ""}`}>{v.name}</button>
+                  className={`min-h-12 rounded-md border border-current/50 px-5 font-semibold ${i === at ? "bg-white text-coal" : ""}`}>{v.name}</button>
               ))}
             </div>
           </fieldset>

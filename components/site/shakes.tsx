@@ -86,15 +86,15 @@ export function Shakes({ products, currency }: { products: MenuProduct[]; curren
       </section>
 
       {mix && parts.length > 0 && (
-        <section aria-labelledby="goes-in" className="bg-ink text-white">
-          <div className="wrap py-16 lg:py-24">
-            <h2 id="goes-in" className="display text-4xl sm:text-6xl">Nothing thin goes in</h2>
-            <p className="mt-3 max-w-xl text-white/80">These are the things you can put in your own shake. A price beside one is what it adds.</p>
-            <ul className="mt-8 gap-x-12 sm:columns-2 lg:columns-3">
+        <section aria-labelledby="goes-in" className="bg-steel text-ink">
+          <div className="wrap py-12 lg:py-16">
+            <h2 id="goes-in" className="display text-4xl sm:text-5xl">Nothing thin goes in</h2>
+            <p className="mt-3 max-w-xl text-white/80">These are the things you can put in your own shake. Anything with a price beside it adds that much.</p>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
               {parts.map((o) => (
-                <li key={o.id} className="flex break-inside-avoid justify-between gap-4 border-b border-white/20 py-3 text-lg">
+                <li key={o.id} className="flex gap-2">
                   <span>{o.name}</span>
-                  <span className="text-white/75">{o.priceDelta > 0 ? `+ ${money(o.priceDelta, currency)}` : "Included"}</span>
+                  {o.priceDelta > 0 && <span className="text-glow">+ {money(o.priceDelta, currency)}</span>}
                 </li>
               ))}
             </ul>

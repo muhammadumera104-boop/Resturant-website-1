@@ -117,9 +117,9 @@ export function ApniIceCream({ product, shakeHref, currency }: { product: MenuPr
         </div>
         <div className="ice-panel w-full rounded-lg bg-black/30 p-4 sm:p-6">
           <div className="flex items-start justify-between gap-3">
-            <button type="button" className="icon-btn rounded-full! bg-white text-ink" aria-label="Start again" onClick={() => change(plain())}><RotateCcw aria-hidden="true" size={20} /></button>
+            <button type="button" className="icon-btn rounded-full! bg-white text-coal" aria-label="Start again" onClick={() => change(plain())}><RotateCcw aria-hidden="true" size={20} /></button>
             <div className="text-right">
-              <button type="button" className="btn border-white! bg-white! text-ink! hover:border-ink!" onClick={() => change(surprisePick(groups, room), true)}><Shuffle aria-hidden="true" size={18} />Surprise me</button>
+              <button type="button" className="btn border-white! bg-white! text-coal! hover:border-white!" onClick={() => change(surprisePick(groups, room), true)}><Shuffle aria-hidden="true" size={18} />Surprise me</button>
               <p className="mt-2 font-bold">{now.group.name} {!now.swap && <span className="ml-1 rounded-full bg-white/15 px-2 py-0.5 text-sm">{now.count}/{now.limit}</span>}</p>
             </div>
           </div>
@@ -137,7 +137,7 @@ export function ApniIceCream({ product, shakeHref, currency }: { product: MenuPr
                     aria-label={`${option.name}${soldOut ? ", sold out" : option.priceDelta > 0 ? `, ${money(option.priceDelta, currency)} extra` : ""}`}
                     onClick={() => { if (!middle) turnTo(i); else if (!locked) toggle(item); }}>
                     <span className={`relative grid size-20 place-items-center rounded-full border-2 transition-colors ${on && !swap ? "bg-bad text-white" : "bg-white/10"} ${middle ? "border-glow" : "border-transparent"} ${soldOut ? "opacity-40" : ""}`}>
-                      {on && !swap ? <><Trash2 aria-hidden="true" size={26} /><span aria-hidden="true" className="absolute -top-1 -left-1 rounded-full bg-ink px-1.5 text-xs font-bold">1×</span></>
+                      {on && !swap ? <><Trash2 aria-hidden="true" size={26} /><span aria-hidden="true" className="absolute -top-1 -left-1 rounded-full bg-coal px-1.5 text-xs font-bold">1×</span></>
                         : picture ? <span aria-hidden="true" className="size-14 bg-contain bg-center bg-no-repeat" style={{ backgroundImage: picture.includes("scoop") || picture.includes("cone") || picture.includes("glass") ? `url(${picture})` : `url(${picture}), url(${plainScoop})` }} />
                         : /cup/i.test(option.name) ? <CupPicture /> : <span aria-hidden="true" className="display text-2xl">{option.name[0]}</span>}
                       {on && swap && <span aria-hidden="true" className="absolute -top-1 -left-1 rounded-full bg-glow p-0.5 text-on-glow"><Check size={16} /></span>}

@@ -11,7 +11,7 @@ const steps = [
   { word: "Ubaal", title: "Boil the milk", text: "Doodh patti is milk and leaves together, no water. It stays on the flame until it turns the right brown.", image: "/food/story-flame.jpg", alt: "A high flame under a pan", tone: "bg-hot text-on-hot" },
   { word: "Masala", title: "Crush the spice", text: "Cardamom, cinnamon, clove and fresh ginger go in while the milk is still rising.", image: "/food/masala-chai.jpg", alt: "Masala chai seen from above", tone: "bg-hot text-on-hot" },
   { word: "Gulabi", title: "Wait for the pink", text: "Kashmiri chai gets its colour from the leaf and from patience. Nobody can rush it.", image: "/food/kashmiri-chai.jpg", alt: "A glass of pink Kashmiri chai", tone: "bg-[#33191f] text-white" },
-  { word: "Kulhad", title: "Pour it into clay", text: "The clay cup drinks a little of the chai first. That is the smell of rain you notice before the sip.", image: "/food/story-pour.jpg", alt: "Chai being poured into clay cups", tone: "bg-ink text-white" },
+  { word: "Kulhad", title: "Pour it into clay", text: "The clay cup drinks a little of the chai first. That is the smell of rain you notice before the sip.", image: "/food/story-pour.jpg", alt: "Chai being poured into clay cups", tone: "bg-coal text-white" },
   { word: "Chuski", title: "Take the first sip", text: "Pick your cup. It leaves the kitchen when the milk has risen.", image: "/food/doodh-patti.jpg", alt: "A cup of doodh patti", tone: "bg-hot text-on-hot" },
 ];
 
@@ -48,6 +48,7 @@ export function ChaiSteps({ cups }: { cups: ThaliDish[] }) {
               {!cups.length && <Link href="/menu" className="btn btn-glow">See the menu</Link>}
             </div>
           )}
+          {at !== last && <p className="mt-4"><Link href="/menu/chai" className="link">Order chai</Link></p>}
         </div>
         <div className="flex items-center gap-4">
           <div className="flex">

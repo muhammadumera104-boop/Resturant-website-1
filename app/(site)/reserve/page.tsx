@@ -19,7 +19,7 @@ export default async function ReservePage() {
   const days = bookingDays(s.hours, s.timezone);
   const taken = await db.bookingSeat.findMany({ where: { date: { in: days.map((d) => d.date) } }, select: { date: true, minutes: true, seat: true } });
   return (
-    <div className="bg-ink text-white">
+    <div className="bg-steel text-ink">
       <AutoRefresh seconds={30} />
       <section className="relative isolate overflow-hidden">
         <Image src="/food/interior.jpg" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-45" />
